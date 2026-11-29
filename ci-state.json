@@ -3002,7 +3002,8 @@
   "210482:10",
   "209872:9",
   "202250:9",
-  "189123:8"
+  "189123:8",
+  "185756:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -4875,6 +4876,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "185756:10": {
+   "title": "As a Reincarnated Aristocrat Season 3",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=Cwp5sqQD2Sk",
+   "detected": 1795964401,
+   "published": 1795964400,
+   "scheduled": 1795964400,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5040,7 +5052,8 @@
   "210482:10": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-11/",
   "209872:9": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-9/",
   "202250:9": "https://isaraapae.github.io/alert-watch/b.html?v=1HWkNePfJ3U",
-  "189123:8": "https://www.sm-anime.com/episode/48541/"
+  "189123:8": "https://www.sm-anime.com/episode/48541/",
+  "185756:10": "https://isaraapae.github.io/alert-watch/b.html?v=Cwp5sqQD2Sk"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5153,7 +5166,7 @@
   "11423",
   "11424"
  ],
- "anime_checked": 1795963820,
+ "anime_checked": 1795964123,
  "mal_totals": {
   "60601": [
    12,
