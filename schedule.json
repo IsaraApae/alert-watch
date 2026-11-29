@@ -1,5 +1,5 @@
 {
- "updated": 1795971001,
+ "updated": 1795971632,
  "shows": [
   {
    "name": "As a Reincarnated Aristocrat Season 3",
@@ -160,11 +160,6 @@
    "where": "Bilibili",
    "episodes": [
     {
-     "ep": 8,
-     "at": 1795280400.0,
-     "watch": "https://www.sm-anime.com/episode/48333/"
-    },
-    {
      "ep": 9,
      "at": 1796490000.0
     },
@@ -193,11 +188,6 @@
    "total": null,
    "where": "Netflix",
    "episodes": [
-    {
-     "ep": 8,
-     "at": 1795280400.0,
-     "watch": "https://animegojos.com/list/3197/#ep-8"
-    },
     {
      "ep": 9,
      "at": 1795885200.0,
