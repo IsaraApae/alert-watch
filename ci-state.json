@@ -3004,7 +3004,8 @@
   "202250:9",
   "189123:8",
   "185756:10",
-  "199426:9"
+  "199426:9",
+  "213657:8"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -4899,6 +4900,17 @@
    "published": 1795971000,
    "scheduled": 1795967100,
    "notified": true
+  },
+  "213657:8": {
+   "title": "Mission: Yozakura Family Season 2 Cour 2",
+   "episode": 8,
+   "version": "ซับไทย",
+   "first": "suba-anime",
+   "url": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-20",
+   "detected": 1796006715,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -5066,7 +5078,8 @@
   "202250:9": "https://isaraapae.github.io/alert-watch/b.html?v=1HWkNePfJ3U",
   "189123:8": "https://www.sm-anime.com/episode/48541/",
   "185756:10": "https://isaraapae.github.io/alert-watch/b.html?v=Cwp5sqQD2Sk",
-  "199426:9": "https://isaraapae.github.io/alert-watch/b.html?v=b9Zf9IFPcLU"
+  "199426:9": "https://isaraapae.github.io/alert-watch/b.html?v=b9Zf9IFPcLU",
+  "213657:8": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-20"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5182,7 +5195,7 @@
   "11424",
   "11428"
  ],
- "anime_checked": 1796006422,
+ "anime_checked": 1796006715,
  "mal_totals": {
   "60601": [
    12,
