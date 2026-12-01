@@ -3013,7 +3013,8 @@
   "185756:10",
   "199426:9",
   "213657:8",
-  "198727:8"
+  "198727:8",
+  "207329:9"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -4930,6 +4931,17 @@
    "published": 1796142600,
    "scheduled": 1796142600,
    "notified": true
+  },
+  "207329:9": {
+   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+   "episode": 9,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=PO40fMX7wCg",
+   "detected": 1796143200,
+   "published": 1796143200,
+   "scheduled": 1796139000,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5216,7 +5228,7 @@
   "11424",
   "11428"
  ],
- "anime_checked": 1796142623,
+ "anime_checked": 1796142918,
  "mal_totals": {
   "60601": [
    12,
