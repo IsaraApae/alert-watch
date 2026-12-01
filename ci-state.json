@@ -5086,7 +5086,8 @@
   "189123:8": "https://www.sm-anime.com/episode/48541/",
   "185756:10": "https://isaraapae.github.io/alert-watch/b.html?v=Cwp5sqQD2Sk",
   "199426:9": "https://isaraapae.github.io/alert-watch/b.html?v=b9Zf9IFPcLU",
-  "213657:8": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-20"
+  "213657:8": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-20",
+  "207329:9": "https://isaraapae.github.io/alert-watch/b.html?v=PO40fMX7wCg"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5202,7 +5203,7 @@
   "11424",
   "11428"
  ],
- "anime_checked": 1796138720,
+ "anime_checked": 1796139022,
  "mal_totals": {
   "60601": [
    12,
@@ -5840,15 +5841,6 @@
  },
  "f1_schedule": [
   {
-   "session_key": 11423,
-   "session_name": "Practice 3",
-   "date_start": "2026-11-28T14:30:00+00:00",
-   "date_end": "2026-11-28T15:30:00+00:00",
-   "meeting_key": 1301,
-   "year": 2026,
-   "country_name": "Qatar"
-  },
-  {
    "session_key": 11424,
    "session_name": "Qualifying",
    "date_start": "2026-11-28T18:00:00+00:00",
@@ -5955,118 +5947,6 @@
   }
  },
  "f1_final": {
-  "11423": [
-   [
-    1,
-    6,
-    null
-   ],
-   [
-    3,
-    3,
-    null
-   ],
-   [
-    5,
-    12,
-    null
-   ],
-   [
-    6,
-    4,
-    null
-   ],
-   [
-    10,
-    14,
-    null
-   ],
-   [
-    11,
-    22,
-    null
-   ],
-   [
-    12,
-    1,
-    null
-   ],
-   [
-    14,
-    17,
-    null
-   ],
-   [
-    16,
-    5,
-    null
-   ],
-   [
-    18,
-    20,
-    null
-   ],
-   [
-    23,
-    19,
-    null
-   ],
-   [
-    27,
-    11,
-    null
-   ],
-   [
-    30,
-    10,
-    null
-   ],
-   [
-    41,
-    8,
-    null
-   ],
-   [
-    43,
-    16,
-    null
-   ],
-   [
-    44,
-    9,
-    null
-   ],
-   [
-    51,
-    15,
-    null
-   ],
-   [
-    55,
-    18,
-    null
-   ],
-   [
-    63,
-    2,
-    null
-   ],
-   [
-    77,
-    21,
-    null
-   ],
-   [
-    81,
-    7,
-    null
-   ],
-   [
-    87,
-    13,
-    null
-   ]
-  ],
   "11424": [
    [
     1,
