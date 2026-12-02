@@ -3020,7 +3020,8 @@
   "207329:9",
   "176314:9",
   "211778:9",
-  "152677:9"
+  "152677:9",
+  "159042:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -4982,6 +4983,17 @@
    "published": 1796218200,
    "scheduled": 1796218200,
    "notified": true
+  },
+  "159042:10": {
+   "title": "Reincarnated as a Sword Season 2",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=T7PWePGMuu0",
+   "detected": 1796225439,
+   "published": 1796225410,
+   "scheduled": 1796225400,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5155,7 +5167,8 @@
   "198727:8": "https://isaraapae.github.io/alert-watch/b.html?v=ibe-Sd9dpRU",
   "176314:9": "https://isaraapae.github.io/alert-watch/b.html?v=eTW8ZDZSPBk",
   "211778:9": "https://isaraapae.github.io/alert-watch/b.html?v=MmktN9LKnCM",
-  "152677:9": "https://isaraapae.github.io/alert-watch/b.html?v=Xp_wtgpGesk"
+  "152677:9": "https://isaraapae.github.io/alert-watch/b.html?v=Xp_wtgpGesk",
+  "159042:10": "https://isaraapae.github.io/alert-watch/b.html?v=T7PWePGMuu0"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5271,7 +5284,7 @@
   "11424",
   "11428"
  ],
- "anime_checked": 1796224820,
+ "anime_checked": 1796225115,
  "mal_totals": {
   "60601": [
    12,
