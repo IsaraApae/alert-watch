@@ -3028,7 +3028,8 @@
   "206401:10",
   "213805:10",
   "212503:9",
-  "210482:11"
+  "210482:11",
+  "195516:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5045,6 +5046,16 @@
    "detected": 1796376016,
    "published": 1796375740,
    "notified": true
+  },
+  "195516:10": {
+   "title": "The Apothecary Diaries Season 3",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/",
+   "detected": 1796397618,
+   "published": 1796397449,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5223,7 +5234,8 @@
   "206401:10": "https://isaraapae.github.io/alert-watch/b.html?v=s8g2XlCBKrA",
   "213805:10": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-10/",
   "212503:9": "https://isaraapae.github.io/alert-watch/b.html?v=XSWcnvllAAA",
-  "210482:11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/"
+  "210482:11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/",
+  "195516:10": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5343,7 +5355,7 @@
   "11429",
   "11430"
  ],
- "anime_checked": 1796397327,
+ "anime_checked": 1796397618,
  "mal_totals": {
   "60601": [
    12,
