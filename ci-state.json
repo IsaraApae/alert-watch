@@ -3027,7 +3027,8 @@
   "159042:10",
   "206401:10",
   "213805:10",
-  "212503:9"
+  "212503:9",
+  "210482:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5033,6 +5034,16 @@
    "published": 1796317200,
    "scheduled": 1796317200,
    "notified": true
+  },
+  "210482:11": {
+   "title": "JoJo Part 7: Steel Ball Run 2nd-3rd Stage",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/",
+   "detected": 1796376016,
+   "published": 1796375740,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5210,7 +5221,8 @@
   "159042:10": "https://isaraapae.github.io/alert-watch/b.html?v=T7PWePGMuu0",
   "206401:10": "https://isaraapae.github.io/alert-watch/b.html?v=s8g2XlCBKrA",
   "213805:10": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-10/",
-  "212503:9": "https://isaraapae.github.io/alert-watch/b.html?v=XSWcnvllAAA"
+  "212503:9": "https://isaraapae.github.io/alert-watch/b.html?v=XSWcnvllAAA",
+  "210482:11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5326,7 +5338,7 @@
   "11424",
   "11428"
  ],
- "anime_checked": 1796375717,
+ "anime_checked": 1796376016,
  "mal_totals": {
   "60601": [
    12,
