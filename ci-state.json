@@ -3029,7 +3029,8 @@
   "213805:10",
   "212503:9",
   "210482:11",
-  "195516:10"
+  "195516:10",
+  "178083:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5056,6 +5057,17 @@
    "detected": 1796397618,
    "published": 1796397449,
    "notified": true
+  },
+  "178083:10": {
+   "title": "Tokyo Revengers Season 4",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "animegojo",
+   "url": "https://animegojos.com/list/3171/#ep-10",
+   "detected": 1796405113,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -5235,7 +5247,8 @@
   "213805:10": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-10/",
   "212503:9": "https://isaraapae.github.io/alert-watch/b.html?v=XSWcnvllAAA",
   "210482:11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/",
-  "195516:10": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/"
+  "195516:10": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/",
+  "178083:10": "https://animegojos.com/list/3171/#ep-10"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5355,7 +5368,7 @@
   "11429",
   "11430"
  ],
- "anime_checked": 1796404820,
+ "anime_checked": 1796405113,
  "mal_totals": {
   "60601": [
    12,
