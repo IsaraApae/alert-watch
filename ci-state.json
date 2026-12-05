@@ -3031,7 +3031,8 @@
   "212503:9",
   "210482:11",
   "195516:10",
-  "178083:10"
+  "178083:10",
+  "191656:9"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5069,6 +5070,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "191656:9": {
+   "title": "Even the Student Council Has Its Holes!",
+   "episode": 9,
+   "version": "ซับไทย",
+   "first": "sm-anime",
+   "url": "https://www.sm-anime.com/episode/48438/",
+   "detected": 1796491514,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -5249,7 +5261,8 @@
   "212503:9": "https://isaraapae.github.io/alert-watch/b.html?v=XSWcnvllAAA",
   "210482:11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/",
   "195516:10": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/",
-  "178083:10": "https://animegojos.com/list/3171/#ep-10"
+  "178083:10": "https://animegojos.com/list/3171/#ep-10",
+  "191656:9": "https://www.sm-anime.com/episode/48438/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5373,7 +5386,7 @@
   "11431",
   "11432"
  ],
- "anime_checked": 1796491215,
+ "anime_checked": 1796491514,
  "mal_totals": {
   "60601": [
    12,
