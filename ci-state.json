@@ -3032,7 +3032,8 @@
   "210482:11",
   "195516:10",
   "178083:10",
-  "191656:9"
+  "191656:9",
+  "202250:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5081,6 +5082,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "202250:10": {
+   "title": "Magic Repo Man",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "Muse Thailand",
+   "url": "https://www.youtube.com/watch?v=9Qmyv0hvNqY",
+   "detected": 1796493600,
+   "published": 1796493600,
+   "scheduled": 1796493600,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5262,7 +5274,8 @@
   "210482:11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/",
   "195516:10": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/",
   "178083:10": "https://animegojos.com/list/3171/#ep-10",
-  "191656:9": "https://www.sm-anime.com/episode/48438/"
+  "191656:9": "https://www.sm-anime.com/episode/48438/",
+  "202250:10": "https://isaraapae.github.io/alert-watch/b.html?v=9Qmyv0hvNqY"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5386,7 +5399,7 @@
   "11431",
   "11432"
  ],
- "anime_checked": 1796493023,
+ "anime_checked": 1796493317,
  "mal_totals": {
   "60601": [
    12,
