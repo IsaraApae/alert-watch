@@ -318,7 +318,9 @@ function renderTimetable() {  // timetable view: each show under the weekday it 
   const undated = [];
   for (const s of shows) {
     const next = s.eps.find(e => e.at > now), ref = next || [...s.eps].reverse()[0];
-    if (!next) { undated.push(s); continue; }
+    // no episode to come: a show whose last one was its final one (JoJo 12/12) is over, so it leaves the timetable (Aired
+    // still has it for the week); one with no known total may yet get a date
+    if (!next) { if (!(s.total && ref && (ref.epEnd || ref.ep) >= s.total)) undated.push(s); continue; }
     slots[weekdayLong.format(ref.at)].push({ s, next });
   }
   for (const day of WEEK) {
