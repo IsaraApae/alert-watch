@@ -3037,7 +3037,8 @@
   "191656:9",
   "202250:10",
   "209872:10",
-  "189123:9"
+  "189123:9",
+  "213657:9"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5119,6 +5120,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "213657:9": {
+   "title": "Mission: Yozakura Family Season 2 Cour 2",
+   "episode": 9,
+   "version": "ซับไทย",
+   "first": "suba-anime",
+   "url": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-21",
+   "detected": 1796568315,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -5303,7 +5315,8 @@
   "191656:9": "https://www.sm-anime.com/episode/48438/",
   "202250:10": "https://isaraapae.github.io/alert-watch/b.html?v=9Qmyv0hvNqY",
   "209872:10": "https://animegojos.com/list/3197/#ep-10",
-  "189123:9": "https://www.sm-anime.com/episode/48637/"
+  "189123:9": "https://www.sm-anime.com/episode/48637/",
+  "213657:9": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-21"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5428,7 +5441,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1796568017,
+ "anime_checked": 1796568315,
  "mal_totals": {
   "60601": [
    12,
