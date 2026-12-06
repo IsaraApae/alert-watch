@@ -3035,7 +3035,8 @@
   "178083:10",
   "191656:9",
   "202250:10",
-  "209872:10"
+  "209872:10",
+  "189123:9"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5106,6 +5107,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "189123:9": {
+   "title": "Blue Box Season 2",
+   "episode": 9,
+   "version": "ซับไทย",
+   "first": "sm-anime",
+   "url": "https://www.sm-anime.com/episode/48637/",
+   "detected": 1796548222,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -5289,7 +5301,8 @@
   "178083:10": "https://animegojos.com/list/3171/#ep-10",
   "191656:9": "https://www.sm-anime.com/episode/48438/",
   "202250:10": "https://isaraapae.github.io/alert-watch/b.html?v=9Qmyv0hvNqY",
-  "209872:10": "https://animegojos.com/list/3197/#ep-10"
+  "209872:10": "https://animegojos.com/list/3197/#ep-10",
+  "189123:9": "https://www.sm-anime.com/episode/48637/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5413,7 +5426,7 @@
   "11431",
   "11432"
  ],
- "anime_checked": 1796547915,
+ "anime_checked": 1796548222,
  "mal_totals": {
   "60601": [
    12,
