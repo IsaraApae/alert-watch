@@ -3038,7 +3038,8 @@
   "202250:10",
   "209872:10",
   "189123:9",
-  "213657:9"
+  "213657:9",
+  "185756:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5131,6 +5132,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "185756:11": {
+   "title": "As a Reincarnated Aristocrat Season 3",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=Jl-jBSowHb0",
+   "detected": 1796569200,
+   "published": 1796569200,
+   "scheduled": 1796569200,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5316,7 +5328,8 @@
   "202250:10": "https://isaraapae.github.io/alert-watch/b.html?v=9Qmyv0hvNqY",
   "209872:10": "https://animegojos.com/list/3197/#ep-10",
   "189123:9": "https://www.sm-anime.com/episode/48637/",
-  "213657:9": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-21"
+  "213657:9": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-21",
+  "185756:11": "https://isaraapae.github.io/alert-watch/b.html?v=Jl-jBSowHb0"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5441,7 +5454,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1796568617,
+ "anime_checked": 1796568919,
  "mal_totals": {
   "60601": [
    12,
