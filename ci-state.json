@@ -5471,7 +5471,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1796741714,
+ "anime_checked": 1796742037,
  "mal_totals": {
   "60601": [
    12,
@@ -5544,14 +5544,14 @@
   "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 140.0,
   "https://www.webtoons.com/th/fantasy/ultimate-shut-in/list?title_no=7562": 98.0,
   "https://www.webtoons.com/th/action/99-reinforced-wooden-stick/list?title_no=4395": 224.0,
-  "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 105.0,
+  "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 106.0,
   "https://www.webtoons.com/th/fantasy/overpowered-than-the-hero/list?title_no=5823": 132.0,
   "https://www.webtoons.com/th/action/juvenile-detention-center/list?title_no=6842": 121.0,
   "https://www.webtoons.com/th/action/the-toy/list?title_no=6718": 77.0,
   "https://www.webtoons.com/th/action/loan-sharks-genius-grandson/list?title_no=7637": 103.0,
-  "https://www.webtoons.com/th/fantasy/what-a-bountiful-harvest-demon-lord/list?title_no=8314": 79.0,
+  "https://www.webtoons.com/th/fantasy/what-a-bountiful-harvest-demon-lord/list?title_no=8314": 80.0,
   "https://www.webtoons.com/th/action/killer-peter/list?title_no=5899": 151.0,
-  "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 318.0,
+  "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 319.0,
   "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 317,
   "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 223.0,
   "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265": 90.0
@@ -5561,14 +5561,14 @@
   "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 140.0,
   "https://www.webtoons.com/th/fantasy/ultimate-shut-in/list?title_no=7562": 98.0,
   "https://www.webtoons.com/th/action/99-reinforced-wooden-stick/list?title_no=4395": 224.0,
-  "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 105.0,
+  "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 106.0,
   "https://www.webtoons.com/th/fantasy/overpowered-than-the-hero/list?title_no=5823": 132.0,
   "https://www.webtoons.com/th/action/juvenile-detention-center/list?title_no=6842": 121.0,
   "https://www.webtoons.com/th/action/the-toy/list?title_no=6718": 77.0,
   "https://www.webtoons.com/th/action/loan-sharks-genius-grandson/list?title_no=7637": 103.0,
-  "https://www.webtoons.com/th/fantasy/what-a-bountiful-harvest-demon-lord/list?title_no=8314": 79.0,
+  "https://www.webtoons.com/th/fantasy/what-a-bountiful-harvest-demon-lord/list?title_no=8314": 80.0,
   "https://www.webtoons.com/th/action/killer-peter/list?title_no=5899": 151.0,
-  "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 318.0,
+  "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 319.0,
   "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 317,
   "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 223.0,
   "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265": 90.0
@@ -6085,15 +6085,6 @@
  },
  "f1_schedule": [
   {
-   "session_key": 11432,
-   "session_name": "Qualifying",
-   "date_start": "2026-12-05T14:00:00+00:00",
-   "date_end": "2026-12-05T15:00:00+00:00",
-   "meeting_key": 1302,
-   "year": 2026,
-   "country_name": "United Arab Emirates"
-  },
-  {
    "session_key": 11436,
    "session_name": "Race",
    "date_start": "2026-12-06T13:00:00+00:00",
@@ -6126,118 +6117,6 @@
   }
  },
  "f1_final": {
-  "11432": [
-   [
-    1,
-    7,
-    null
-   ],
-   [
-    3,
-    4,
-    null
-   ],
-   [
-    5,
-    16,
-    null
-   ],
-   [
-    6,
-    1,
-    null
-   ],
-   [
-    10,
-    11,
-    null
-   ],
-   [
-    11,
-    22,
-    null
-   ],
-   [
-    12,
-    2,
-    null
-   ],
-   [
-    14,
-    19,
-    null
-   ],
-   [
-    16,
-    8,
-    null
-   ],
-   [
-    18,
-    20,
-    null
-   ],
-   [
-    23,
-    17,
-    null
-   ],
-   [
-    27,
-    12,
-    null
-   ],
-   [
-    30,
-    10,
-    null
-   ],
-   [
-    41,
-    9,
-    null
-   ],
-   [
-    43,
-    13,
-    null
-   ],
-   [
-    44,
-    6,
-    null
-   ],
-   [
-    51,
-    18,
-    null
-   ],
-   [
-    55,
-    15,
-    null
-   ],
-   [
-    63,
-    3,
-    null
-   ],
-   [
-    77,
-    21,
-    null
-   ],
-   [
-    81,
-    5,
-    null
-   ],
-   [
-    87,
-    14,
-    null
-   ]
-  ],
   "11436": [
    [
     1,
