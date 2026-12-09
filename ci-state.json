@@ -5539,7 +5539,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1796828113,
+ "anime_checked": 1796828439,
  "mal_totals": {
   "60601": [
    12,
@@ -5608,36 +5608,36 @@
   "6957": {}
  },
  "webtoon_newest": {
-  "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861": 215,
+  "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861": 216,
   "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 140.0,
   "https://www.webtoons.com/th/fantasy/ultimate-shut-in/list?title_no=7562": 98.0,
   "https://www.webtoons.com/th/action/99-reinforced-wooden-stick/list?title_no=4395": 224.0,
   "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 106.0,
-  "https://www.webtoons.com/th/fantasy/overpowered-than-the-hero/list?title_no=5823": 132.0,
+  "https://www.webtoons.com/th/fantasy/overpowered-than-the-hero/list?title_no=5823": 133.0,
   "https://www.webtoons.com/th/action/juvenile-detention-center/list?title_no=6842": 121.0,
   "https://www.webtoons.com/th/action/the-toy/list?title_no=6718": 77.0,
   "https://www.webtoons.com/th/action/loan-sharks-genius-grandson/list?title_no=7637": 103.0,
   "https://www.webtoons.com/th/fantasy/what-a-bountiful-harvest-demon-lord/list?title_no=8314": 80.0,
   "https://www.webtoons.com/th/action/killer-peter/list?title_no=5899": 151.0,
   "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 319.0,
-  "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 317,
+  "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 318,
   "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 223.0,
   "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265": 90.0
  },
  "webtoon_app": {
-  "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861": 215,
+  "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861": 216,
   "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 140.0,
   "https://www.webtoons.com/th/fantasy/ultimate-shut-in/list?title_no=7562": 98.0,
   "https://www.webtoons.com/th/action/99-reinforced-wooden-stick/list?title_no=4395": 224.0,
   "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 106.0,
-  "https://www.webtoons.com/th/fantasy/overpowered-than-the-hero/list?title_no=5823": 132.0,
+  "https://www.webtoons.com/th/fantasy/overpowered-than-the-hero/list?title_no=5823": 133.0,
   "https://www.webtoons.com/th/action/juvenile-detention-center/list?title_no=6842": 121.0,
   "https://www.webtoons.com/th/action/the-toy/list?title_no=6718": 77.0,
   "https://www.webtoons.com/th/action/loan-sharks-genius-grandson/list?title_no=7637": 103.0,
   "https://www.webtoons.com/th/fantasy/what-a-bountiful-harvest-demon-lord/list?title_no=8314": 80.0,
   "https://www.webtoons.com/th/action/killer-peter/list?title_no=5899": 151.0,
   "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 319.0,
-  "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 317,
+  "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 318,
   "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 223.0,
   "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265": 90.0
  },
@@ -6150,153 +6150,9 @@
    }
   }
  },
- "f1_schedule": [
-  {
-   "session_key": 11436,
-   "session_name": "Race",
-   "date_start": "2026-12-06T13:00:00+00:00",
-   "date_end": "2026-12-06T15:00:00+00:00",
-   "meeting_key": 1302,
-   "year": 2026,
-   "country_name": "United Arab Emirates"
-  }
- ],
- "f1_meetings": {
-  "1302": {
-   "meeting_key": 1302,
-   "meeting_name": "Abu Dhabi Grand Prix",
-   "meeting_official_name": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026",
-   "location": "Yas Marina",
-   "country_key": 21,
-   "country_code": "UAE",
-   "country_name": "United Arab Emirates",
-   "country_flag": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Flags%2016x9/united-arab-emirates-flag.png",
-   "circuit_key": 70,
-   "circuit_short_name": "Yas Marina Circuit",
-   "circuit_type": "Permanent",
-   "circuit_info_url": "https://api.multiviewer.app/api/v1/circuits/70/2026",
-   "circuit_image": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu Dhabi%20carbon.png",
-   "gmt_offset": "04:00:00",
-   "date_start": "2026-12-04T09:30:00+00:00",
-   "date_end": "2026-12-06T15:00:00+00:00",
-   "year": 2026,
-   "is_cancelled": false
-  }
- },
- "f1_final": {
-  "11436": [
-   [
-    1,
-    5,
-    10.0
-   ],
-   [
-    3,
-    1,
-    25.0
-   ],
-   [
-    5,
-    null,
-    0.0
-   ],
-   [
-    6,
-    8,
-    4.0
-   ],
-   [
-    10,
-    9,
-    2.0
-   ],
-   [
-    11,
-    19,
-    0.0
-   ],
-   [
-    12,
-    3,
-    15.0
-   ],
-   [
-    14,
-    16,
-    0.0
-   ],
-   [
-    16,
-    7,
-    6.0
-   ],
-   [
-    18,
-    18,
-    0.0
-   ],
-   [
-    23,
-    17,
-    0.0
-   ],
-   [
-    27,
-    12,
-    0.0
-   ],
-   [
-    30,
-    13,
-    0.0
-   ],
-   [
-    41,
-    null,
-    0.0
-   ],
-   [
-    43,
-    11,
-    0.0
-   ],
-   [
-    44,
-    6,
-    8.0
-   ],
-   [
-    51,
-    15,
-    0.0
-   ],
-   [
-    55,
-    14,
-    0.0
-   ],
-   [
-    63,
-    4,
-    12.0
-   ],
-   [
-    77,
-    null,
-    0.0
-   ],
-   [
-    81,
-    2,
-    18.0
-   ],
-   [
-    87,
-    10,
-    1.0
-   ]
-  ]
- },
+ "f1_schedule": [],
+ "f1_meetings": {},
+ "f1_final": {},
  "f1_seen": {},
  "f1_grid": {},
  "f1_grid_seen": {},
