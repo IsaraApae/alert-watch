@@ -3047,7 +3047,9 @@
   "185756:11",
   "199426:10",
   "207329:10",
-  "198727:9"
+  "198727:9",
+  "176314:10",
+  "211778:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5184,6 +5186,28 @@
    "published": 1796747400,
    "scheduled": 1796747400,
    "notified": true
+  },
+  "176314:10": {
+   "title": "Sasaki and Peeps Season 2",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "Muse Thailand",
+   "url": "https://www.youtube.com/watch?v=N7tVm5PxAtE",
+   "detected": 1796821200,
+   "published": 1796821200,
+   "scheduled": 1796821200,
+   "notified": true
+  },
+  "211778:10": {
+   "title": "The World's Strongest Witch",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "Muse Thailand",
+   "url": "https://www.youtube.com/watch?v=wHLZm18j6OM",
+   "detected": 1796821200,
+   "published": 1796821200,
+   "scheduled": 1796821200,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5373,7 +5397,9 @@
   "185756:11": "https://isaraapae.github.io/alert-watch/b.html?v=Jl-jBSowHb0",
   "199426:10": "https://isaraapae.github.io/alert-watch/b.html?v=dWhDYrc-6tE",
   "207329:10": "https://isaraapae.github.io/alert-watch/b.html?v=OT4Hoq9_o0Q",
-  "198727:9": "https://isaraapae.github.io/alert-watch/b.html?v=8AWTGztPx2c"
+  "198727:9": "https://isaraapae.github.io/alert-watch/b.html?v=8AWTGztPx2c",
+  "176314:10": "https://isaraapae.github.io/alert-watch/b.html?v=N7tVm5PxAtE",
+  "211778:10": "https://isaraapae.github.io/alert-watch/b.html?v=wHLZm18j6OM"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5500,7 +5526,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1796820618,
+ "anime_checked": 1796820919,
  "mal_totals": {
   "60601": [
    12,
