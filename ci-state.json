@@ -3054,7 +3054,8 @@
   "152677:10",
   "159042:11",
   "206401:11",
-  "213805:11"
+  "213805:11",
+  "212503:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5258,6 +5259,17 @@
    "detected": 1796917827,
    "published": 1796917689,
    "notified": true
+  },
+  "212503:10": {
+   "title": "The Iceblade Sorcerer Shall Rule the World Season 2",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=_TFgamopwWM",
+   "detected": 1796922002,
+   "published": 1796922000,
+   "scheduled": 1796922000,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5453,7 +5465,8 @@
   "152677:10": "https://isaraapae.github.io/alert-watch/b.html?v=ZyIDfPlW5tU",
   "159042:11": "https://isaraapae.github.io/alert-watch/b.html?v=4DVwnM5KYPg",
   "206401:11": "https://isaraapae.github.io/alert-watch/b.html?v=aCn0bstXcw8",
-  "213805:11": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-11/"
+  "213805:11": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-11/",
+  "212503:10": "https://isaraapae.github.io/alert-watch/b.html?v=_TFgamopwWM"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5580,7 +5593,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1796921419,
+ "anime_checked": 1796921723,
  "mal_totals": {
   "60601": [
    12,
