@@ -3052,7 +3052,8 @@
   "176314:10",
   "211778:10",
   "152677:10",
-  "159042:11"
+  "159042:11",
+  "206401:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5234,6 +5235,17 @@
    "published": 1796830200,
    "scheduled": 1796830200,
    "notified": true
+  },
+  "206401:11": {
+   "title": "FX Senshi Kurumi-chan",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=aCn0bstXcw8",
+   "detected": 1796905802,
+   "published": 1796905800,
+   "scheduled": 1796905800,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5427,7 +5439,8 @@
   "176314:10": "https://isaraapae.github.io/alert-watch/b.html?v=N7tVm5PxAtE",
   "211778:10": "https://isaraapae.github.io/alert-watch/b.html?v=wHLZm18j6OM",
   "152677:10": "https://isaraapae.github.io/alert-watch/b.html?v=ZyIDfPlW5tU",
-  "159042:11": "https://isaraapae.github.io/alert-watch/b.html?v=4DVwnM5KYPg"
+  "159042:11": "https://isaraapae.github.io/alert-watch/b.html?v=4DVwnM5KYPg",
+  "206401:11": "https://isaraapae.github.io/alert-watch/b.html?v=aCn0bstXcw8"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5554,7 +5567,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1796905216,
+ "anime_checked": 1796905514,
  "mal_totals": {
   "60601": [
    12,
