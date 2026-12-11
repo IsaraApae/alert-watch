@@ -3064,7 +3064,8 @@
   "159042:11",
   "206401:11",
   "213805:11",
-  "212503:10"
+  "212503:10",
+  "195516:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5281,6 +5282,16 @@
    "published": 1796922000,
    "scheduled": 1796922000,
    "notified": true
+  },
+  "195516:11": {
+   "title": "The Apothecary Diaries Season 3",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-11/",
+   "detected": 1797002417,
+   "published": 1797002337,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5477,7 +5488,8 @@
   "159042:11": "https://isaraapae.github.io/alert-watch/b.html?v=4DVwnM5KYPg",
   "206401:11": "https://isaraapae.github.io/alert-watch/b.html?v=aCn0bstXcw8",
   "213805:11": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-11/",
-  "212503:10": "https://isaraapae.github.io/alert-watch/b.html?v=_TFgamopwWM"
+  "212503:10": "https://isaraapae.github.io/alert-watch/b.html?v=_TFgamopwWM",
+  "195516:11": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-11/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5604,7 +5616,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797002115,
+ "anime_checked": 1797002417,
  "mal_totals": {
   "60601": [
    12,
