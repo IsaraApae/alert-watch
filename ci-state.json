@@ -3070,7 +3070,8 @@
   "213805:11",
   "212503:10",
   "195516:11",
-  "178083:11"
+  "178083:11",
+  "191656:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5307,6 +5308,16 @@
    "detected": 1797009624,
    "published": 1797009615,
    "notified": true
+  },
+  "191656:10": {
+   "title": "Even the Student Council Has Its Holes!",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-10/",
+   "detected": 1797095416,
+   "published": 1797095190,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5505,7 +5516,8 @@
   "213805:11": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-11/",
   "212503:10": "https://isaraapae.github.io/alert-watch/b.html?v=_TFgamopwWM",
   "195516:11": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-11/",
-  "178083:11": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-11/"
+  "178083:11": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-11/",
+  "191656:10": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-10/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5632,7 +5644,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797095113,
+ "anime_checked": 1797095416,
  "mal_totals": {
   "60601": [
    12,
