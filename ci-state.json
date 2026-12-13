@@ -3087,7 +3087,8 @@
   "178083:11",
   "191656:10",
   "209872:11",
-  "202250:11"
+  "202250:11",
+  "189123:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5355,6 +5356,17 @@
    "published": 1797098400,
    "scheduled": 1797098400,
    "notified": true
+  },
+  "189123:10": {
+   "title": "Blue Box Season 2",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "sm-anime",
+   "url": "https://www.sm-anime.com/episode/48736/",
+   "detected": 1797152711,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -5556,7 +5568,8 @@
   "178083:11": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-11/",
   "191656:10": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-10/",
   "209872:11": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-11/",
-  "202250:11": "https://isaraapae.github.io/alert-watch/b.html?v=4_Th4UTkP4o"
+  "202250:11": "https://isaraapae.github.io/alert-watch/b.html?v=4_Th4UTkP4o",
+  "189123:10": "https://www.sm-anime.com/episode/48736/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5683,7 +5696,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797152424,
+ "anime_checked": 1797152711,
  "mal_totals": {
   "60601": [
    12,
