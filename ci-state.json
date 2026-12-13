@@ -3089,7 +3089,8 @@
   "209872:11",
   "202250:11",
   "189123:10",
-  "185756:12"
+  "185756:12",
+  "199426:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5379,6 +5380,17 @@
    "published": 1797174000,
    "scheduled": 1797174000,
    "notified": true
+  },
+  "199426:11": {
+   "title": "HOTEL INHUMANS Season 2",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=L_T2lftaa98",
+   "detected": 1797176701,
+   "published": 1797176700,
+   "scheduled": 1797176700,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5582,7 +5594,8 @@
   "209872:11": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-11/",
   "202250:11": "https://isaraapae.github.io/alert-watch/b.html?v=4_Th4UTkP4o",
   "189123:10": "https://www.sm-anime.com/episode/48736/",
-  "185756:12": "https://isaraapae.github.io/alert-watch/b.html?v=DzhiW43PtSs"
+  "185756:12": "https://isaraapae.github.io/alert-watch/b.html?v=DzhiW43PtSs",
+  "199426:11": "https://isaraapae.github.io/alert-watch/b.html?v=L_T2lftaa98"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5709,7 +5722,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797176117,
+ "anime_checked": 1797176419,
  "mal_totals": {
   "60601": [
    12,
