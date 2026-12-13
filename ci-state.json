@@ -3088,7 +3088,8 @@
   "191656:10",
   "209872:11",
   "202250:11",
-  "189123:10"
+  "189123:10",
+  "185756:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5367,6 +5368,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "185756:12": {
+   "title": "As a Reincarnated Aristocrat Season 3",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=DzhiW43PtSs",
+   "detected": 1797174001,
+   "published": 1797174000,
+   "scheduled": 1797174000,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5569,7 +5581,8 @@
   "191656:10": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-10/",
   "209872:11": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-11/",
   "202250:11": "https://isaraapae.github.io/alert-watch/b.html?v=4_Th4UTkP4o",
-  "189123:10": "https://www.sm-anime.com/episode/48736/"
+  "189123:10": "https://www.sm-anime.com/episode/48736/",
+  "185756:12": "https://isaraapae.github.io/alert-watch/b.html?v=DzhiW43PtSs"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5696,7 +5709,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797173416,
+ "anime_checked": 1797173716,
  "mal_totals": {
   "60601": [
    12,
