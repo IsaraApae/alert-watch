@@ -3093,7 +3093,8 @@
   "185756:12",
   "199426:11",
   "213657:10",
-  "207329:11"
+  "207329:11",
+  "198727:10"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5416,6 +5417,17 @@
    "published": 1797348600,
    "scheduled": 1797348600,
    "notified": true
+  },
+  "198727:10": {
+   "title": "Chitose Is in the Ramune Bottle 2nd Cour",
+   "episode": 10,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=q14IXEzYOKw",
+   "detected": 1797352201,
+   "published": 1797352200,
+   "scheduled": 1797352200,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5622,7 +5634,8 @@
   "185756:12": "https://isaraapae.github.io/alert-watch/b.html?v=DzhiW43PtSs",
   "199426:11": "https://isaraapae.github.io/alert-watch/b.html?v=L_T2lftaa98",
   "213657:10": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-22",
-  "207329:11": "https://isaraapae.github.io/alert-watch/b.html?v=rb6PI0_6Oos"
+  "207329:11": "https://isaraapae.github.io/alert-watch/b.html?v=rb6PI0_6Oos",
+  "198727:10": "https://isaraapae.github.io/alert-watch/b.html?v=q14IXEzYOKw"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5749,7 +5762,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797351623,
+ "anime_checked": 1797351916,
  "mal_totals": {
   "60601": [
    12,
