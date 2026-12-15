@@ -3092,7 +3092,8 @@
   "189123:10",
   "185756:12",
   "199426:11",
-  "213657:10"
+  "213657:10",
+  "207329:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5404,6 +5405,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "207329:11": {
+   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=rb6PI0_6Oos",
+   "detected": 1797348601,
+   "published": 1797348600,
+   "scheduled": 1797348600,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5609,7 +5621,8 @@
   "189123:10": "https://www.sm-anime.com/episode/48736/",
   "185756:12": "https://isaraapae.github.io/alert-watch/b.html?v=DzhiW43PtSs",
   "199426:11": "https://isaraapae.github.io/alert-watch/b.html?v=L_T2lftaa98",
-  "213657:10": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-22"
+  "213657:10": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-22",
+  "207329:11": "https://isaraapae.github.io/alert-watch/b.html?v=rb6PI0_6Oos"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5736,7 +5749,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797348021,
+ "anime_checked": 1797348313,
  "mal_totals": {
   "60601": [
    12,
