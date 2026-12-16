@@ -3101,7 +3101,8 @@
   "207329:11",
   "198727:10",
   "176314:11",
-  "211778:11"
+  "211778:11",
+  "152677:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5457,6 +5458,17 @@
    "published": 1797426000,
    "scheduled": 1797426000,
    "notified": true
+  },
+  "152677:11": {
+   "title": "The Detective Is Already Dead Season 2",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "Muse Thailand",
+   "url": "https://www.youtube.com/watch?v=Hx3BJ_-Rg3U",
+   "detected": 1797427802,
+   "published": 1797427800,
+   "scheduled": 1797427800,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5666,7 +5678,8 @@
   "207329:11": "https://isaraapae.github.io/alert-watch/b.html?v=rb6PI0_6Oos",
   "198727:10": "https://isaraapae.github.io/alert-watch/b.html?v=q14IXEzYOKw",
   "176314:11": "https://isaraapae.github.io/alert-watch/b.html?v=_vZMayk_xwQ",
-  "211778:11": "https://isaraapae.github.io/alert-watch/b.html?v=epSSsgKduuw"
+  "211778:11": "https://isaraapae.github.io/alert-watch/b.html?v=epSSsgKduuw",
+  "152677:11": "https://isaraapae.github.io/alert-watch/b.html?v=Hx3BJ_-Rg3U"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5793,7 +5806,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797427220,
+ "anime_checked": 1797427517,
  "mal_totals": {
   "60601": [
    12,
