@@ -3153,7 +3153,8 @@
   "211778:11",
   "152677:11",
   "159042:12",
-  "206401:12"
+  "206401:12",
+  "213805:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5544,6 +5545,16 @@
    "published": 1797510600,
    "scheduled": 1797510600,
    "notified": true
+  },
+  "213805:12": {
+   "title": "The Ramparts of Ice Season 2",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-12/",
+   "detected": 1797522911,
+   "published": 1797522668,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5756,7 +5767,8 @@
   "211778:11": "https://isaraapae.github.io/alert-watch/b.html?v=epSSsgKduuw",
   "152677:11": "https://isaraapae.github.io/alert-watch/b.html?v=Hx3BJ_-Rg3U",
   "159042:12": "https://isaraapae.github.io/alert-watch/b.html?v=JeyyRJx2MXU",
-  "206401:12": "https://isaraapae.github.io/alert-watch/b.html?v=coYjVwJv44I"
+  "206401:12": "https://isaraapae.github.io/alert-watch/b.html?v=coYjVwJv44I",
+  "213805:12": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-12/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5883,7 +5895,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797522619,
+ "anime_checked": 1797522911,
  "mal_totals": {
   "60601": [
    12,
