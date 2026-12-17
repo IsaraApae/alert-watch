@@ -5895,7 +5895,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797525313,
+ "anime_checked": 1797525619,
  "mal_totals": {
   "60601": [
    12,
@@ -6453,7 +6453,7 @@
    "id": 212503,
    "idMal": 64254,
    "status": "RELEASING",
-   "episodes": null,
+   "episodes": 12,
    "season": "FALL",
    "seasonYear": 2026,
    "format": "TV",
