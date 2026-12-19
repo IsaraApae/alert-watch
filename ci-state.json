@@ -3164,7 +3164,8 @@
   "195516:12",
   "178083:12",
   "191656:11",
-  "209872:12"
+  "209872:12",
+  "202250:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5618,6 +5619,17 @@
    "detected": 1797700813,
    "published": 1797700692,
    "notified": true
+  },
+  "202250:12": {
+   "title": "Magic Repo Man",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "Muse Thailand",
+   "url": "https://www.youtube.com/watch?v=HBZ1NdoC0NM",
+   "detected": 1797703202,
+   "published": 1797703200,
+   "scheduled": 1797703200,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5836,7 +5848,8 @@
   "195516:12": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-12/",
   "178083:12": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-12/",
   "191656:11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/",
-  "209872:12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/"
+  "209872:12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/",
+  "202250:12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5963,7 +5976,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797702617,
+ "anime_checked": 1797702910,
  "mal_totals": {
   "60601": [
    12,
