@@ -3163,7 +3163,8 @@
   "212503:11",
   "195516:12",
   "178083:12",
-  "191656:11"
+  "191656:11",
+  "209872:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5607,6 +5608,16 @@
    "detected": 1797700212,
    "published": 1797700100,
    "notified": true
+  },
+  "209872:12": {
+   "title": "Ranma 1/2 Season 3",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/",
+   "detected": 1797700813,
+   "published": 1797700692,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5824,7 +5835,8 @@
   "212503:11": "https://isaraapae.github.io/alert-watch/b.html?v=IfyrImL8Ytc",
   "195516:12": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-12/",
   "178083:12": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-12/",
-  "191656:11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/"
+  "191656:11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/",
+  "209872:12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5951,7 +5963,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797700513,
+ "anime_checked": 1797700813,
  "mal_totals": {
   "60601": [
    12,
