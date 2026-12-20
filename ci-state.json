@@ -3172,7 +3172,8 @@
   "209872:12",
   "202250:12",
   "189123:11",
-  "199426:12"
+  "199426:12",
+  "213657:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5658,6 +5659,17 @@
    "published": 1797781500,
    "scheduled": 1797781500,
    "notified": true
+  },
+  "213657:11": {
+   "title": "Mission: Yozakura Family Season 2 Cour 2",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "suba-anime",
+   "url": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23",
+   "detected": 1797792016,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -5879,7 +5891,8 @@
   "209872:12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/",
   "202250:12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM",
   "189123:11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/",
-  "199426:12": "https://isaraapae.github.io/alert-watch/b.html?v=WVD7QIki20w"
+  "199426:12": "https://isaraapae.github.io/alert-watch/b.html?v=WVD7QIki20w",
+  "213657:11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -6006,7 +6019,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797791711,
+ "anime_checked": 1797792016,
  "mal_totals": {
   "60601": [
    12,
