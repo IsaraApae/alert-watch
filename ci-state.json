@@ -3171,7 +3171,8 @@
   "191656:11",
   "209872:12",
   "202250:12",
-  "189123:11"
+  "189123:11",
+  "199426:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5646,6 +5647,17 @@
    "detected": 1797758111,
    "published": 1797758031,
    "notified": true
+  },
+  "199426:12": {
+   "title": "HOTEL INHUMANS Season 2",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=WVD7QIki20w",
+   "detected": 1797781501,
+   "published": 1797781500,
+   "scheduled": 1797781500,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5866,7 +5878,8 @@
   "191656:11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/",
   "209872:12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/",
   "202250:12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM",
-  "189123:11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/"
+  "189123:11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/",
+  "199426:12": "https://isaraapae.github.io/alert-watch/b.html?v=WVD7QIki20w"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5993,7 +6006,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797780913,
+ "anime_checked": 1797781212,
  "mal_totals": {
   "60601": [
    12,
