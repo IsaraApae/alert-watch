@@ -3167,7 +3167,8 @@
   "178083:12",
   "191656:11",
   "209872:12",
-  "202250:12"
+  "202250:12",
+  "189123:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5632,6 +5633,16 @@
    "published": 1797703200,
    "scheduled": 1797703200,
    "notified": true
+  },
+  "189123:11": {
+   "title": "Blue Box Season 2",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/",
+   "detected": 1797758111,
+   "published": 1797758031,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5851,7 +5862,8 @@
   "178083:12": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-12/",
   "191656:11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/",
   "209872:12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/",
-  "202250:12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM"
+  "202250:12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM",
+  "189123:11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -5978,7 +5990,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797757813,
+ "anime_checked": 1797758111,
  "mal_totals": {
   "60601": [
    12,
