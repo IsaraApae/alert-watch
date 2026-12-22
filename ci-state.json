@@ -3173,7 +3173,8 @@
   "202250:12",
   "189123:11",
   "199426:12",
-  "213657:11"
+  "213657:11",
+  "207329:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5670,6 +5671,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "207329:12": {
+   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=fE1UeAGE85Q",
+   "detected": 1797953400,
+   "published": 1797953400,
+   "scheduled": 1797953400,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5892,7 +5904,8 @@
   "202250:12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM",
   "189123:11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/",
   "199426:12": "https://isaraapae.github.io/alert-watch/b.html?v=WVD7QIki20w",
-  "213657:11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23"
+  "213657:11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23",
+  "207329:12": "https://isaraapae.github.io/alert-watch/b.html?v=fE1UeAGE85Q"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -6019,7 +6032,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797952813,
+ "anime_checked": 1797953117,
  "mal_totals": {
   "60601": [
    12,
