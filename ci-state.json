@@ -3174,7 +3174,8 @@
   "189123:11",
   "199426:12",
   "213657:11",
-  "207329:12"
+  "207329:12",
+  "198727:11"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5682,6 +5683,17 @@
    "published": 1797953400,
    "scheduled": 1797953400,
    "notified": true
+  },
+  "198727:11": {
+   "title": "Chitose Is in the Ramune Bottle 2nd Cour",
+   "episode": 11,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=xY_FmRCqHOE",
+   "detected": 1797957000,
+   "published": 1797957000,
+   "scheduled": 1797957000,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5905,7 +5917,8 @@
   "189123:11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/",
   "199426:12": "https://isaraapae.github.io/alert-watch/b.html?v=WVD7QIki20w",
   "213657:11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23",
-  "207329:12": "https://isaraapae.github.io/alert-watch/b.html?v=fE1UeAGE85Q"
+  "207329:12": "https://isaraapae.github.io/alert-watch/b.html?v=fE1UeAGE85Q",
+  "198727:11": "https://isaraapae.github.io/alert-watch/b.html?v=xY_FmRCqHOE"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -6032,7 +6045,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1797956418,
+ "anime_checked": 1797956711,
  "mal_totals": {
   "60601": [
    12,
