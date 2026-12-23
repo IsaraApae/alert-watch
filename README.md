@@ -36,7 +36,7 @@ Sends a LINE message (official account **Alert Watch**) when a tracked manga cha
 | Anime ([anime.txt](anime.txt)) | Muse/Ani-One shows: the Thai-sub video in Brave. Other shows (Netflix, Disney+, Bilibili, online): the episode page on whichever site posts it first with Thai subs ([animegojo](https://animegojos.com), animeruka or [sm-anime](https://www.sm-anime.com)) |
 | Anime specials | The Thai-sub video in Brave. Specials are episode 0 or ".5" episodes posted by Muse Thailand or Ani-One Thailand, sent once a YouTube premiere starts. |
 
-Most manga-lc.net series moved to comicgo.to in December 2026; the watcher follows them there with the same lines in urls.txt. A series it can't read for a day (its site moved, changed or is down) is named once in a LINE message.
+Most manga-lc.net series moved to comicgo.to in December 2026; the watcher reads them there (`MOVED` in `watch.py`) with the same lines in urls.txt. A series it can't read for a day (its site moved, changed or is down) is named once in a LINE message.
 
 Manga and anime cards look like a piece of the anime website, in its colours: on the site's light grey, a bold label like its day labels (New episode, New chapter, Watch now, New special), then a white rounded card holding one row as the site lists an episode: the cover with rounded corners, the title, the details in grey, and the site's **▷ Watch** (anime) or **▷ Read** (manga) pill. Tapping anywhere on the card opens the episode or chapter. If LINE ever refuses a card, the alert is sent as plain text instead; if LINE takes neither (LINE is down), the alert isn't recorded as sent, and the next check sends it.
 

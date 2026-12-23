@@ -1089,6 +1089,22 @@ WEBTOON_LOCKED = {"6842": 2, "4395": 2, "7294": 3, "5823": 1, "5899": 1, "6718":
 # Reborn Rich Ep.208 and Bad Guy Ep.310 in the app on Wed 14 Oct 2026; one more every Wednesday at 22:00 Thai time, each with a card.
 WED_14_OCT = datetime(2026, 10, 14, 22, 0, tzinfo=timezone(timedelta(hours=7))).timestamp()
 WEBTOON_WEEKLY = {"4861": (208, WED_14_OCT), "2342": (310, WED_14_OCT)}
+# manga-lc.net series that moved to comicgo.to (Dec 2026): read there. manga-lc sends visitors in Thailand on to it, but shows
+# GitHub's servers its old pages, which get no new chapters. (A series that moves later: open it in Thailand, add its new address.)
+MOVED = {"https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
+         "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
+         "https://manga-lc.net/manga/the-ultimate-shut-in-โทษที-พื้นที่นี้ห้าม/": "https://comicgo.to/comic/the-ultimate-shut-in",
+         "https://manga-lc.net/manga/99-wooden-stick-99-ท่อนไม้พร้อมบวก/": "https://comicgo.to/comic/99-reinforced-wooden-stick",
+         "https://manga-lc.net/manga/the-delusional-hunter-in-a-another-world/": "https://comicgo.to/comic/the-delusional-hunter-in-another-world",
+         "https://manga-lc.net/manga/secretly-more-powerful-than-the-hero/": "https://comicgo.to/comic/secretly-more-powerful-than-the-hero",
+         "https://manga-lc.net/manga/juvenile-prison/": "https://comicgo.to/comic/juvenile-detention-center",
+         "https://manga-lc.net/manga/a-sense-of-amusement-สนามเด็กล่า/": "https://comicgo.to/comic/a-sense-of-amusement",
+         "https://manga-lc.net/manga/what-a-bountiful-harvest-demon-lord-วิถีชาวนาของราชาปี/": "https://comicgo.to/comic/what-a-bountiful-harvest-demon-lord",
+         "https://manga-lc.net/manga/killer-peter-นักฆ่าย้อนวัย/": "https://comicgo.to/comic/killer-peter",
+         "https://manga-lc.net/manga/the-boy-of-death/": "https://comicgo.to/comic/the-boy-of-death",
+         "https://manga-lc.net/manga/the-money-keeps-piling-up-even-if-i-spend-it-ยิ่งใช้เงินทำไมมั/": "https://comicgo.to/comic/the-money-keeps-piling-up-even-if-i-spend-it",
+         "https://manga-lc.net/manga/solo-leveling-ragnarok/": "https://comicgo.to/comic/solo-leveling-ragnarok",
+         "https://manga-lc.net/manga/reality-quest/": "https://comicgo.to/comic/reality-quest"}
 WEBTOON_TWINS = {"https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392",
                  "https://manga-lc.net/manga/life-changer-voice-phishing-คอลเซ็นเตอร์เปลี่ยน/": "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265",
                  "https://manga-lc.net/manga/reborn-rich/": "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861",
@@ -2242,7 +2258,7 @@ def library(state, urls):
         # and opens there, unless the site is ahead of WEBTOON's newest free chapter
         twin = WEBTOON_TWINS.get(url)
         wt = twin if twin and (not ids or max(map(chapter_number, ids)) <= state.get("webtoon_newest", {}).get(twin, 0)) else url
-        tap = WEBTOON_APP + re.search(r"title_no=(\d+)", wt)[1] if "webtoons.com" in wt else quote(url, safe=":/%")
+        tap = WEBTOON_APP + re.search(r"title_no=(\d+)", wt)[1] if "webtoons.com" in wt else quote(MOVED.get(url, url), safe=":/%")
         out.append({"url": url, "name": title or series_slug(url), "title": title, "cover": image,
                     "latest": state.get("chapter_labels", {}).get(url) or (f"Chapter {chapter_number(latest):g}" if latest else ""), "open": tap})
     if old != {m["url"]: m for m in out} or len(old) != len(out):
@@ -2263,7 +2279,7 @@ def manga(state, urls):
     for url in urls:
         name = series_slug(url)
         try:
-            found = webtoon(url) if "webtoons.com" in url else chapters(url, get(url))
+            found = webtoon(url) if "webtoons.com" in url else chapters(url, get(MOVED.get(url, url)))
         except Exception as e:
             print(f"FAIL {name}: {e}", file=sys.stderr)
             unread.setdefault(url, time.time())
@@ -2363,7 +2379,7 @@ def main():
     if not VIDEOS:
         VIDEOS.append(POOL.submit(read_youtube))
     prefetch([BILIBILI_SCHEDULE])
-    prefetch([webtoon_rss(u) if "webtoons.com" in u else u for u in urls] + [webtoon_rss(t) for t in twins])
+    prefetch([webtoon_rss(u) if "webtoons.com" in u else MOVED.get(u, u) for u in urls] + [webtoon_rss(t) for t in twins])
 
     def run_f1():
         try:
