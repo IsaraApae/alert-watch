@@ -152,7 +152,7 @@ dialog::backdrop { background: #0006; }
 .grab::before { content: ""; width: 36px; height: 5px; border-radius: 9px; background: var(--text-2); opacity: .5; }
 .grab:focus-visible { outline: 2px solid var(--accent); border-radius: 9px; }
 dialog .head { display: flex; gap: 12px; align-items: center; }
-dialog h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
+dialog h2 { margin: 0; outline: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
 .eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
 .eps > * { min-height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--fill); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
 .eps a { background: var(--tint); color: var(--accent); font-weight: 600; }
@@ -295,7 +295,8 @@ panel.onclick = e => { if (e.target === panel && e.clientY < panel.getBoundingCl
 function fillPanel(show, line, ...rest) {
   const grab = el("button", "grab"), head = el("div", "head"), info = el("div"), h = el("h2", null, show.name);
   grab.type = "button"; grab.setAttribute("aria-label", "Close"); grab.onclick = () => panel.close();
-  h.id = "panel-name"; info.append(h, el("div", "meta", line)); head.append(cover(show, "", true), info);
+  h.id = "panel-name"; h.tabIndex = -1; h.autofocus = true;  // else the browser focuses the handle, and Safari rings it
+  info.append(h, el("div", "meta", line)); head.append(cover(show, "", true), info);
   panel.replaceChildren(grab, head, ...rest);
   if (!panel.open) panel.showModal();
 }

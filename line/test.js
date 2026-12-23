@@ -38,9 +38,11 @@ files["anime.txt"] = files["anime.txt"].replace("Show 9 | 9", "Show 9 | 9 | 0 | 
 say("undo"); assert.deepEqual(files, before); assert(say("undo")[0].text.includes("nothing to undo"));
 assert(!press("close"));   // Close gets no answer
 trips = 0; const all = say("list"); assert.equal(trips, 2);   // everything at once, then the reply
- assert.equal(all.length, 2); assert(all[1].quickReply && buttons(all)[0] === "del 1");
-press(all[1].contents.contents[1].footer.contents[0].action.data); assert.equal(files["urls.txt"], "https://manga-lc.net/manga/reborn-rich/\n");
+ assert.equal(all.length, 2); const removes = m => [...JSON.stringify(m).matchAll(/"data":"(del [^"]+)"/g)].map(x => x[1]);
+assert(all[1].quickReply); assert.deepEqual(removes(all[0]), ["del 1", "del 2"]);
+press(removes(all[1])[1]); assert.equal(files["urls.txt"], "https://manga-lc.net/manga/reborn-rich/\n");
 press("undo"); assert.deepEqual(files, before);
+say("remove reborn rich"); assert(!files["urls.txt"].includes("reborn")); say("undo"); assert.deepEqual(files, before);
 say("remove blue"); assert(!files["anime.txt"].includes("Blue Box")); say("undo"); assert.deepEqual(files, before);
 say("https://manga-lc.net/manga/new/"); assert(files["urls.txt"].endsWith("/new/\n")); say("undo"); assert.deepEqual(files, before);
 

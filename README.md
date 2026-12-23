@@ -85,7 +85,7 @@ On LINE, message Alert Watch:
 |---|---|
 | an anime's title | Shows the matches from AniList as cards; tap **Add** on the right one (finished shows have no Add) |
 | a manga or Webtoon link | Tracks that series (the series' own page: a site's front page is refused) |
-| `list` | Shows everything tracked, each with a **Remove** button |
+| `list` | Shows everything tracked in swipeable pages of five, the anime (next to air first) then the manga, each with a **Remove** button |
 | `undo` | Takes back the last add or remove, from LINE or the website |
 | `thai <Thai name>` | Adds the Thai title of the anime just added, so its Thai-sub uploads are found (optional: it's also learned from the uploads) |
 | `remove <name>` | Stops tracking a series |

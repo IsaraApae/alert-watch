@@ -145,7 +145,7 @@ function removeLine(key) {  // -> the line taken out
 function removed(line) {
   const name = label(line);
   return {
-    messages: [{ type: "flex", altText: "Removed " + name, contents: bubble(name, "Removed", knownCover(line), null, "kilo", button("Undo", "undo")) }],
+    messages: [{ type: "flex", altText: "Removed " + name, contents: bubble(name, "Removed", knownCover(line), "kilo", button("Undo", "undo")) }],
     fallback: `Removed: ${name}\nWrong one? Send: undo`,
   };
 }
@@ -163,7 +163,7 @@ function addManga(url) {
   const untested = KNOWN_SITES.indexOf(host) < 0 ? "\n\nThis site hasn't been tested. If the watcher can't read it, it's skipped." : "";
   const note = `Within 10 minutes it records what's out now; alerts start from the next new chapter.${untested}`;
   return {
-    messages: [{ type: "flex", altText: "Added " + seriesName(url), contents: bubble(seriesName(url), "Added", pageCover(url), null, "kilo") },
+    messages: [{ type: "flex", altText: "Added " + seriesName(url), contents: bubble(seriesName(url), "Added", pageCover(url), "kilo") },
                { type: "text", text: note }],
     fallback: `Added: ${seriesName(url)}\n\n${note}`,
   };
@@ -190,7 +190,7 @@ function search(title) {
   const media = found.filter(m => !over(m)).concat(found.filter(over));
   const cards = media.map(m => {
     const have = mine.indexOf(String(m.id)) >= 0;
-    return bubble(animeName(m), about(m) + (have ? " · on your list" : over(m) ? " · finished" : ""), m.coverImage && m.coverImage.large, null, null,
+    return bubble(animeName(m), about(m) + (have ? " · on your list" : over(m) ? " · finished" : ""), m.coverImage && m.coverImage.large, null,
                   have ? button("Remove", "del " + m.id) : over(m) ? null : button("Add", "add " + m.id, true));
   });
   return { messages: [carousel(`Anime matching "${title}"`.slice(0, 300), cards)],
@@ -211,7 +211,7 @@ function added(a) {
   const note = `If it's on YouTube with Thai subs, send its Thai name so the card can open the episode:\nthai ชื่อไทย\n\n` +
                `If an episode aired in the past week, you'll get an alert for it at the next check.`;
   return {
-    messages: [{ type: "flex", altText: "Added " + a.name, contents: bubble(a.name, "Added · " + a.about, a.cover, null, "kilo", button("Undo", "undo")) },
+    messages: [{ type: "flex", altText: "Added " + a.name, contents: bubble(a.name, "Added · " + a.about, a.cover, "kilo", button("Undo", "undo")) },
                { type: "text", text: note }],
     fallback: `Added: ${a.name}\n(${a.about})\n\n${note}\n\nWrong show? Send: undo`,
   };
@@ -238,8 +238,8 @@ function addThai(thai) {
 
 function remove(word) {
   if (!word) return "Send it like this:\nremove reborn-rich";
-  const w = word.toLowerCase();
-  const hits = [].concat.apply([], readFiles(["urls.txt", "anime.txt"]).map(tracked)).filter(l => label(l).toLowerCase().includes(w));
+  const plain = t => t.toLowerCase().replace(/[-\s]+/g, " "), w = plain(word);  // as the list shows it, or as in its link
+  const hits = [].concat.apply([], readFiles(["urls.txt", "anime.txt"]).map(tracked)).filter(l => plain(label(l)).includes(w));
   if (!hits.length) return `Nothing matches "${word}". Send "list" to see the names.`;
   if (hits.length > 1) return `More than one matches "${word}":\n` + hits.map(l => "- " + label(l)).join("\n") + "\nSend a longer part of the name.";
   return removed(removeLine(lineKey(hits[0])));
@@ -250,34 +250,54 @@ function list() {
   const got = UrlFetchApp.fetchAll([github("get", "urls.txt"), github("get", "anime.txt"), published("library.json"), published("schedule.json")]);
   const [urls, titles] = got.slice(0, 2).map(fileIn).map(tracked), [lib, sched] = got.slice(2).map(r => JSON.parse(r.getContentText())), now = Date.now();
   const shows = sched.shows.concat(sched.ended || []);
-  const off = l => button("Remove", "del " + lineKey(l));
-  const manga = urls.map(l => {
-    const m = lib.manga.find(x => x.url === l.trim());
-    return bubble(m ? m.name : label(l), m && m.latest ? "Latest " + m.latest : "Waiting for first check", m && m.cover, m && m.open, null, off(l));
-  });
   const anime = titles.map(l => {
     const s = shows.find(x => String(x.id) === lineKey(l));
-    if (!s) return bubble(label(l), "Waiting for first check", null, null, null, off(l));
+    if (!s) return { name: label(l), sub: "Waiting for first check", key: lineKey(l) };
     const next = s.episodes.find(e => e.at * 1000 > now), last = Math.max.apply(null, Object.keys(s.old || {}).map(Number).concat(0));
-    const sub = next ? `Next EP ${pad(next.ep)} · ${Utilities.formatDate(new Date(next.at * 1000), "Asia/Bangkok", "EEE d MMM HH:mm")}`
-                     : last ? (last >= s.total ? "Finished" : "Latest") + ` · EP ${pad(last)}` : "No date yet";
-    return bubble(s.name, sub, s.cover, null, null, off(l));
+    const sub = next ? `EP ${pad(next.ep)} · ${Utilities.formatDate(new Date(next.at * 1000), "Asia/Bangkok", "d MMM HH:mm")}`
+                     : last ? (s.total && last >= s.total ? "Finished" : "Latest") + ` · EP ${pad(last)}` : "No date yet";
+    return { name: s.name, sub: sub, cover: s.cover, key: lineKey(l), at: next ? next.at : 1e12 };
+  }).sort((a, b) => (a.at || 1e12) - (b.at || 1e12));  // the next to air first
+  const manga = urls.map(l => {
+    const m = lib.manga.find(x => x.url === l.trim());
+    return { name: readable(m ? m.name : label(l)), sub: m && m.latest ? "Latest · " + m.latest : "Waiting for first check", cover: m && m.cover, uri: m && m.open, key: lineKey(l) };
   });
-  const rows = chunks(anime, 12).map((b, i, all) => carousel(`Anime ${i + 1}/${all.length}`, b))
-    .concat(chunks(manga, 12).map((b, i, all) => carousel(`Manga ${i + 1}/${all.length}`, b)));
+  const rows = pages("Anime", anime).concat(pages("Manga", manga));
   const names = (what, a) => `${what} (${a.length})\n${a.map(l => "- " + label(l)).join("\n")}`, text = names("Manga", urls) + "\n\n" + names("Anime", titles);
   return { messages: rows.length <= 5 ? rows : rows.slice(0, 4).concat([{ type: "text", text: text.slice(0, 4900) }]), fallback: text };
 }
 
-function bubble(name, sub, image, uri, size, foot) {
+// a name that's only a link's words: from-the-grave-and-back -> From The Grave And Back
+const readable = name => /^[a-z0-9]+(-[^\s-]+){2,}$/.test(name) ? name.replace(/-/g, " ").replace(/\b[a-z]/g, c => c.toUpperCase()) : name;
+const isPicture = url => /^https:\/\/\S+\.(jpe?g|png)(\?\S*)?$/i.test(url || "");  // LINE cards show JPEG/PNG over https only
+
+// a list as swipeable pages in the anime website's style and light colours (SITE in watch.py): on its grey, a white card of 5
+// rows, each its cover, name, detail and a Remove pill. LINE takes 12 pages and 50 KB a message, so 6 pages at most in one.
+function pages(what, items) {
+  const text = (t, size, color, more) => ({ type: "text", text: t, size: size, color: color, wrap: true, ...more });
+  const row = i => ({ type: "box", layout: "horizontal", alignItems: "center", spacing: "md", paddingTop: "9px", paddingBottom: "9px",
+    ...(i.uri ? { action: { type: "uri", label: "open", uri: i.uri } } : {}), contents: [
+      { type: "box", layout: "vertical", flex: 0, width: "40px", height: "54px", cornerRadius: "9px", backgroundColor: "#F1F1F2",
+        contents: isPicture(i.cover) ? [{ type: "image", url: i.cover, size: "full", aspectMode: "cover", aspectRatio: "20:27" }] : [] },
+      { type: "box", layout: "vertical", flex: 1, contents: [text(i.name, "sm", "#17171A", { weight: "bold", maxLines: 2 }), text(i.sub, "xs", "#6B6B73", { margin: "xs" })] },
+      { type: "box", layout: "vertical", flex: 0, cornerRadius: "99px", backgroundColor: "#FFE9E7", paddingTop: "7px", paddingBottom: "7px", paddingStart: "10px", paddingEnd: "10px",
+        action: { type: "postback", label: "Remove", data: "del " + i.key }, contents: [text("Remove", "xs", "#B8443E", { weight: "bold", wrap: false })] },
+    ] });
+  const bubbles = chunks(items, 5).map((five, n, all) => ({ type: "bubble", size: "mega", body: { type: "box", layout: "vertical", backgroundColor: "#F5F5F7", paddingAll: "11px", paddingTop: "14px", spacing: "md", contents: [
+    { type: "box", layout: "horizontal", paddingStart: "6px", paddingEnd: "6px", alignItems: "center", contents: [
+      text(what, "md", "#17171A", { weight: "bold" }), text(`${items.length} · page ${n + 1} of ${all.length}`, "xs", "#6B6B73", { align: "end" })] },
+    { type: "box", layout: "vertical", backgroundColor: "#FFFFFF", cornerRadius: "20px", paddingStart: "12px", paddingEnd: "12px", paddingTop: "3px", paddingBottom: "3px",
+      contents: [].concat.apply([], five.map((i, k) => (k ? [{ type: "separator", color: "#E9E9EC" }] : []).concat(row(i)))) } ] } }));
+  return chunks(bubbles, 6).map(b => carousel(`Your ${what.toLowerCase()} (${items.length})`, b));
+}
+
+function bubble(name, sub, image, size, foot) {
   const card = { type: "bubble", size: size || "micro",
     body: { type: "box", layout: "vertical", spacing: "xs", paddingAll: "10px", contents: [
       { type: "text", text: name, size: "xs", weight: "bold", wrap: true, maxLines: 2 },
       { type: "text", text: sub, size: "xxs", color: "#8E8E93", wrap: true, maxLines: 2 } ] } };
-  if (image && /^https:\/\/\S+\.(jpe?g|png)(\?\S*)?$/i.test(image))  // LINE cards show JPEG/PNG over https only
+  if (isPicture(image))
     card.hero = { type: "image", url: image, size: "full", aspectRatio: "3:4", aspectMode: "cover" };
-  if (uri && !foot) card.action = { type: "uri", label: "open", uri: uri };
-  if (uri && foot && card.hero) card.hero.action = { type: "uri", label: "open", uri: uri };  // the picture opens it, the button is its own
   if (foot) card.footer = { type: "box", layout: "vertical", paddingAll: "8px", paddingTop: "0px", contents: [foot] };
   return card;
 }
