@@ -12,7 +12,7 @@
 
 const REPO = "IsaraApae/alert-watch";
 const BRANCH = "main";
-const KNOWN_SITES = ["manga-lc.net", "black-manga.com", "speed-manga.net", "slow-manga.net", "webtoons.com"];
+const KNOWN_SITES = ["manga-lc.net", "comicgo.to", "black-manga.com", "speed-manga.net", "slow-manga.net", "webtoons.com"];
 const HELP = [
   "Send an anime's title, then tap Add on its card.",
   "Send a manga or Webtoon link to add that series.",

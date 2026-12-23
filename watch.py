@@ -36,7 +36,10 @@ def save(state):
 
 
 def chapters(url, html):
-    """{chapter id: chapter link} on a series page: sub-links of the page (Madara theme) + data-num items (MangaReader theme)."""
+    """{chapter id: chapter link} on a series page: sub-links of the page (Madara theme) + data-num items (MangaReader theme)
+    or, on comicgo.to (where manga-lc sends most of its series since Dec 2026), its chapter rows, as "ch-94"."""
+    if site := re.search(r'<link rel="canonical" href="(https://comicgo\.to/)', html):
+        return {"ch-" + n.replace(".", "_"): site[1] + h.lstrip("/") for n, h in re.findall(r'data-ch-num="([\d.]+)"[^>]*><a [^>]*?href="([^"]+)"', html)}
     base = unquote(url).rstrip("/") + "/"
     out, placeholders = {}, set()
     for h, text in re.findall(r'href="([^"#]+)"[^>]*>([^<]*)', html):
@@ -2250,16 +2253,26 @@ def manga(state, urls):
     """The manga and WEBTOON alerts, from the pages main started reading in the background."""
     labels = state.setdefault("chapter_labels", {})  # {WEBTOON series: "Chapter 140", its newest (in the app), for the LINE list}
     newest = state.setdefault("webtoon_newest", {})  # {WEBTOON series: its newest free chapter}, for the series in WEBTOON_TWINS
+    unread = state.setdefault("unread", {})  # {series: when it could first not be read; 0 once you've been told}
+    for url in [u for u in unread if u not in urls]:
+        del unread[url]
+    try:
+        covers = {m["url"]: m["cover"] for m in json.loads((HERE / "library.json").read_text(encoding="utf-8"))["manga"]}
+    except Exception:
+        covers = {}
     for url in urls:
         name = series_slug(url)
         try:
             found = webtoon(url) if "webtoons.com" in url else chapters(url, get(url))
         except Exception as e:
             print(f"FAIL {name}: {e}", file=sys.stderr)
+            unread.setdefault(url, time.time())
             continue
         if not found:  # blocked / layout changed: keep old state, don't treat as "no chapters"
             print(f"EMPTY {name}", file=sys.stderr)
+            unread.setdefault(url, time.time())
             continue
+        unread.pop(url, None)
         no = "webtoons.com" in url and re.search(r"title_no=(\d+)", url)[1]
         real = {}  # a WEBTOON series' episodes as chapters, from their titles: {"EP.48": 47.0} (its own numbers count notices too)
         if no:
@@ -2294,6 +2307,9 @@ def manga(state, urls):
             except Exception as e:  # keep the last count
                 print(f"FAIL webtoon {name}: {e}", file=sys.stderr)
         new = sorted(set(found) - set(state[url])) if url in state else []  # first sight of a url = seed silently
+        if new and new[0].startswith("ch-"):  # comicgo.to: only what's past the newest one recorded (under the old site's ids, or
+            last = max(map(chapter_number, state[url]), default=0)  # further back than the 100 its page shows)
+            new = [c for c in new if chapter_number(c) > last]
         if new and twin and re.search(r"title_no=(\d+)", twin)[1] in {*WEBTOON_LOCKED, *WEBTOON_WEEKLY}:
             # the app's own card already gave every chapter up to its count (Chapter 99 at Tuesday 22:00): the manga site
             # catching up to one of them (Chapter 96 at 00:10) is no news
@@ -2323,12 +2339,19 @@ def manga(state, urls):
             else:  # cover card that opens the first new chapter; the text version lists each new chapter's link
                 links = {c: quote(found[c], safe=":/%?=&#") for c in new}
                 text = "\n".join(f"Chapter {number(c):g}\n{links[c]}" for c in new)
-                image = cover(url)[1]
+                image = covers.get(url) or cover(url)[1]  # the LINE list's (comicgo.to's own is a wide banner)
                 title = twin and cover(twin)[0]  # a series also on WEBTOON: its WEBTOON title, as in the LINE list
                 out = notify(f"New chapter: {title or name}", shown, text, image and quote(image, safe=":/%?=&"), links[new[0]])
         print(f"{name}: {len(found)} chapters, {len(new)} new" + ("" if out else " (LINE didn't take the card: the next check sends it)"))
         # (new chapters whose card LINE didn't take stay unrecorded, so they are new again at the next check)
         state[url] = sorted((set(found) - (set() if out else set(new))) | set(state.get(url, [])))
+    # a series that couldn't be read for a day (its site moved, changed or blocks us): said once, in one message, or its
+    # chapters would just stop coming without a word
+    lost = [u for u, since in unread.items() if since and time.time() - since > 86400]
+    if lost:
+        names = "\n".join(f"- {series_slug(u)}" for u in lost)
+        if notify("Can't read these series", f"{len(lost)} for a day", f"No alerts for them since yesterday. Their site may have moved or changed:\n{names}"):
+            unread.update(dict.fromkeys(lost, 0))
 
 
 def main():
@@ -2633,6 +2656,28 @@ if __name__ == "__main__":
                 manga(st, ["https://x.net/manga/a/"])
             assert st["https://x.net/manga/a/"] == want, st
         assert sent == ["Chapter 2", "Chapter 2"], sent
+        # a series that moved to comicgo.to: its chapters past the last one recorded under the old ids, once, from its
+        # chapter rows only (not the "coming soon" links); 94.5 counts too
+        row = lambda n: f'<li data-ch-id="x" data-ch-num="{n}" hidden><a class="r" href="/read/a-ch-{n}">{n}</a></li>'
+        moved = '<link rel="canonical" href="https://comicgo.to/comic/a"><a href="/read/a-ch-96">96</a>'
+        assert chapters("https://x.net/manga/a/", moved + row(94)) == {"ch-94": "https://comicgo.to/read/a-ch-94"}
+        st, sent, pages = {"https://x.net/manga/a/": ["ซีซั่น-1/ตอนที่-92", "ซีซั่น-1/ตอนที่-9"]}, [], [moved + "".join(map(row, r)) for r in
+              (["94.5", 94, 93, 92, 91], ["94.5", 94, 93, 92, 91, 90], [95, "94.5"])]
+        with mock.patch(__name__ + ".get", lambda u: pages[0]), mock.patch(__name__ + ".cover", lambda u: (None, None)), \
+                mock.patch(__name__ + ".notify", lambda title, msg, links, *a: sent.append(msg) or True), mock.patch("builtins.print"):
+            while pages:
+                manga(st, ["https://x.net/manga/a/"])
+                pages.pop(0)
+        assert sent == ["Chapter 93-94, 94.5", "Chapter 95"], sent
+        # a series that can't be read: said once, after a day, and again only if it came back in between
+        sent, clock, page_now = [], [1e9], ["", "", "", page, "", ""]
+        with mock.patch(__name__ + ".get", lambda u: page_now[0]), mock.patch(__name__ + ".cover", lambda u: (None, None)), mock.patch("builtins.print"), \
+                mock.patch("time.time", lambda: clock[0]), mock.patch(__name__ + ".notify", lambda title, *a: sent.append(title) or True):
+            st, told = {"https://x.net/manga/a/": ["c-1", "c-2"]}, []
+            while page_now:
+                manga(st, ["https://x.net/manga/a/"])
+                told.append(len(sent)); clock[0] += 90000; page_now.pop(0)
+        assert told == [0, 1, 1, 1, 1, 2] and st["https://x.net/manga/a/"] == ["c-1", "c-2"], told
         # WEBTOON's count never goes down: its feed coming back short (4) or empty for one check doesn't get Chapter 5's card sent again
         twin, feeds = "https://www.webtoons.com/th/x/y/list?title_no=1", [{"EP.5": 5.0}, {"EP.4": 4.0}, {"EP.5": 5.0}, {}, {"EP.6": 6.0}]
         st, sent = {"https://x.net/manga/a/": ["c-1", "c-2"], "webtoon_app": {twin: 5}}, []
