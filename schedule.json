@@ -1,7 +1,8 @@
 {
- "updated": 1798039821,
+ "updated": 1798042516,
  "shows": [
   {
+   "id": 159042,
    "name": "Reincarnated as a Sword Season 2",
    "label": "Fall 2026, ONA",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
@@ -13,9 +14,24 @@
      "at": 1797435000.0,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=JeyyRJx2MXU"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=j7zFyWX6t8M",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=xdFJROV84ZM",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=orvbliz0Yis",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=EZzAhqKWiMU",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=IGOoHJ_WtQg",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=TsbvBtwDS6Q",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=hpEMbywAr7Q",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=mj2B-peRruE",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=f1kDx5lqCTw",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=T7PWePGMuu0",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=4DVwnM5KYPg",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=JeyyRJx2MXU"
+   }
   },
   {
+   "id": 213805,
    "name": "The Ramparts of Ice Season 2",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213805-Nokui3uWlIlw.png",
@@ -31,9 +47,24 @@
      "ep": 13,
      "at": 1798731000.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://animegojos.com/list/3165/#ep-1",
+    "2": "https://animegojos.com/list/3165/#ep-2",
+    "3": "https://animegojos.com/list/3165/#ep-3",
+    "4": "https://animegojos.com/list/3165/#ep-4",
+    "5": "https://animegojos.com/list/3165/#ep-5",
+    "6": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-6/",
+    "7": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-7/",
+    "8": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-8/",
+    "9": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-9/",
+    "10": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-10/",
+    "11": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-11/",
+    "12": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-12/"
+   }
   },
   {
+   "id": 195516,
    "name": "The Apothecary Diaries Season 3",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195516-MJpUZlOberqH.jpg",
@@ -45,9 +76,24 @@
      "at": 1797606000.0,
      "watch": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-12/"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://animegojos.com/list/3120/#ep-1",
+    "2": "https://animegojos.com/list/3120/#ep-2",
+    "3": "https://animegojos.com/list/3120/#ep-3",
+    "4": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-4/",
+    "5": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-5/",
+    "6": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-6/",
+    "7": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-7/",
+    "8": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-8/",
+    "9": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-9/",
+    "10": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/",
+    "11": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-11/",
+    "12": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-12/"
+   }
   },
   {
+   "id": 178083,
    "name": "Tokyo Revengers Season 4",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178083-bg7pg6TCHwtG.jpg",
@@ -63,9 +109,24 @@
      "ep": 13,
      "at": 1798218000.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://animegojos.com/list/3171/#ep-1",
+    "2": "https://animegojos.com/list/3171/#ep-2",
+    "3": "https://animegojos.com/list/3171/#ep-3",
+    "4": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-4/",
+    "5": "https://animegojos.com/list/3171/#ep-5",
+    "6": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-6/",
+    "7": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-7/",
+    "8": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-8/",
+    "9": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-9/",
+    "10": "https://animegojos.com/list/3171/#ep-10",
+    "11": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-11/",
+    "12": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-12/"
+   }
   },
   {
+   "id": 191656,
    "name": "Even the Student Council Has Its Holes!",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191656-xFHtxM8SUTdU.png",
@@ -81,9 +142,23 @@
      "ep": 12,
      "at": 1798304400.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://animegojos.com/list/3211/#ep-1",
+    "2": "https://animegojos.com/list/3211/#ep-2",
+    "3": "https://animegojos.com/list/3211/#ep-3",
+    "4": "https://animegojos.com/list/3211/#ep-4",
+    "5": "https://animegojos.com/list/3211/#ep-5",
+    "6": "https://animegojos.com/list/3211/#ep-6",
+    "7": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-7/",
+    "8": "https://www.sm-anime.com/episode/48333/",
+    "9": "https://www.sm-anime.com/episode/48438/",
+    "10": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-10/",
+    "11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/"
+   }
   },
   {
+   "id": 209872,
    "name": "Ranma 1/2 Season 3",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209872-RBeVPqwejHFp.jpg",
@@ -95,9 +170,24 @@
      "at": 1797699600.0,
      "watch": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://animegojos.com/list/3197/#ep-1",
+    "2": "https://animegojos.com/list/3197/#ep-2",
+    "3": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-3/",
+    "4": "https://animegojos.com/list/3197/#ep-4",
+    "5": "https://animegojos.com/list/3197/#ep-5",
+    "6": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-6/",
+    "7": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-7/",
+    "8": "https://animegojos.com/list/3197/#ep-8",
+    "9": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-9/",
+    "10": "https://animegojos.com/list/3197/#ep-10",
+    "11": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-11/",
+    "12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/"
+   }
   },
   {
+   "id": 189123,
    "name": "Blue Box Season 2",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189123-0secXELIhkIW.jpg",
@@ -113,9 +203,23 @@
      "ep": 12,
      "at": 1798358400.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://animegojos.com/list/3200/#ep-1",
+    "2": "https://animegojos.com/list/3200/#ep-2",
+    "3": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-3/",
+    "4": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-4/",
+    "5": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-5/",
+    "6": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-6/",
+    "7": "https://www.sm-anime.com/episode/48446/",
+    "8": "https://www.sm-anime.com/episode/48541/",
+    "9": "https://www.sm-anime.com/episode/48637/",
+    "10": "https://www.sm-anime.com/episode/48736/",
+    "11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/"
+   }
   },
   {
+   "id": 199426,
    "name": "HOTEL INHUMANS Season 2",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199426-0nBgTV9BrcJn.jpg",
@@ -131,9 +235,24 @@
      "ep": 13,
      "at": 1798386300.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=76Y7yoWqEas",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=lIKdNzbe8Zs",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=sF8mOzYPWO0",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=xtvcQHeP8lg",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=Kn-ZBr94yHI",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=GJvl-JDmW9c",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=nAdSQnMQ-Rc",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=VvC8cTJ2pMs",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=b9Zf9IFPcLU",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=dWhDYrc-6tE",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=L_T2lftaa98",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=WVD7QIki20w"
+   }
   },
   {
+   "id": 152677,
    "name": "The Detective Is Already Dead Season 2",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx152677-gtJbgjE94lCN.png",
@@ -154,9 +273,24 @@
      "ep": 13,
      "at": 1798637400.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=tgFV1mFJyjo",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=Kj9JqWmvY1U",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=6NPWX9lhDOs",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=03Vh_K8laLs",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=xJnaV_6GjmI",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=VeaAeccwH7Y",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=UXpk0UThELE",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=W0f8rntThtA",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=Xp_wtgpGesk",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=ZyIDfPlW5tU",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=Hx3BJ_-Rg3U",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=Ojj1Toxqd7c"
+   }
   },
   {
+   "id": 176314,
    "name": "Sasaki and Peeps Season 2",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176314-lpvca6vjmkeO.jpg",
@@ -173,9 +307,24 @@
      "at": 1798030800.0,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=dXdMVh-x2co"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=5CJoLBIpuqk",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=TjGM9bk2_ro",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=HS7nRZFlsus",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=jxgkllSPv90",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=gY3Q9g2d7rk",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=lXeTrODvcco",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=FripBItEz_U",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=uHcLnAUP2tY",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=eTW8ZDZSPBk",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=N7tVm5PxAtE",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=_vZMayk_xwQ",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=dXdMVh-x2co"
+   }
   },
   {
+   "id": 212503,
    "name": "The Iceblade Sorcerer Shall Rule the World Season 2",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212503-sXBpRZr96c4e.jpg",
@@ -191,9 +340,23 @@
      "ep": 12,
      "at": 1798736400.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=tbjuv-4yZH0",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=zjnWI-S177s",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=-rE0g4d-NOk",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=MaiFbEUDziI",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=tCyyGcYUdQE",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=1XP1FGTWC70",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=Q9e4ryzZf1U",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=HZjUZXsdqeA",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=XSWcnvllAAA",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=_TFgamopwWM",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=IfyrImL8Ytc"
+   }
   },
   {
+   "id": 213657,
    "name": "Mission: Yozakura Family Season 2 Cour 2",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213657-ORNXVEBCjXaz.jpg",
@@ -209,9 +372,23 @@
      "ep": 12,
      "at": 1798358400.0
     }
-   ]
+   ],
+   "old": {
+    "1": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-13",
+    "2": "https://animegojos.com/list/2927/#ep-14",
+    "3": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-15",
+    "4": "https://animegojos.com/list/2927/#ep-16",
+    "5": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-17",
+    "6": "https://animegojos.com/list/2927/#ep-18",
+    "7": "https://animegojos.com/list/2927/#ep-19",
+    "8": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-20",
+    "9": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-21",
+    "10": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-22",
+    "11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23"
+   }
   },
   {
+   "id": 198727,
    "name": "Chitose Is in the Ramune Bottle 2nd Cour",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198727-BL0JTpg0G8tq.jpg",
@@ -228,9 +405,23 @@
      "at": 1797957000.0,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=xY_FmRCqHOE"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=L9FhKX7WXME",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=HX7tTC4GhsY",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=RJOhg0vBFEA",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=hs00qx9wHLI",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=ug7_Sjh-OOM",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=tEJsXffElZQ",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=fyEa9313Dus",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=ibe-Sd9dpRU",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=8AWTGztPx2c",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=q14IXEzYOKw",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=xY_FmRCqHOE"
+   }
   },
   {
+   "id": 202250,
    "name": "Magic Repo Man",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202250-mpm2cvr92Au2.jpg",
@@ -242,9 +433,24 @@
      "at": 1797703200.0,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=NkPT6YPoI84",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=odxiIyNVIcY",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=HChhn5U9nvM",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=9WgIdBi9wmw",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=iZVNpTACorQ",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=ApTAib-ab0o",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=MAG-tQLKfFU",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=P90v2eMmu6c",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=1HWkNePfJ3U",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=9Qmyv0hvNqY",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=4_Th4UTkP4o",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM"
+   }
   },
   {
+   "id": 206401,
    "name": "FX Senshi Kurumi-chan",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206401-8cAebkI0i8BA.png",
@@ -255,15 +461,25 @@
      "ep": 12,
      "at": 1797510600.0,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=coYjVwJv44I"
-    },
-    {
-     "ep": 1,
-     "at": 1798124400.0,
-     "watch": "https://isaraapae.github.io/alert-watch/b.html?v=LkuR5TFFb94"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=LkuR5TFFb94",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=U3NHBacTiv0",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=Q_mbTgUGAxI",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=MWZPtKMM08c",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=yeMPSOTEJPE",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=K0MzapNzy78",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=gbMZFECYMeE",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=qF4PMnN5lkQ",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=ffKJo9tpYvs",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=s8g2XlCBKrA",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=aCn0bstXcw8",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=coYjVwJv44I"
+   }
   },
   {
+   "id": 207329,
    "name": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b207329-6VPeZIDfF4Sr.png",
@@ -275,9 +491,24 @@
      "at": 1797953400.0,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=fE1UeAGE85Q"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=q4mX4PIIpzQ",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=MvPs_e__QL4",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=PCRNUokasJQ",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=deQREi1FxCg",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=t7rgsiLuxzA",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=WvNfDUNw-fg",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=iXyrCeDFwE4",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=tEpPBBiE22s",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=PO40fMX7wCg",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=OT4Hoq9_o0Q",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=rb6PI0_6Oos",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=fE1UeAGE85Q"
+   }
   },
   {
+   "id": 211778,
    "name": "The World's Strongest Witch",
    "label": "Fall 2026, TV",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211778-0MXK5HqVFBYH.jpg",
@@ -294,7 +525,90 @@
      "at": 1798030800.0,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=_ZtMvB4DYvU"
     }
-   ]
+   ],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=ORpFGIwAVj4",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=o0WMytbiXUg",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=9Vg0ndf8_u8",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=PuJXWvfkZkQ",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=kB8isgcPeAg",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=v_O9SFqW-yk",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=bPrKErZ_lHM",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=DyK0MakyxIc",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=MmktN9LKnCM",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=wHLZm18j6OM",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=epSSsgKduuw",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=_ZtMvB4DYvU"
+   }
+  }
+ ],
+ "ended": [
+  {
+   "id": 185756,
+   "name": "As a Reincarnated Aristocrat Season 3",
+   "label": "Fall 2026, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185756-xPCl0RyQ7fXD.jpg",
+   "total": 12,
+   "where": "Ani-One Thailand",
+   "episodes": [],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=63NiJWbJsSE",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=sxMfaBCHfRM",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=ocZG0w7HgLU",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=nCYhRXyGYKE",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=0lFMaXXoYsQ",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=yFbyxrYaSs4",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=Nl1Onan5ziY",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=CoSrmloKHX8",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=omMuU4ahjo8",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=Cwp5sqQD2Sk",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=Jl-jBSowHb0",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=DzhiW43PtSs"
+   }
+  },
+  {
+   "id": 195539,
+   "name": "Cyberpunk: Edgerunners 2",
+   "label": "Fall 2026, ONA",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195539-4LdfmKIHzuxr.png",
+   "total": 10,
+   "where": "Netflix",
+   "episodes": [],
+   "old": {
+    "1": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-1/",
+    "2": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-2/",
+    "3": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-3/",
+    "4": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-4/",
+    "5": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-5/",
+    "6": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-6/",
+    "7": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-7/",
+    "8": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-8/",
+    "9": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-9/",
+    "10": "https://animeruka.com/ep/cyberpunk-edgerunners-season-2-ep-10/"
+   }
+  },
+  {
+   "id": 210482,
+   "name": "JoJo Part 7: Steel Ball Run 2nd-3rd Stage",
+   "label": "Fall 2026, ONA",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210482-P1VNKbqdJ6Zj.jpg",
+   "total": 12,
+   "where": "Netflix",
+   "episodes": [],
+   "old": {
+    "1": "https://animegojos.com/list/2831/#ep-1",
+    "2": "https://animegojos.com/list/2831/#ep-2",
+    "3": "https://animegojos.com/list/2831/#ep-3",
+    "4": "https://animegojos.com/list/2831/#ep-4",
+    "5": "https://animegojos.com/list/2831/#ep-5",
+    "6": "https://animegojos.com/list/2831/#ep-6",
+    "7": "https://animegojos.com/list/2831/#ep-7",
+    "8": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-8/",
+    "9": "https://animegojos.com/list/2831/#ep-9",
+    "10": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-10/",
+    "11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-11/",
+    "12": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/"
+   }
   }
  ]
 }

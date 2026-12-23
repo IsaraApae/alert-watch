@@ -5957,7 +5957,15 @@
   "198727:11": "https://isaraapae.github.io/alert-watch/b.html?v=xY_FmRCqHOE",
   "176314:12": "https://isaraapae.github.io/alert-watch/b.html?v=dXdMVh-x2co",
   "211778:12": "https://isaraapae.github.io/alert-watch/b.html?v=_ZtMvB4DYvU",
-  "152677:12": "https://isaraapae.github.io/alert-watch/b.html?v=Ojj1Toxqd7c"
+  "152677:12": "https://isaraapae.github.io/alert-watch/b.html?v=Ojj1Toxqd7c",
+  "159042:1": "https://isaraapae.github.io/alert-watch/b.html?v=j7zFyWX6t8M",
+  "210482:0": "https://animegojos.com/list/2831/#ep-1",
+  "210482:1": "https://animegojos.com/list/2831/#ep-2",
+  "211778:1": "https://isaraapae.github.io/alert-watch/b.html?v=ORpFGIwAVj4",
+  "211778:2": "https://isaraapae.github.io/alert-watch/b.html?v=o0WMytbiXUg",
+  "211778:3": "https://isaraapae.github.io/alert-watch/b.html?v=9Vg0ndf8_u8",
+  "211778:4": "https://isaraapae.github.io/alert-watch/b.html?v=PuJXWvfkZkQ",
+  "211778:5": "https://isaraapae.github.io/alert-watch/b.html?v=kB8isgcPeAg"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -6084,7 +6092,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798042214,
+ "anime_checked": 1798042511,
  "mal_totals": {
   "60601": [
    12,
@@ -6240,7 +6248,6 @@
   "206401:10": 1796301000.0,
   "206401:11": 1796905800.0,
   "206401:12": 1797510600.0,
-  "206401:1": 1798124400.0,
   "202250:9": 1795883400.0,
   "202250:10": 1796488200.0,
   "202250:11": 1797093000.0,
@@ -6668,5 +6675,10 @@
  "f1_seen": {},
  "f1_grid": {},
  "f1_grid_seen": {},
- "f1_no_timing": []
+ "f1_no_timing": [],
+ "older_tried": {
+  "159042": 1798042516,
+  "210482": 1798042516,
+  "211778": 1798042516
+ }
 }
