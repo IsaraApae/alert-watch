@@ -59,7 +59,8 @@ function locked(work) {  // two quick changes must not overwrite each other's ed
   try { return work(); } finally { lock.releaseLock(); }
 }
 
-// The website's Shows tab: {site: 1, pass, action: "check", "add", "remove" or "undo", id: AniList id} -> {ok, name} or {ok: false, error}.
+// The website's Shows tab: {site: 1, pass, action: "check", "add", "remove" or "undo", id: AniList id, or several to
+// remove} -> {ok, name} or {ok: false, error}.
 // After 10 wrong passcodes it takes none for an hour (LINE still works), so it can't be guessed.
 function fromSite(body, props) {
   const pass = props.getProperty("SITE_PASSCODE") || "", cache = CacheService.getScriptCache();
@@ -75,6 +76,7 @@ function fromSite(body, props) {
       const id = String(body.id || "");
       if (body.action === "check") return { ok: true };
       if (body.action === "undo") return { ok: true, name: undo() };
+      if (body.action === "remove" && /^\d{1,9}(,\d{1,9})+$/.test(id)) return { ok: true, name: removeLines(id.split(",")).length + " shows" };
       if (!/^\d{1,9}$/.test(id)) throw new Error("no show given");
       if (body.action === "add") return { ok: true, name: addById(id).name };
       if (body.action === "remove") return { ok: true, name: label(removeLine(id)) };
@@ -109,22 +111,24 @@ function tap(data) {
   return "Send the anime's title, for example:\nblue box";
 }
 
-// remembers one change, for Undo; `line` was put in or taken out of `path` at line number `at`
-function remember(path, line, at, wasAdded) {
-  PropertiesService.getScriptProperties().setProperty("LAST", JSON.stringify({ path: path, line: line, at: at, added: wasAdded }));
+// remembers one change, for Undo: `lines` ([{line, at}]) were put in or taken out of `path`, one after another, at line numbers `at`
+function remember(path, lines, wasAdded) {
+  PropertiesService.getScriptProperties().setProperty("LAST", JSON.stringify({ path: path, lines: lines, added: wasAdded }));
 }
 function undo() {  // -> the name of the series it put back or took out
   const props = PropertiesService.getScriptProperties(), last = JSON.parse(props.getProperty("LAST") || "null");
   if (!last) throw new Error("there's nothing to undo");
-  const f = readFile(last.path), lines = f.text.replace(/\n+$/, "").split("\n");
-  const key = lineKey(last.line), at = lines.findIndex(l => l.trim() && !l.startsWith("#") && lineKey(l) === key);  // by its id: the watcher may have filled the line in since
-  if (last.added) {
-    if (at < 0) throw new Error("it's no longer on the list");
-    lines.splice(at, 1);
-  } else if (at < 0) lines.splice(Math.min(last.at, lines.length), 0, last.line);
+  const f = readFile(last.path), lines = f.text.replace(/\n+$/, "").split("\n"), changed = last.lines || [last];  // (one on its own: from before Dec 2026)
+  changed.slice().reverse().forEach(c => {  // the last one first, so each goes back where it was
+    const key = lineKey(c.line), at = lines.findIndex(l => l.trim() && !l.startsWith("#") && lineKey(l) === key);  // by its id: the watcher may have filled the line in since
+    if (last.added) {
+      if (at < 0) throw new Error("it's no longer on the list");
+      lines.splice(at, 1);
+    } else if (at < 0) lines.splice(Math.min(c.at, lines.length), 0, c.line);
+  });
   writeFile(last.path, lines.join("\n") + "\n", f.sha, "Undo from LINE or the website");
   props.deleteProperty("LAST");
-  return label(last.line);
+  return changed.length > 1 ? changed.length + " shows" : label(changed[0].line);
 }
 function undone() { const name = undo(); return "Undone: " + name; }
 
@@ -133,15 +137,18 @@ function lineKey(line) {
   if (!/^\s*https?:/.test(line)) return (line.split("|")[1] || "").trim();
   return "h" + Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, line.trim(), Utilities.Charset.UTF_8).slice(0, 8).map(b => ((b + 256) % 256).toString(16).padStart(2, "0")).join("");
 }
-function removeLine(key) {  // -> the line taken out
-  const path = /^h/.test(key) ? "urls.txt" : "anime.txt", f = readFile(path), lines = f.text.split("\n");
-  const at = lines.findIndex(l => l.trim() && !l.startsWith("#") && lineKey(l) === key);
-  if (at < 0) throw new Error("it's no longer on the list");
-  const line = lines.splice(at, 1)[0];
+function removeLines(keys) {  // all from one file, as one change (one Undo) -> [{line, at}], those taken out
+  const path = /^h/.test(keys[0]) ? "urls.txt" : "anime.txt", f = readFile(path), lines = f.text.split("\n"), out = [];
+  keys.forEach(key => {
+    const at = lines.findIndex(l => l.trim() && !l.startsWith("#") && lineKey(l) === key);
+    if (at >= 0) out.push({ line: lines.splice(at, 1)[0], at: at });
+  });
+  if (!out.length) throw new Error("it's no longer on the list");
   writeFile(path, lines.join("\n"), f.sha, "Remove series from LINE or the website");
-  remember(path, line, at, false);
-  return line;
+  remember(path, out, false);
+  return out;
 }
+const removeLine = key => removeLines([key])[0].line;
 function removed(line) {
   const name = label(line);
   return {
@@ -158,7 +165,7 @@ function addManga(url) {
   const lines = f.text.split("\n").filter(l => l.trim());
   if (lines.some(l => l.trim() === url)) return "Already tracked:\n" + seriesName(url);
   writeFile("urls.txt", lines.concat(url).join("\n") + "\n", f.sha, "Add series from LINE");
-  remember("urls.txt", url, lines.length, true);
+  remember("urls.txt", [{ line: url, at: lines.length }], true);
   const host = url.split("/")[2].replace(/^(www|m)\./, "");
   const untested = KNOWN_SITES.indexOf(host) < 0 ? "\n\nThis site hasn't been tested. If the watcher can't read it, it's skipped." : "";
   const note = `Within 10 minutes it records what's out now; alerts start from the next new chapter.${untested}`;
@@ -204,7 +211,7 @@ function addById(id) {  // -> {name, about, cover}
   if (f.text.split("\n").some(l => !l.startsWith("#") && lineKey(l) === String(m.id))) throw new Error(name + " is already on your list");
   const line = `${name} | ${m.id}`, text = f.text.replace(/\n*$/, "\n");
   writeFile("anime.txt", text + line + "\n", f.sha, "Add anime from LINE or the website");
-  remember("anime.txt", line, text.split("\n").length - 1, true);
+  remember("anime.txt", [{ line: line, at: text.split("\n").length - 1 }], true);
   return { name: name, about: about(m), cover: m.coverImage && m.coverImage.large };
 }
 function added(a) {

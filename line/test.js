@@ -51,6 +51,9 @@ props.SITE_PASSCODE = "correct horse";
 assert(site({ pass: "correct horse", action: "check" }).ok && site({ action: "remove", id: 1 }).wrong); assert.deepEqual(files, before);
 assert.equal(site({ pass: "correct horse", action: "remove", id: 1 }).name, "Blue Box Season 2"); assert(!files["anime.txt"].includes("Blue Box"));
 assert(site({ pass: "correct horse", action: "undo" }).ok); assert.deepEqual(files, before);
+assert.equal(site({ pass: "correct horse", action: "remove", id: [2, 1, 77] }).name, "2 shows"); assert.equal(files["anime.txt"], "# name | id\n");   // several at once, one Undo
+assert.equal(site({ pass: "correct horse", action: "undo" }).name, "2 shows"); assert.deepEqual(files, before);
+assert(!site({ pass: "correct horse", action: "add", id: [9, 8] }).ok); assert.deepEqual(files, before);
 assert.equal(site({ pass: "correct horse", action: "add", id: 9 }).name, "Show 9"); site({ pass: "correct horse", action: "undo" }); assert.deepEqual(files, before);
 for (let i = 0; i < 9; i++) assert(site({ pass: "guess" + i, action: "check" }).wrong);
 assert(!site({ pass: "correct horse", action: "check" }).ok);   // 10 wrong: locked, even for the right one

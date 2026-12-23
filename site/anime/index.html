@@ -133,6 +133,22 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
 .hero .show { position: relative; }
 .row .watch, .row .pill { position: relative; z-index: 1; }
 .pill { border: 0; cursor: pointer; min-height: 36px; border-radius: 999px; padding: 0 14px; background: var(--tint); color: var(--accent); font: 600 14px var(--font); }
+/* choosing several shows to remove: a tick on each cover, and X and Remove in the menu's place */
+.label:has(.chip) { margin-bottom: 3px; }
+.chip { border: 0; cursor: pointer; min-height: 32px; margin: -9px 0 -9px 10px; padding: 0 13px; border-radius: 999px; background: var(--tint); color: var(--accent); font: 600 14px var(--font); }
+.tick { position: absolute; left: 48px; bottom: 6px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--card);
+  box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1.5px var(--text-2); transition: .2s var(--ease); }
+.tick svg { width: 15px; height: 15px; stroke-width: 3; color: #fff; opacity: 0; transform: scale(.4); transition: .2s var(--ease); }
+.row:has([aria-checked="true"]) .tick { background: #E5534C; box-shadow: 0 0 0 2px var(--card); }
+.row:has([aria-checked="true"]) .tick svg { opacity: 1; transform: none; }
+.row:has([aria-checked="true"]) .cover { opacity: .45; }
+.bar { pointer-events: auto; width: 100%; max-width: 380px; display: grid; grid-template-columns: 50px 1fr; gap: 10px; animation: rise .3s var(--ease); }
+@keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+.bar button { cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 50px; padding: 0; border: .5px solid var(--menu-edge); border-radius: 999px;
+  background: var(--menu); color: var(--text); box-shadow: var(--menu-shadow); font: 600 17px var(--font); }
+.bar svg { width: 19px; height: 19px; }
+.bar #go:enabled { border-color: transparent; background: #E5534C; color: #fff; }
+.bar #go:disabled { color: var(--text-2); cursor: default; }
 .row > .ico { width: 18px; height: 18px; color: var(--text-2); flex: none; }
 .search { display: flex; align-items: center; gap: 8px; min-height: 48px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); padding: 0 14px; }
 .search:focus-within { outline: 2px solid var(--accent); }
@@ -151,8 +167,9 @@ dialog::backdrop { background: #0006; }
 .grab { all: unset; cursor: pointer; display: grid; place-items: center; height: 24px; margin: -6px auto -8px; width: 80px; }
 .grab::before { content: ""; width: 36px; height: 5px; border-radius: 9px; background: var(--text-2); opacity: .5; }
 .grab:focus-visible { outline: 2px solid var(--accent); border-radius: 9px; }
+#panel-name { outline: 0; }  /* focused only so that nothing else is; an id, to beat :focus-visible */
 dialog .head { display: flex; gap: 12px; align-items: center; }
-dialog h2 { margin: 0; outline: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
+dialog h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
 .eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
 .eps > * { min-height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--fill); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
 .eps a { background: var(--tint); color: var(--accent); font-weight: 600; }
@@ -184,8 +201,9 @@ dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radiu
 .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: reduce) {
-  .press, .press:active { transition: none; transform: none; }
-  dialog[open] { animation: none; }
+  .press, .press:active, .tick, .tick svg { transition: none; }
+  .press:active { transform: none; }
+  dialog[open], .bar { animation: none; }
 }
 </style>
 </head>
@@ -210,7 +228,8 @@ dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radiu
 </main>
 
 <div class="fade-bottom" aria-hidden="true"></div>
-<div class="dock"><nav class="tabs" aria-label="View">
+<div class="dock"><div class="bar" id="bar" hidden><button type="button" class="press" id="cancel" aria-label="Cancel"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="press" id="go"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10.5 11v5M13.5 11v5"/></svg><span role="status"></span></button></div><nav class="tabs" aria-label="View">
   <a href="./" class="press" data-view="next"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Next</span></a>
   <a href="?v=week" class="press" data-view="week"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Timetable</span></a>
   <a href="?v=aired" class="press" data-view="aired"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Aired</span></a>
@@ -295,7 +314,7 @@ panel.onclick = e => { if (e.target === panel && e.clientY < panel.getBoundingCl
 function fillPanel(show, line, ...rest) {
   const grab = el("button", "grab"), head = el("div", "head"), info = el("div"), h = el("h2", null, show.name);
   grab.type = "button"; grab.setAttribute("aria-label", "Close"); grab.onclick = () => panel.close();
-  h.id = "panel-name"; h.tabIndex = -1; h.autofocus = true;  // else the browser focuses the handle, and Safari rings it
+  h.id = "panel-name"; h.tabIndex = -1; h.autofocus = true;  // else the browser focuses the handle
   info.append(h, el("div", "meta", line)); head.append(cover(show, "", true), info);
   panel.replaceChildren(grab, head, ...rest);
   if (!panel.open) panel.showModal();
@@ -331,21 +350,22 @@ async function ask(action, id) {
   return r.json();
 }
 let busy = false;
-async function change(action, show) {
+async function change(action, show) {  // show: one, or several to remove (one Undo for all)
+  const all = [].concat(show), ids = all.map(s => s.id), name = all.length > 1 ? `${all.length} shows` : all[0].name;
   if (!passcode) return askPasscode(action, show);
   if (busy) return;
   if (panel.open) panel.close();   // the messages show under an open panel
   busy = true; toast(action === "add" ? "Adding…" : action === "remove" ? "Removing…" : "Undoing…");
   let a;
-  try { a = await ask(action, show.id); } catch (e) { a = { ok: false, error: "Couldn't reach the list. Check your connection, then try again." }; }
+  try { a = await ask(action, all.length > 1 && action === "remove" ? ids : ids[0]); } catch (e) { a = { ok: false, error: "Couldn't reach the list. Check your connection, then try again." }; }
   busy = false;
   if (a.wrong) { passcode = null; store("passcode", null); return askPasscode(action, show, a.error); }
   if (!a.ok) { toast(a.error); return; }
-  CHANGES = CHANGES.filter(c => c.id !== show.id);
-  if (action !== "undo") CHANGES.push({ id: show.id, at: Date.now(), added: action === "add" && { id: show.id, name: show.name, cover: show.cover, total: show.total, episodes: [], old: {} } });
+  CHANGES = CHANGES.filter(c => !ids.includes(c.id));
+  if (action !== "undo") CHANGES.push(...all.map(s => ({ id: s.id, at: Date.now(), added: action === "add" && { id: s.id, name: s.name, cover: s.cover, total: s.total, episodes: [], old: {} } })));
   store("changes", CHANGES);
   use();
-  toast(action === "undo" ? `Undone: ${show.name}` : `${action === "add" ? "Added" : "Removed"}: ${show.name}`, action === "undo" ? null : () => change("undo", show));
+  toast(action === "undo" ? `Undone: ${name}` : `${action === "add" ? "Added" : "Removed"}: ${name}`, action === "undo" ? null : () => change("undo", show));
 }
 function askPasscode(action, show, error) {
   document.getElementById("toast").hidden = true;
@@ -354,7 +374,7 @@ function askPasscode(action, show, error) {
   i.type = "password"; i.required = true; i.autocomplete = "current-password"; i.placeholder = "Passcode"; i.setAttribute("aria-label", "Passcode");
   f.append(user, i, b);
   f.onsubmit = ev => { ev.preventDefault(); passcode = i.value; store("passcode", passcode); change(action, show); };
-  fillPanel(show, error || "Enter your passcode, once on this phone", f);
+  fillPanel(show.length > 1 ? { ...show[0], name: `Remove ${show.length} shows` } : [].concat(show)[0], error || "Enter your passcode, once on this phone", f);
   i.focus();
 }
 
@@ -472,6 +492,23 @@ function plainRow(show, meta, end) {
   if (end === CHEVRON) row.insertAdjacentHTML("beforeend", CHEVRON); else if (end) row.append(end);
   return row;
 }
+let picked = null;   // the shows ticked for removing (their ids), while choosing; else null
+function pickRow(show, meta) {
+  const row = plainRow(show, meta), b = el("button", "open", show.name), tick = el("span", "tick");
+  b.type = "button"; b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", picked.has(show.id));
+  b.onclick = () => { if (!picked.delete(show.id)) picked.add(show.id); b.setAttribute("aria-checked", picked.has(show.id)); renderBar(); };
+  tick.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  row.querySelector(".name").replaceChildren(b); row.append(tick);
+  return row;
+}
+function renderBar() {  // in the menu's place while choosing
+  const list = picked ? [...shows, ...ended].filter(s => picked.has(s.id)) : [], bar = document.getElementById("bar"), go = document.getElementById("go");
+  bar.hidden = !picked; document.querySelector(".tabs").hidden = !!picked;
+  bar.querySelector("span").textContent = list.length ? `Remove ${list.length} ${list.length === 1 ? "show" : "shows"}` : "Choose shows to remove";
+  go.disabled = !list.length;
+  go.onclick = () => { picked = null; renderShows(); change("remove", list); };
+}
+document.getElementById("cancel").onclick = () => { picked = null; renderShows(); };
 function renderShows() {  // shows view: what the search found, then every show on the list, finished ones last; each opens its panel
   const box = document.getElementById("week"), mine = new Set([...shows, ...ended].map(s => s.id));
   box.replaceChildren();
@@ -489,10 +526,20 @@ function renderShows() {  // shows view: what the search found, then every show 
   }
   const by = (a, b) => a.name.localeCompare(b.name), newest = s => Math.max(0, ...Object.keys(s.old || {}).map(Number));
   const line = s => (newest(s) ? epText(newest(s), s.total) : s.fresh ? "Added, its episodes show up within 10 minutes" : "No episodes yet") + on(s);
-  const rows = list => [...list].sort(by).map(s => plainRow(s, line(s), CHEVRON));
+  const rows = list => [...list].sort(by).map(s => picked ? pickRow(s, line(s)) : plainRow(s, line(s), CHEVRON));
+  const link = (text, act) => { const b = el("button", "chip press", text); b.type = "button"; b.onclick = () => { act(); renderShows(); }; return b; };
+  const side = n => { const l = box.querySelectorAll(".label")[n]; return l.querySelector("span") || l; };
   const count = (title, list, empty) => { group(box, title, false, rows(list), empty); const n = [...box.querySelectorAll(".label")].pop().querySelector("span"); if (n) n.textContent = `${list.length} ${list.length === 1 ? "show" : "shows"}`; };
-  count("My list", shows, "Nothing here yet.");
-  if (ended.length) count("Finished", ended, "");
+  // finished: every episode is out and none is still to come (the schedule itself keeps a show a week longer, for Aired)
+  const over = s => s.total && newest(s) >= s.total && !s.eps.some(e => e.at > Date.now()), done = [...shows.filter(over), ...ended];
+  count("My list", shows.filter(s => !over(s)), done.length ? "Every show here has finished." : "Nothing here yet.");
+  if (done.length) count("Finished", done, "");
+  const all = list => { const on = () => list.every(s => picked.has(s.id)); return link(on() ? "Clear" : "Select all", () => { const off = on(); list.forEach(s => off ? picked.delete(s.id) : picked.add(s.id)); }); };
+  const airing = shows.filter(s => !over(s)), first = found ? 1 : 0;
+  if (ADMIN && !picked && shows.length + ended.length) side(first).append(link("Select", () => { picked = new Set(); }));
+  if (picked && airing.length) side(first).append(all(airing));
+  if (picked && done.length) side(first + 1).append(all(done));
+  renderBar();
 }
 const q = document.getElementById("q");
 const SEARCH = "query($s:String){Page(perPage:10){media(search:$s,type:ANIME,format_not:MUSIC,sort:[SEARCH_MATCH]){id status episodes season seasonYear format coverImage{large} title{romaji english}}}}";
@@ -522,7 +569,7 @@ function updateHeader() {
 }
 document.querySelectorAll("[data-view]").forEach(a => a.onclick = ev => {  // switch views in place; the address changes so a reload keeps the view
   ev.preventDefault();
-  VIEW = a.dataset.view;
+  VIEW = a.dataset.view; picked = null; renderBar();
   history.replaceState(null, "", VIEW === "next" ? location.pathname : "?v=" + VIEW);
   updateHeader(); renderAll(); window.scrollTo(0, 0);
 });

@@ -14,6 +14,9 @@ Sends a LINE message (official account **Alert Watch**) when a tracked manga cha
   <img src="docs/aired.webp" width="400" alt="Website: episodes aired over the past week, with Watch buttons, light and dark">
   <img src="docs/shows.webp" width="400" alt="Website: a show's panel with a button for every episode, over the list of shows, light and dark">
 </p>
+<p>
+  <img src="docs/select.webp" width="400" alt="Website: choosing several shows to remove, light and dark">
+</p>
 
 <img src="richmenu.png" width="600" alt="LINE menu: Anime and F1 Live">
 
@@ -79,7 +82,7 @@ Times on the cards are Thai time, and the winner's race time is written as "2:20
 
 ## Editing the lists
 
-On the anime website, open **Shows**: search for an anime and tap **Add**, or tap a show and **Remove from my list**. It asks for the passcode once per phone, shows the change at once, and offers **Undo**.
+On the anime website, open **Shows**: search for an anime and tap **Add**, or tap a show and **Remove from my list**. To remove several at once, tap **Select**, tick them (or **Select all**), then **Remove**; one **Undo** brings them all back. A show moves to **Finished** once its last episode is out. It asks for the passcode once per phone, shows the change at once, and offers **Undo**.
 
 On LINE, message Alert Watch:
 
