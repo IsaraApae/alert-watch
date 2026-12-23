@@ -1089,22 +1089,6 @@ WEBTOON_LOCKED = {"6842": 2, "4395": 2, "7294": 3, "5823": 1, "5899": 1, "6718":
 # Reborn Rich Ep.208 and Bad Guy Ep.310 in the app on Wed 14 Oct 2026; one more every Wednesday at 22:00 Thai time, each with a card.
 WED_14_OCT = datetime(2026, 10, 14, 22, 0, tzinfo=timezone(timedelta(hours=7))).timestamp()
 WEBTOON_WEEKLY = {"4861": (208, WED_14_OCT), "2342": (310, WED_14_OCT)}
-# manga-lc.net series that moved to comicgo.to (Dec 2026): read there. manga-lc sends visitors in Thailand on to it, but shows
-# GitHub's servers its old pages, which get no new chapters. (A series that moves later: open it in Thailand, add its new address.)
-MOVED = {"https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
-         "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
-         "https://manga-lc.net/manga/the-ultimate-shut-in-โทษที-พื้นที่นี้ห้าม/": "https://comicgo.to/comic/the-ultimate-shut-in",
-         "https://manga-lc.net/manga/99-wooden-stick-99-ท่อนไม้พร้อมบวก/": "https://comicgo.to/comic/99-reinforced-wooden-stick",
-         "https://manga-lc.net/manga/the-delusional-hunter-in-a-another-world/": "https://comicgo.to/comic/the-delusional-hunter-in-another-world",
-         "https://manga-lc.net/manga/secretly-more-powerful-than-the-hero/": "https://comicgo.to/comic/secretly-more-powerful-than-the-hero",
-         "https://manga-lc.net/manga/juvenile-prison/": "https://comicgo.to/comic/juvenile-detention-center",
-         "https://manga-lc.net/manga/a-sense-of-amusement-สนามเด็กล่า/": "https://comicgo.to/comic/a-sense-of-amusement",
-         "https://manga-lc.net/manga/what-a-bountiful-harvest-demon-lord-วิถีชาวนาของราชาปี/": "https://comicgo.to/comic/what-a-bountiful-harvest-demon-lord",
-         "https://manga-lc.net/manga/killer-peter-นักฆ่าย้อนวัย/": "https://comicgo.to/comic/killer-peter",
-         "https://manga-lc.net/manga/the-boy-of-death/": "https://comicgo.to/comic/the-boy-of-death",
-         "https://manga-lc.net/manga/the-money-keeps-piling-up-even-if-i-spend-it-ยิ่งใช้เงินทำไมมั/": "https://comicgo.to/comic/the-money-keeps-piling-up-even-if-i-spend-it",
-         "https://manga-lc.net/manga/solo-leveling-ragnarok/": "https://comicgo.to/comic/solo-leveling-ragnarok",
-         "https://manga-lc.net/manga/reality-quest/": "https://comicgo.to/comic/reality-quest"}
 WEBTOON_TWINS = {"https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392",
                  "https://manga-lc.net/manga/life-changer-voice-phishing-คอลเซ็นเตอร์เปลี่ยน/": "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265",
                  "https://manga-lc.net/manga/reborn-rich/": "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861",
@@ -2239,6 +2223,41 @@ def tracked():
     return [url for url in urls if series_slug(url)]
 
 
+def find_moved(state, urls):
+    """manga-lc.net is moving, series by series, to comicgo.to (since Dec 2026). It sends visitors in Thailand on to the new page but
+    shows GitHub's servers the old one, which gets no new chapters, so once a day each series still there is looked for on
+    comicgo.to: by its names in the site's catalogue for programs, else at the same address name. It's read there from then
+    on (state["moved"]: {address in urls.txt: comicgo.to page}), if its chapters go on from the ones recorded."""
+    moved = state.setdefault("moved", {})
+    for url in [u for u in moved if u not in urls]:
+        del moved[url]
+    left = [u for u in urls if "manga-lc.net/" in u and u not in moved]
+    if not left or time.time() - state.get("moved_checked", 0) < 86400:
+        return
+    plain = lambda n: re.sub(r"[^a-z0-9\u0e00-\u0e7f]", "", n.lower())
+    pages = {}  # {name: its pages}
+    for entry in re.split(r"\n(?=## )", fetch("https://comicgo.to/llms-full.txt")):
+        page, others = re.search(r"- URL: (https://comicgo\.to/comic/(\S+))", entry), re.search(r"ชื่ออื่น: (.*)", entry)
+        for n in [entry.split("\n")[0], page[2], *(others[1].split(" / ") if others else [])] if page else []:
+            pages.setdefault(plain(n), set()).add(page[1])
+    state["moved_checked"] = time.time()
+    path = HERE / "library.json"
+    titles = {m["url"]: m["title"] for m in json.loads(path.read_text(encoding="utf-8"))["manga"]} if path.exists() else {}
+    for url in left:
+        latin, thai = re.match(r"([\x00-\x7f]*?)-?([^\x00-\x7f].*)?$", series_slug(url)).groups()
+        found = set().union(*(pages.get(plain(n), ()) for n in (latin, thai, titles.get(url)) if n and len(plain(n)) > 3))
+        if not found and latin:
+            found = {"https://comicgo.to/comic/" + latin}
+        try:
+            page, = found  # two series with that name: neither
+            newest = max(map(chapter_number, chapters(page, get(page))))
+        except Exception:  # not there (yet)
+            continue
+        if -2 <= newest - max(map(chapter_number, state.get(url, [])), default=newest) <= 50:
+            moved[url] = page
+            print(f"{series_slug(url)}: moved to {page}")
+
+
 def library(state, urls):
     """library.json for the LINE "list" cards: every manga with its cover, latest chapter and where its card opens.
     Covers are fetched once per series and reused; the file is rewritten only when something changed."""
@@ -2258,7 +2277,7 @@ def library(state, urls):
         # and opens there, unless the site is ahead of WEBTOON's newest free chapter
         twin = WEBTOON_TWINS.get(url)
         wt = twin if twin and (not ids or max(map(chapter_number, ids)) <= state.get("webtoon_newest", {}).get(twin, 0)) else url
-        tap = WEBTOON_APP + re.search(r"title_no=(\d+)", wt)[1] if "webtoons.com" in wt else quote(MOVED.get(url, url), safe=":/%")
+        tap = WEBTOON_APP + re.search(r"title_no=(\d+)", wt)[1] if "webtoons.com" in wt else quote(state.get("moved", {}).get(url, url), safe=":/%")
         out.append({"url": url, "name": title or series_slug(url), "title": title, "cover": image,
                     "latest": state.get("chapter_labels", {}).get(url) or (f"Chapter {chapter_number(latest):g}" if latest else ""), "open": tap})
     if old != {m["url"]: m for m in out} or len(old) != len(out):
@@ -2279,7 +2298,7 @@ def manga(state, urls):
     for url in urls:
         name = series_slug(url)
         try:
-            found = webtoon(url) if "webtoons.com" in url else chapters(url, get(MOVED.get(url, url)))
+            found = webtoon(url) if "webtoons.com" in url else chapters(url, get(state.get("moved", {}).get(url, url)))
         except Exception as e:
             print(f"FAIL {name}: {e}", file=sys.stderr)
             unread.setdefault(url, time.time())
@@ -2379,7 +2398,11 @@ def main():
     if not VIDEOS:
         VIDEOS.append(POOL.submit(read_youtube))
     prefetch([BILIBILI_SCHEDULE])
-    prefetch([webtoon_rss(u) if "webtoons.com" in u else MOVED.get(u, u) for u in urls] + [webtoon_rss(t) for t in twins])
+    try:
+        find_moved(state, urls)
+    except Exception as e:  # tried again at the next check; until then they're read where they were
+        print(f"FAIL finding moved manga: {e}", file=sys.stderr)
+    prefetch([webtoon_rss(u) if "webtoons.com" in u else state["moved"].get(u, u) for u in urls] + [webtoon_rss(t) for t in twins])
 
     def run_f1():
         try:
@@ -2685,6 +2708,16 @@ if __name__ == "__main__":
                 manga(st, ["https://x.net/manga/a/"])
                 pages.pop(0)
         assert sent == ["Chapter 93-94, 94.5", "Chapter 95"], sent
+        # a manga-lc series is found on comicgo.to by another name or by its address, once a day, if its chapters go on from the recorded ones
+        lc, go = "https://manga-lc.net/manga/", "https://comicgo.to/comic/"
+        site = {"https://comicgo.to/llms-full.txt": f"# x\n\n## Jail\n\n- URL: {go}jail\n- ชื่ออื่น: Prison Life / คุก\n\n## Other\n\n- URL: {go}other\n- ชื่ออื่น: Same\n",
+                go + "jail": moved + row(95), go + "toy": moved + row(12), go + "other": moved + row(300)}
+        st, asked = {lc + "prison-life/": ["ซีซั่น-1/ตอนที่-94"], lc + "toy-ของเล่น/": ["ตอนที่-12"], lc + "same/": ["ตอนที่-5"], lc + "gone/": ["ตอนที่-5"]}, []
+        with mock.patch(__name__ + ".fetch", lambda u: asked.append(u) or site[u]), mock.patch(__name__ + ".get", lambda u: site[u]), mock.patch("builtins.print"):
+            urls = list(st)
+            find_moved(st, urls)
+            find_moved(st, urls)
+        assert st["moved"] == {lc + "prison-life/": go + "jail", lc + "toy-ของเล่น/": go + "toy"} and len(asked) == 1, (st, asked)
         # a series that can't be read: said once, after a day, and again only if it came back in between
         sent, clock, page_now = [], [1e9], ["", "", "", page, "", ""]
         with mock.patch(__name__ + ".get", lambda u: page_now[0]), mock.patch(__name__ + ".cover", lambda u: (None, None)), mock.patch("builtins.print"), \
