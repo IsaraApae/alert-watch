@@ -17,7 +17,7 @@ const HELP = [
   "Send an anime's title, then tap Add on its card.",
   "Send a manga or Webtoon link to add that series.",
   "",
-  "list  -  everything you track, each with a Remove button",
+  "list  -  your manga and the anime still airing, each with a Remove button",
   "undo  -  take back the last add or remove",
   "thai <Thai name>  -  the Thai name of the anime you added last, so Thai-sub YouTube links work",
   "remove <name>  -  stop tracking (part of the name or link is enough)",
@@ -255,14 +255,16 @@ function remove(word) {
 const tracked = f => f.text.split("\n").filter(l => l.trim() && !l.startsWith("#"));  // the lists as they are now; the watcher's files can be minutes behind
 function list() {
   const got = UrlFetchApp.fetchAll([github("get", "urls.txt"), github("get", "anime.txt"), published("library.json"), published("schedule.json")]);
-  const [urls, titles] = got.slice(0, 2).map(fileIn).map(tracked), [lib, sched] = got.slice(2).map(r => JSON.parse(r.getContentText())), now = Date.now();
-  const shows = sched.shows.concat(sched.ended || []);
+  const [urls, all] = got.slice(0, 2).map(fileIn).map(tracked), [lib, sched] = got.slice(2).map(r => JSON.parse(r.getContentText())), now = Date.now();
+  const newest = s => Math.max.apply(null, Object.keys(s.old || {}).map(Number).concat(0));
+  const over = s => s.total && newest(s) >= s.total && !s.episodes.some(e => e.at * 1000 > now);  // the website's rule for its Finished group
+  const done = sched.shows.filter(over).concat(sched.ended || []).map(s => String(s.id)), titles = all.filter(l => !done.includes(lineKey(l)));
   const anime = titles.map(l => {
-    const s = shows.find(x => String(x.id) === lineKey(l));
+    const s = sched.shows.find(x => String(x.id) === lineKey(l));
     if (!s) return { name: label(l), sub: "Waiting for first check", key: lineKey(l) };
-    const next = s.episodes.find(e => e.at * 1000 > now), last = Math.max.apply(null, Object.keys(s.old || {}).map(Number).concat(0));
+    const next = s.episodes.find(e => e.at * 1000 > now), last = newest(s);
     const sub = next ? `EP ${pad(next.ep)} · ${Utilities.formatDate(new Date(next.at * 1000), "Asia/Bangkok", "d MMM HH:mm")}`
-                     : last ? (s.total && last >= s.total ? "Finished" : "Latest") + ` · EP ${pad(last)}` : "No date yet";
+                     : last ? `Latest · EP ${pad(last)}` : "No date yet";
     return { name: s.name, sub: sub, cover: s.cover, key: lineKey(l), at: next ? next.at : 1e12 };
   }).sort((a, b) => (a.at || 1e12) - (b.at || 1e12));  // the next to air first
   const manga = urls.map(l => {

@@ -2,7 +2,7 @@
 const assert = require("assert"), crypto = require("crypto"), fs = require("fs"), vm = require("vm");
 const files = { "urls.txt": "https://manga-lc.net/manga/reborn-rich/\nhttps://x.net/manga/%E0%B8%95/\n", "anime.txt": "# name | id\nBlue Box Season 2 | 1 | 2 | 1 | 0 | blue box\nRanma | 2\n" };
 const props = { OWNER_ID: "me", WEBHOOK_KEY: "k", LINE_TOKEN: "t", GITHUB_TOKEN: "g" }, cached = {}, sent = [];
-let trips = 0;   // how many times it waits for an answer
+let last = 11, trips = 0;   // how many times it waits for an answer
 const answer = (code, x) => ({ getResponseCode: () => code, getContentText: () => typeof x === "string" ? x : JSON.stringify(x) });
 const show = (id, status) => ({ id, status, season: "FALL", seasonYear: 2026, format: "TV", coverImage: { large: "https://a.b/c.jpg" }, title: { english: "Show " + id } });
 const g = {
@@ -19,7 +19,7 @@ const g = {
     if (f) return answer(200, { sha: "s", content: Buffer.from(files[f]).toString("base64") });
     if (url.includes("anilist")) { const v = JSON.parse(o.payload).variables; return answer(200, { data: v.i ? { Media: show(v.i, "RELEASING") } : { Page: { media: v.s === "zzz" ? [] : [show(1, "RELEASING"), show(8, "FINISHED"), show(9, "NOT_YET_RELEASED")] } } }); }
     if (url.includes("library.json")) return answer(200, { manga: [{ url: "https://manga-lc.net/manga/reborn-rich/", name: "Reborn Rich", latest: "Chapter 2", open: "https://o" }] });
-    if (url.includes("schedule.json")) return answer(200, { shows: [{ id: 1, name: "Blue Box Season 2", total: 12, episodes: [], old: { 1: "x", 12: "y" } }], ended: [] });
+    if (url.includes("schedule.json")) return answer(200, { shows: [{ id: 1, name: "Blue Box Season 2", total: 12, episodes: [], old: { 1: "x", [last]: "y" } }], ended: [] });
     if (url.includes("api.line.me")) { sent.push(JSON.parse(o.payload).messages); return answer(200, {}); }
     return answer(404, "");
   } },
@@ -40,6 +40,7 @@ assert(!press("close"));   // Close gets no answer
 trips = 0; const all = say("list"); assert.equal(trips, 2);   // everything at once, then the reply
  assert.equal(all.length, 2); const removes = m => [...JSON.stringify(m).matchAll(/"data":"(del [^"]+)"/g)].map(x => x[1]);
 assert(all[1].quickReply); assert.deepEqual(removes(all[0]), ["del 1", "del 2"]);
+last = 12; assert.deepEqual(removes(say("list")[0]), ["del 2"]); last = 11;   // its last episode is out: not listed
 press(removes(all[1])[1]); assert.equal(files["urls.txt"], "https://manga-lc.net/manga/reborn-rich/\n");
 press("undo"); assert.deepEqual(files, before);
 say("remove reborn rich"); assert(!files["urls.txt"].includes("reborn")); say("undo"); assert.deepEqual(files, before);
