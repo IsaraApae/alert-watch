@@ -127,6 +127,42 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
   background: var(--tint); color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600;
 }
 .watch svg { width: 15px; height: 15px; }
+/* a show's name opens its panel; the tap area is the whole row (Watch sits above it) */
+.open { all: unset; cursor: pointer; } .open::after { content: ""; position: absolute; inset: 0; }
+.open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 22px; }
+.hero .show { position: relative; }
+.row .watch, .row .pill { position: relative; z-index: 1; }
+.pill { border: 0; cursor: pointer; min-height: 36px; border-radius: 999px; padding: 0 14px; background: var(--tint); color: var(--accent); font: 600 14px var(--font); }
+.row > .ico { width: 18px; height: 18px; color: var(--text-2); flex: none; }
+.search { display: flex; align-items: center; gap: 8px; min-height: 48px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); padding: 0 14px; }
+.search:focus-within { outline: 2px solid var(--accent); }
+.search svg { width: 20px; height: 20px; color: var(--text-2); flex: none; }
+input { font: 17px var(--font); color: var(--text); min-width: 0; }
+.search input { flex: 1; border: 0; background: none; outline: 0; padding: 12px 0; -webkit-appearance: none; appearance: none; }
+::placeholder { color: var(--text-2); opacity: 1; }
+
+/* the panel: a show's episodes, and Remove */
+html:has(dialog[open]) { overflow: hidden; }
+dialog { width: 100%; max-width: 640px; max-height: 85dvh; margin: auto auto 0; border: 0; border-radius: 26px 26px 0 0; background: var(--card); color: var(--text);
+  padding: 10px 20px calc(env(safe-area-inset-bottom, 0px) + 22px); overscroll-behavior: contain; }
+dialog[open] { display: grid; gap: 14px; animation: up .35s var(--ease); }
+dialog::backdrop { background: #0006; }
+@keyframes up { from { transform: translateY(100%); } }
+.grab { all: unset; cursor: pointer; display: grid; place-items: center; height: 24px; margin: -6px auto -8px; width: 80px; }
+.grab::before { content: ""; width: 36px; height: 5px; border-radius: 9px; background: var(--text-2); opacity: .5; }
+.grab:focus-visible { outline: 2px solid var(--accent); border-radius: 9px; }
+dialog .head { display: flex; gap: 12px; align-items: center; }
+dialog h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
+.eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.eps > * { min-height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--fill); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
+.eps a { background: var(--tint); color: var(--accent); font-weight: 600; }
+.quiet { border: 0; cursor: pointer; min-height: 44px; border-radius: 999px; background: var(--fill); color: var(--accent); font: 600 16px var(--font); }
+dialog form { display: grid; gap: 10px; }
+dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--fill); padding: 0 14px; }
+.toast { position: fixed; z-index: 4; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); width: max-content; max-width: calc(100% - 32px);
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; min-height: 48px; border-radius: 24px; background: var(--menu); border: .5px solid var(--menu-edge); box-shadow: var(--menu-shadow); font-size: 15px; }
+.toast:not(:has(button)) { padding-right: 18px; }
+
 .empty { margin: 0; padding: 14px 20px; font-size: 15px; color: var(--text-2); }
 .primary { border: 0; border-radius: 999px; min-height: 44px; padding: 0 20px; cursor: pointer; background: linear-gradient(135deg, #FF6961, #C24A44); color: #fff; font: 600 16px var(--font); }
 
@@ -140,7 +176,7 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
 .dock { position: fixed; z-index: 3; left: 0; right: 0; bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) - 14px));  /* low, just clear of the home indicator */
   display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
 .tabs {
-  pointer-events: auto; width: 100%; max-width: 340px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 999px;
+  pointer-events: auto; width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 999px;
   background: var(--menu); border: .5px solid var(--menu-edge); box-shadow: var(--menu-shadow);
 }
 .tabs a { display: grid; justify-items: center; gap: 1px; padding: 6px 0 5px; border-radius: 999px; color: var(--text); text-decoration: none; font-size: 11px; font-weight: 500; }
@@ -149,6 +185,7 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
 
 @media (prefers-reduced-motion: reduce) {
   .press, .press:active { transition: none; transform: none; }
+  dialog[open] { animation: none; }
 }
 </style>
 </head>
@@ -166,6 +203,9 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
     <div class="card" id="next"><p class="meta" style="margin:0">Loading the schedule…</p></div>
   </section>
 
+  <label class="search" id="find" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input type="search" id="q" placeholder="Search anime to add" aria-label="Search anime to add" autocomplete="off" enterkeyhint="search"></label>
+
   <section id="week" aria-label="Schedule"></section>
 </main>
 
@@ -174,7 +214,10 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
   <a href="./" class="press" data-view="next"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Next</span></a>
   <a href="?v=week" class="press" data-view="week"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Timetable</span></a>
   <a href="?v=aired" class="press" data-view="aired"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Aired</span></a>
+  <a href="?v=shows" class="press" data-view="shows"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Shows</span></a>
 </nav></div>
+<dialog id="panel" aria-labelledby="panel-name"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 const TZ = "Asia/Bangkok";
@@ -185,7 +228,10 @@ const weekdayLong = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "l
 const dayDate = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "short" });
 const PLAY = '<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>';
 
-let shows = [], episodes = [], selected = null;
+// The Google Apps Script web app that changes the list (line/Code.gs), its /exec address. Empty: the Shows tab only shows it.
+const ADMIN = "";
+
+let shows = [], ended = [], episodes = [];
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const pad = n => String(n).padStart(2, "0");
@@ -239,6 +285,78 @@ function watchFor(e, show, keepOlder) {
   return older ? watchLink(older.watch, older) : null;
 }
 
+// a show's name, as the button that opens its panel; the whole row is its tap area
+function nameButton(show) {
+  const d = el("div", "name"), b = el("button", "open", show.name); b.type = "button"; b.onclick = () => openPanel(show);
+  d.append(b); return d;
+}
+const panel = document.getElementById("panel");
+panel.onclick = e => { if (e.target === panel && e.clientY < panel.getBoundingClientRect().top) panel.close(); };  // a tap above it
+function fillPanel(show, line, ...rest) {
+  const grab = el("button", "grab"), head = el("div", "head"), info = el("div"), h = el("h2", null, show.name);
+  grab.type = "button"; grab.setAttribute("aria-label", "Close"); grab.onclick = () => panel.close();
+  h.id = "panel-name"; info.append(h, el("div", "meta", line)); head.append(cover(show, "", true), info);
+  panel.replaceChildren(grab, head, ...rest);
+  if (!panel.open) panel.showModal();
+}
+function openPanel(show) {
+  const old = show.old || {}, nums = Object.keys(old).map(Number), grid = el("div", "eps");
+  const last = Math.max(show.total || 0, ...nums, ...show.eps.map(e => e.epEnd || (typeof e.ep === "number" ? e.ep : 0)));
+  for (let n = show.from || 1; n <= last; n++) {  // an episode with no link (not out yet, or not found) is a plain grey number
+    const e = el(old[n] ? "a" : "span", old[n] ? "press" : null, n);
+    if (old[n]) { e.href = old[n]; e.target = "_blank"; e.rel = "noopener"; e.setAttribute("aria-label", `Watch episode ${n}`); }
+    grid.append(e);
+  }
+  const rest = last ? [grid] : [];
+  if (ADMIN && show.id) { const b = el("button", "quiet press", "Remove from my list"); b.type = "button"; b.onclick = () => change("remove", show); rest.push(b); }
+  fillPanel(show, [show.where, nums.length ? "tap an episode to watch" : "no episodes to watch yet"].filter(Boolean).join(" · "), ...rest);
+}
+
+function toast(text, undo) {
+  const t = document.getElementById("toast");
+  t.replaceChildren(el("span", null, text));
+  if (undo) { const b = el("button", "pill press", "Undo"); b.type = "button"; b.onclick = undo; t.append(b); }
+  t.hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, undo ? 8000 : 4000);
+}
+
+// Add and Remove: the script checks the passcode (kept on this phone once it's right) and edits the list; the watcher's next
+// check rewrites schedule.json, minutes later. Until then CHANGES holds what was done here, so the page shows it at once.
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+let CHANGES = (store("changes") || []).filter(c => Date.now() - c.at < 30 * 60000);
+let passcode = store("passcode");
+async function ask(action, id) {
+  // text/plain: a plain request, which Apps Script can answer (it can't answer the check a JSON one sends first)
+  const r = await fetch(ADMIN, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ site: 1, pass: passcode, action, id }) });
+  return r.json();
+}
+let busy = false;
+async function change(action, show) {
+  if (!passcode) return askPasscode(action, show);
+  if (busy) return;
+  if (panel.open) panel.close();   // the messages show under an open panel
+  busy = true; toast(action === "add" ? "Adding…" : action === "remove" ? "Removing…" : "Undoing…");
+  let a;
+  try { a = await ask(action, show.id); } catch (e) { a = { ok: false, error: "Couldn't reach the list. Check your connection, then try again." }; }
+  busy = false;
+  if (a.wrong) { passcode = null; store("passcode", null); return askPasscode(action, show, a.error); }
+  if (!a.ok) { toast(a.error); return; }
+  CHANGES = CHANGES.filter(c => c.id !== show.id);
+  if (action !== "undo") CHANGES.push({ id: show.id, at: Date.now(), added: action === "add" && { id: show.id, name: show.name, cover: show.cover, total: show.total, episodes: [], old: {} } });
+  store("changes", CHANGES);
+  use();
+  toast(action === "undo" ? `Undone: ${show.name}` : `${action === "add" ? "Added" : "Removed"}: ${show.name}`, action === "undo" ? null : () => change("undo", show));
+}
+function askPasscode(action, show, error) {
+  document.getElementById("toast").hidden = true;
+  const f = el("form"), user = el("input"), i = el("input"), b = el("button", "primary press", action === "add" ? "Add" : action === "remove" ? "Remove" : "Undo");
+  user.hidden = true; user.autocomplete = "username"; user.value = "Alert Watch";  // for the phone's password manager
+  i.type = "password"; i.required = true; i.autocomplete = "current-password"; i.placeholder = "Passcode"; i.setAttribute("aria-label", "Passcode");
+  f.append(user, i, b);
+  f.onsubmit = ev => { ev.preventDefault(); passcode = i.value; store("passcode", passcode); change(action, show); };
+  fillPanel(show, error || "Enter your passcode, once on this phone", f);
+  i.focus();
+}
+
 function renderNext() {
   const box = document.getElementById("next");
   box.replaceChildren();
@@ -249,7 +367,7 @@ function renderNext() {
   count.id = "count"; count.dataset.at = next.at; count.setAttribute("role", "timer"); count.setAttribute("aria-label", "Time until it airs");
   head.append(el("div", "cap", "Next episode in"), count);
   const show = el("div", "show"), info = el("div", "info");
-  info.append(el("div", "name", next.show.name), ...(on(next.show, next) ? [el("div", "meta", on(next.show, next).slice(3))] : []));
+  info.append(nameButton(next.show), ...(on(next.show, next) ? [el("div", "meta", on(next.show, next).slice(3))] : []));
   show.append(cover(next.show, "", true), info);
   const split = el("div", "split");
   for (const [k, v] of [["Episode", epText(next.ep, next.show.total, next.epEnd)], [`Airs ${dateLong.format(next.at).replace(",", "")}`, hhmm.format(next.at)]]) {
@@ -267,15 +385,15 @@ function tickNext() {
   c.textContent = `${p.d ? p.d + "d " : ""}${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`;
 }
 
-// ?v=week opens the Monday-to-Sunday timetable (the LINE menu's right button), ?v=aired the past week; anything else opens the next-episode view
+// ?v=week opens the Monday-to-Sunday timetable (the LINE menu's right button), ?v=aired the past week, ?v=shows the whole list; anything else opens the next-episode view
 const asked = new URLSearchParams(location.search).get("v");
-let VIEW = asked === "week" || location.hash === "#week" ? "week" : asked === "aired" ? "aired" : "next";
+let VIEW = asked === "week" || location.hash === "#week" ? "week" : asked === "aired" || asked === "shows" ? asked : "next";
 const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 function episodeRow(e, keepOlder) {
   const row = el("div", "row");
   const info = el("div", "info");
-  info.append(el("div", "name", e.show.name), el("div", "meta", epText(e.ep, e.show.total, e.epEnd) + on(e.show, e)));
+  info.append(nameButton(e.show), el("div", "meta", epText(e.ep, e.show.total, e.epEnd) + on(e.show, e)));
   const side = el("div", "side");
   const u = el("div", "until" + (e.at <= Date.now() ? " aired" : ""), until(e.at)); u.dataset.at = e.at;
   side.append(el("div", "time", hhmm.format(e.at)), u);
@@ -327,7 +445,7 @@ function renderTimetable() {  // timetable view: each show under the weekday it 
     const rows = slots[day].sort((a, b) => hhmm.format(a.next.at).localeCompare(hhmm.format(b.next.at))).map(({ s, next }) => {
       const row = el("div", "row");
       const info = el("div", "info");
-      info.append(el("div", "name", s.name), el("div", "meta", `Next ${epText(next.ep, s.total, next.epEnd)} · ${dayDate.format(next.at)}${on(s, next)}`));
+      info.append(nameButton(s), el("div", "meta", `Next ${epText(next.ep, s.total, next.epEnd)} · ${dayDate.format(next.at)}${on(s, next)}`));
       const side = el("div", "side");
       const u = el("div", "until", until(next.at)); u.dataset.at = next.at;
       side.append(el("div", "time", hhmm.format(next.at)), u);
@@ -339,15 +457,66 @@ function renderTimetable() {  // timetable view: each show under the weekday it 
   if (undated.length) {
     group(box, "No date yet", false, undated.map(s => {
       const row = el("div", "row"); const info = el("div", "info");
-      info.append(el("div", "name", s.name), el("div", "meta", "Next episode not announced"));
+      info.append(nameButton(s), el("div", "meta", "Next episode not announced"));
       row.append(cover(s, ""), info); return row;
     }), "");
   }
 }
+const CHEVRON = '<svg class="ico" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+let found = null;   // what the search box found on AniList: null while it's empty
+function plainRow(show, meta, end) {
+  const row = el("div", "row"), info = el("div", "info");
+  info.append(end === CHEVRON ? nameButton(show) : el("div", "name", show.name), el("div", "meta", meta));
+  row.append(cover(show, ""), info);
+  if (end === CHEVRON) row.insertAdjacentHTML("beforeend", CHEVRON); else if (end) row.append(end);
+  return row;
+}
+function renderShows() {  // shows view: what the search found, then every show on the list, finished ones last; each opens its panel
+  const box = document.getElementById("week"), mine = new Set([...shows, ...ended].map(s => s.id));
+  box.replaceChildren();
+  if (found) {
+    const rows = found.list.map(m => {
+      const over = m.status === "FINISHED" || m.status === "CANCELLED";
+      const s = { id: m.id, name: m.title.english || m.title.romaji, cover: m.coverImage && m.coverImage.large, total: m.episodes, eps: [] };
+      const when = [m.season && m.seasonYear ? `${m.season[0]}${m.season.slice(1).toLowerCase()} ${m.seasonYear}` : "", (m.format || "").replace("_", " ")].filter(Boolean).join(", ");
+      let b = null;
+      if (!mine.has(m.id) && !over) { b = el("button", "pill press", "Add"); b.type = "button"; b.setAttribute("aria-label", `Add ${s.name}`); b.onclick = () => change("add", s); }
+      return plainRow(s, when + (mine.has(m.id) ? " · on your list" : over ? " · finished" : ""), b);
+    });
+    group(box, "Add", false, rows, found.text);
+    box.querySelector(".label span")?.replaceChildren("from AniList");
+  }
+  const by = (a, b) => a.name.localeCompare(b.name), newest = s => Math.max(0, ...Object.keys(s.old || {}).map(Number));
+  const line = s => (newest(s) ? epText(newest(s), s.total) : s.fresh ? "Added, its episodes show up within 10 minutes" : "No episodes yet") + on(s);
+  const rows = list => [...list].sort(by).map(s => plainRow(s, line(s), CHEVRON));
+  const count = (title, list, empty) => { group(box, title, false, rows(list), empty); const n = [...box.querySelectorAll(".label")].pop().querySelector("span"); if (n) n.textContent = `${list.length} ${list.length === 1 ? "show" : "shows"}`; };
+  count("My list", shows, "Nothing here yet.");
+  if (ended.length) count("Finished", ended, "");
+}
+const q = document.getElementById("q");
+const SEARCH = "query($s:String){Page(perPage:10){media(search:$s,type:ANIME,format_not:MUSIC,sort:[SEARCH_MATCH]){id status episodes season seasonYear format coverImage{large} title{romaji english}}}}";
+q.oninput = () => {
+  clearTimeout(q.timer);
+  const s = q.value.trim();
+  if (s.length < 2) { found = null; if (VIEW === "shows") renderShows(); return; }
+  q.timer = setTimeout(async () => {
+    let answer;
+    found = { list: [], text: "Searching…" }; if (VIEW === "shows") renderShows();
+    try {
+      const r = await fetch("https://graphql.anilist.co", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: SEARCH, variables: { s } }), signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error(r.status);
+      const list = (await r.json()).data.Page.media, over = m => m.status === "FINISHED" || m.status === "CANCELLED";
+      answer = { list: [...list.filter(m => !over(m)), ...list.filter(over)], text: `Nothing on AniList matches “${s}”. Try the English or Japanese title.` };
+    } catch (e) { answer = { list: [], text: "AniList isn't answering. Try again in a minute." }; }
+    if (q.value.trim() !== s) return;   // typed on since
+    found = answer; if (VIEW === "shows") renderShows();
+  }, 400);
+};
 let season = "";
 function updateHeader() {
-  document.querySelector("h1").textContent = { next: "Anime", week: "Timetable", aired: "Aired" }[VIEW];
-  document.getElementById("sub").textContent = `${season ? season + " · " : ""}${shows.length} shows`;
+  document.querySelector("h1").textContent = { next: "Anime", week: "Timetable", aired: "Aired", shows: "Shows" }[VIEW];
+  document.getElementById("sub").textContent = `${season && VIEW !== "shows" ? season + " · " : ""}${shows.length + (VIEW === "shows" ? ended.length : 0)} shows`;
+  document.getElementById("find").hidden = VIEW !== "shows" || !ADMIN;
   document.querySelectorAll("[data-view]").forEach(a => a.setAttribute("aria-current", a.dataset.view === VIEW ? "page" : "false"));
 }
 document.querySelectorAll("[data-view]").forEach(a => a.onclick = ev => {  // switch views in place; the address changes so a reload keeps the view
@@ -358,7 +527,7 @@ document.querySelectorAll("[data-view]").forEach(a => a.onclick = ev => {  // sw
 });
 function renderAll() {
   document.getElementById("next-up").hidden = VIEW !== "next";
-  if (VIEW === "week") renderTimetable(); else if (VIEW === "aired") renderAired(); else { renderNext(); renderDays(); }
+  if (VIEW === "shows") renderShows(); else if (VIEW === "week") renderTimetable(); else if (VIEW === "aired") renderAired(); else { renderNext(); renderDays(); }
 }
 
 function tick() {
@@ -370,8 +539,13 @@ function tick() {
   });
 }
 
-function show(data) {
-  shows = data.shows.map(s => ({ ...s, eps: together(s.episodes.map(e => ({ ...e, at: e.at * 1000 }))) }));
+let DATED = null;   // schedule.json as it came
+function show(data) { DATED = data; use(); }
+function use() {  // the schedule, with this phone's last few minutes of adding and removing on top
+  const data = DATED, gone = new Set(CHANGES.filter(c => !c.added).map(c => c.id)), known = new Set([...data.shows, ...(data.ended || [])].map(s => s.id));
+  const ready = s => ({ ...s, eps: together(s.episodes.map(e => ({ ...e, at: e.at * 1000 }))) });
+  shows = [...data.shows.filter(s => !gone.has(s.id)), ...CHANGES.filter(c => c.added && !known.has(c.id)).map(c => ({ ...c.added, fresh: true }))].map(ready);
+  ended = (data.ended || []).filter(s => !gone.has(s.id)).map(ready);
   episodes = shows.flatMap(s => s.eps.map(e => ({ ...e, show: s }))).sort((a, b) => a.at - b.at);
   season = ((shows.find(s => s.label) || {}).label || "").split(", ")[0];
   updateHeader();

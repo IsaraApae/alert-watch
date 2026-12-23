@@ -1,4 +1,4 @@
-// Alert Watch commands: add or remove series by messaging your Alert Watch LINE account.
+// Alert Watch commands: add or remove series by messaging your Alert Watch LINE account, or on the anime website.
 // LINE sends each message to this script (its web-app address is the LINE webhook). The script edits
 // urls.txt / anime.txt in the alert-watch GitHub repository and replies; the watcher picks the change up
 // at its next check. Settings live in Project Settings -> Script Properties:
@@ -8,26 +8,30 @@
 //   WEBHOOK_KEY   optional, a long random string; once set, the LINE webhook URL must end in ?key=<it>. Apps Script
 //                 can't read LINE's signature header, so this is what shows a request comes from LINE: without it,
 //                 anyone who learned this script's address and your OWNER_ID could send it commands.
+//   SITE_PASSCODE optional, 8 characters or more: lets the anime website's Shows tab add and remove anime with it
 
 const REPO = "IsaraApae/alert-watch";
 const BRANCH = "main";
 const KNOWN_SITES = ["manga-lc.net", "black-manga.com", "speed-manga.net", "slow-manga.net", "webtoons.com"];
 const HELP = [
-  "Commands:",
-  "add <link>  -  add a manga or Webtoon series",
-  "anime <title>  -  add an anime",
+  "Send an anime's title, then tap Add on its card.",
+  "Send a manga or Webtoon link to add that series.",
+  "",
+  "list  -  everything you track, each with a Remove button",
+  "undo  -  take back the last add or remove",
   "thai <Thai name>  -  the Thai name of the anime you added last, so Thai-sub YouTube links work",
   "remove <name>  -  stop tracking (part of the name or link is enough)",
-  "list  -  everything you track, as cover cards",
 ].join("\n");
 
 function doPost(e) {
   const props = PropertiesService.getScriptProperties();
+  const body = JSON.parse(e.postData.contents);
+  if (body.site) return ContentService.createTextOutput(JSON.stringify(fromSite(body, props))).setMimeType(ContentService.MimeType.JSON);
   const key = props.getProperty("WEBHOOK_KEY");
   if (key && (e.parameter || {}).key !== key) return ContentService.createTextOutput("ok");  // not from LINE's webhook: ignored
-  const events = JSON.parse(e.postData.contents).events || [];
-  for (const ev of events) {
-    if (ev.type !== "message" || ev.message.type !== "text") continue;
+  for (const ev of body.events || []) {
+    const tapped = ev.type === "postback";  // a card's Add or Remove button
+    if (!tapped && (ev.type !== "message" || ev.message.type !== "text")) continue;
     const owner = props.getProperty("OWNER_ID");
     const uid = ev.source && ev.source.userId;
     let answer;
@@ -36,31 +40,113 @@ function doPost(e) {
     } else if (uid !== owner) {
       continue;  // anyone else who messages Alert Watch is ignored
     } else {
-      const lock = LockService.getScriptLock();  // two quick messages must not overwrite each other's edit
-      lock.waitLock(20000);
       try {
-        answer = handle(ev.message.text.trim());
+        answer = locked(() => tapped ? tap(ev.postback.data) : handle(ev.message.text.trim()));
       } catch (err) {
         answer = "That didn't work: " + err.message;
-      } finally {
-        lock.releaseLock();
       }
     }
-    if (typeof answer === "string") reply(ev.replyToken, [{ type: "text", text: answer.slice(0, 4900) }]);
-    else if (!reply(ev.replyToken, answer.messages)) reply(ev.replyToken, [{ type: "text", text: answer.fallback.slice(0, 4900) }]);  // LINE refused the cards
+    if (typeof answer === "string") reply(ev.replyToken, [{ type: "text", text: answer.slice(0, 4900) }], owner);
+    else if (!reply(ev.replyToken, answer.messages, true)) reply(ev.replyToken, [{ type: "text", text: answer.fallback.slice(0, 4900) }], true);  // LINE refused the cards
   }
   return ContentService.createTextOutput("ok");
+}
+
+function locked(work) {  // two quick changes must not overwrite each other's edit
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { return work(); } finally { lock.releaseLock(); }
+}
+
+// The website's Shows tab: {site: 1, pass, action: "check", "add", "remove" or "undo", id: AniList id} -> {ok, name} or {ok: false, error}.
+// After 10 wrong passcodes it takes none for an hour (LINE still works), so it can't be guessed.
+function fromSite(body, props) {
+  const pass = props.getProperty("SITE_PASSCODE") || "", cache = CacheService.getScriptCache();
+  if (pass.length < 8) return { ok: false, error: "The website can't change the list yet: SITE_PASSCODE isn't set (8 characters or more)." };
+  try {
+    return locked(() => {
+      const wrong = Number(cache.get("wrong") || 0);
+      if (wrong >= 10) return { ok: false, error: "Too many wrong passcodes. Try again in an hour, or use LINE." };
+      if (String(body.pass) !== pass) {
+        cache.put("wrong", String(wrong + 1), 3600);
+        return { ok: false, wrong: true, error: "That's not the passcode." };
+      }
+      const id = String(body.id || "");
+      if (body.action === "check") return { ok: true };
+      if (body.action === "undo") return { ok: true, name: undo() };
+      if (!/^\d{1,9}$/.test(id)) throw new Error("no show given");
+      if (body.action === "add") return { ok: true, name: addById(id).name };
+      if (body.action === "remove") return { ok: true, name: label(removeLine(id)) };
+      throw new Error("unknown action");
+    });
+  } catch (err) {
+    return { ok: false, error: "That didn't work: " + err.message };
+  }
 }
 
 function handle(text) {
   const words = text.split(/\s+/);
   const cmd = words[0].toLowerCase(), arg = words.slice(1).join(" ").trim();
-  if (cmd === "add") return addManga(arg);
-  if (cmd === "anime") return addAnime(arg);
+  if (/^https?:\/\/\S+$/.test(text)) return addManga(text);
+  if (cmd === "add" && (!arg || /^https?:/.test(arg))) return addManga(arg);
+  if (cmd === "add") return search(arg);
+  if (cmd === "anime" && arg) return search(arg);
   if (cmd === "thai") return addThai(arg);
   if (cmd === "remove") return remove(arg);
-  if (cmd === "list") return list();
-  return HELP;
+  if (cmd === "list" && !arg) return list();
+  if (cmd === "undo" && !arg) return undone();
+  if (["help", "hi", "hello", "menu", "?", "anime"].indexOf(text.toLowerCase()) >= 0) return HELP;
+  return search(text);
+}
+
+// a tapped button: "add <AniList id>", "del <AniList id, or a manga link's hash>", "undo", or "ask" (+ Add anime)
+function tap(data) {
+  const [what, key] = data.split(" ");
+  if (what === "add") return added(addById(key));
+  if (what === "del") return removed(removeLine(key));
+  if (what === "undo") return undone();
+  return "Send the anime's title, for example:\nblue box";
+}
+
+// remembers one change, for Undo; `line` was put in or taken out of `path` at line number `at`
+function remember(path, line, at, wasAdded) {
+  PropertiesService.getScriptProperties().setProperty("LAST", JSON.stringify({ path: path, line: line, at: at, added: wasAdded }));
+}
+function undo() {  // -> the name of the series it put back or took out
+  const props = PropertiesService.getScriptProperties(), last = JSON.parse(props.getProperty("LAST") || "null");
+  if (!last) throw new Error("there's nothing to undo");
+  const f = readFile(last.path), lines = f.text.replace(/\n+$/, "").split("\n");
+  const key = lineKey(last.line), at = lines.findIndex(l => l.trim() && !l.startsWith("#") && lineKey(l) === key);  // by its id: the watcher may have filled the line in since
+  if (last.added) {
+    if (at < 0) throw new Error("it's no longer on the list");
+    lines.splice(at, 1);
+  } else if (at < 0) lines.splice(Math.min(last.at, lines.length), 0, last.line);
+  writeFile(last.path, lines.join("\n") + "\n", f.sha, "Undo from LINE or the website");
+  props.deleteProperty("LAST");
+  return label(last.line);
+}
+function undone() { const name = undo(); return "Undone: " + name; }
+
+// what a button calls a line: an anime's AniList id, or a short hash of a series' link (LINE takes 300 characters at most)
+function lineKey(line) {
+  if (!/^\s*https?:/.test(line)) return (line.split("|")[1] || "").trim();
+  return "h" + Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, line.trim(), Utilities.Charset.UTF_8).slice(0, 8).map(b => ((b + 256) % 256).toString(16).padStart(2, "0")).join("");
+}
+function removeLine(key) {  // -> the line taken out
+  const path = /^h/.test(key) ? "urls.txt" : "anime.txt", f = readFile(path), lines = f.text.split("\n");
+  const at = lines.findIndex(l => l.trim() && !l.startsWith("#") && lineKey(l) === key);
+  if (at < 0) throw new Error("it's no longer on the list");
+  const line = lines.splice(at, 1)[0];
+  writeFile(path, lines.join("\n"), f.sha, "Remove series from LINE or the website");
+  remember(path, line, at, false);
+  return line;
+}
+function removed(line) {
+  const name = label(line);
+  return {
+    messages: [{ type: "flex", altText: "Removed " + name, contents: bubble(name, "Removed", knownCover(line), null, "kilo", button("Undo", "undo")) }],
+    fallback: `Removed: ${name}\nWrong one? Send: undo`,
+  };
 }
 
 function addManga(url) {
@@ -71,6 +157,7 @@ function addManga(url) {
   const lines = f.text.split("\n").filter(l => l.trim());
   if (lines.some(l => l.trim() === url)) return "Already tracked:\n" + seriesName(url);
   writeFile("urls.txt", lines.concat(url).join("\n") + "\n", f.sha, "Add series from LINE");
+  remember("urls.txt", url, lines.length, true);
   const host = url.split("/")[2].replace(/^(www|m)\./, "");
   const untested = KNOWN_SITES.indexOf(host) < 0 ? "\n\nThis site hasn't been tested. If the watcher can't read it, it's skipped." : "";
   const note = `Within 10 minutes it records what's out now; alerts start from the next new chapter.${untested}`;
@@ -81,31 +168,51 @@ function addManga(url) {
   };
 }
 
-function addAnime(title) {
-  if (!title) return "Send it like this:\nanime FX Senshi Kurumi-chan";
-  const query = "query($s:String){Page(perPage:6){media(search:$s,type:ANIME,sort:[START_DATE_DESC]){id status season seasonYear format coverImage{large} title{romaji english}}}}";
-  const res = UrlFetchApp.fetch("https://graphql.anilist.co", {
-    method: "post", contentType: "application/json", muteHttpExceptions: true,
-    payload: JSON.stringify({ query: query, variables: { s: title } }),
+function anilist(query, variables) {  // -> [AniList's answer, anime.txt], asked for together
+  const [res, list] = UrlFetchApp.fetchAll([{
+    url: "https://graphql.anilist.co", method: "post", contentType: "application/json", muteHttpExceptions: true, payload: JSON.stringify({ query: query, variables: variables }),
+  }, github("get", "anime.txt")]);
+  if (res.getResponseCode() !== 200) throw new Error("AniList isn't answering right now, try again in a minute");
+  return [JSON.parse(res.getContentText()).data, fileIn(list)];
+}
+const FIELDS = "id status season seasonYear format coverImage{large} title{romaji english}";
+const over = m => m.status === "FINISHED" || m.status === "CANCELLED";
+// without a leading "#" (#COMPASS 2.0): a line starting with one is a comment in anime.txt, which the watcher skips
+const animeName = m => (m.title.english || m.title.romaji).replace(/\|/g, "/").replace(/^[#\s]+/, "") || "AniList " + m.id;
+const about = m => [m.season && m.seasonYear ? m.season[0] + m.season.slice(1).toLowerCase() + " " + m.seasonYear : "", m.format].filter(Boolean).join(", ");
+
+// a title -> cards of the anime it may mean, each with an Add button; airing and upcoming ones first
+function search(title) {
+  const [data, file] = anilist(`query($s:String){Page(perPage:10){media(search:$s,type:ANIME,format_not:MUSIC,sort:[SEARCH_MATCH]){${FIELDS}}}}`, { s: title }), found = data.Page.media;
+  if (!found.length) return `Couldn't find "${title}" on AniList. Try the English or Japanese title.\n\n${HELP}`;
+  const mine = file.text.split("\n").filter(l => !l.startsWith("#")).map(lineKey);
+  const media = found.filter(m => !over(m)).concat(found.filter(over));
+  const cards = media.map(m => {
+    const have = mine.indexOf(String(m.id)) >= 0;
+    return bubble(animeName(m), about(m) + (have ? " · on your list" : over(m) ? " · finished" : ""), m.coverImage && m.coverImage.large, null, null,
+                  have ? button("Remove", "del " + m.id) : over(m) ? null : button("Add", "add " + m.id, true));
   });
-  const data = JSON.parse(res.getContentText()).data;
-  const media = data && data.Page ? data.Page.media : [];
-  // the newest airing or upcoming match, so "Blue Box" means the current season
-  const pick = media.find(m => m.status === "RELEASING" || m.status === "NOT_YET_RELEASED") || media[0];
-  if (!pick) return `Couldn't find "${title}" on AniList. Try the English or Japanese title.`;
-  // without a leading "#" (#COMPASS 2.0): a line starting with one is a comment in anime.txt, which the watcher skips
-  const name = (pick.title.english || pick.title.romaji).replace(/\|/g, "/").replace(/^[#\s]+/, "") || "AniList " + pick.id;
-  const f = readFile("anime.txt");
-  if (f.text.split("\n").some(l => (l.split("|")[1] || "").trim() === String(pick.id))) return "Already tracked: " + name;
-  writeFile("anime.txt", f.text.replace(/\n*$/, "\n") + `${name} | ${pick.id}\n`, f.sha, "Add anime from LINE");
-  const season = pick.season ? pick.season[0] + pick.season.slice(1).toLowerCase() + " " + pick.seasonYear : "";
-  const about = [season, pick.format].filter(Boolean).join(", ");
-  const note = `Now send its Thai name, so the card can open the Thai-sub YouTube episode:\nthai ชื่อไทย\n\n` +
-               `If an episode aired in the past week, you'll get an alert for it at the next check. Wrong show? Send: remove ${name}`;
+  return { messages: [carousel(`Anime matching "${title}"`.slice(0, 300), cards)],
+           fallback: "LINE couldn't show the cards. Found:\n" + media.map(m => `- ${animeName(m)} (${about(m)})`).join("\n") };
+}
+
+function addById(id) {  // -> {name, about, cover}
+  const [data, f] = anilist(`query($i:Int){Media(id:$i,type:ANIME){${FIELDS}}}`, { i: Number(id) }), m = data.Media;
+  if (!m) throw new Error("AniList has no such anime");
+  const name = animeName(m);
+  if (f.text.split("\n").some(l => !l.startsWith("#") && lineKey(l) === String(m.id))) throw new Error(name + " is already on your list");
+  const line = `${name} | ${m.id}`, text = f.text.replace(/\n*$/, "\n");
+  writeFile("anime.txt", text + line + "\n", f.sha, "Add anime from LINE or the website");
+  remember("anime.txt", line, text.split("\n").length - 1, true);
+  return { name: name, about: about(m), cover: m.coverImage && m.coverImage.large };
+}
+function added(a) {
+  const note = `If it's on YouTube with Thai subs, send its Thai name so the card can open the episode:\nthai ชื่อไทย\n\n` +
+               `If an episode aired in the past week, you'll get an alert for it at the next check.`;
   return {
-    messages: [{ type: "flex", altText: "Added " + name, contents: bubble(name, "Added · " + about, pick.coverImage && pick.coverImage.large, null, "kilo") },
+    messages: [{ type: "flex", altText: "Added " + a.name, contents: bubble(a.name, "Added · " + a.about, a.cover, null, "kilo", button("Undo", "undo")) },
                { type: "text", text: note }],
-    fallback: `Added: ${name}\n(${about}) anilist.co/anime/${pick.id}\n\n${note}`,
+    fallback: `Added: ${a.name}\n(${a.about})\n\n${note}\n\nWrong show? Send: undo`,
   };
 }
 
@@ -130,47 +237,52 @@ function addThai(thai) {
 
 function remove(word) {
   if (!word) return "Send it like this:\nremove reborn-rich";
-  const w = word.toLowerCase(), files = [];
-  for (const path of ["urls.txt", "anime.txt"]) {
-    const f = readFile(path), lines = f.text.split("\n");
-    files.push({ path: path, f: f, lines: lines, hits: lines.filter(l => l.trim() && !l.startsWith("#") && label(l).toLowerCase().includes(w)) });
-  }
-  const hits = [].concat.apply([], files.map(x => x.hits));
+  const w = word.toLowerCase();
+  const hits = [].concat.apply([], readFiles(["urls.txt", "anime.txt"]).map(tracked)).filter(l => label(l).toLowerCase().includes(w));
   if (!hits.length) return `Nothing matches "${word}". Send "list" to see the names.`;
   if (hits.length > 1) return `More than one matches "${word}":\n` + hits.map(l => "- " + label(l)).join("\n") + "\nSend a longer part of the name.";
-  const x = files.find(x => x.hits.length);
-  writeFile(x.path, x.lines.filter(l => l !== x.hits[0]).join("\n"), x.f.sha, "Remove series from LINE");
-  const name = label(x.hits[0]);
-  return {
-    messages: [{ type: "flex", altText: "Removed " + name, contents: bubble(name, "Removed", knownCover(x.hits[0]), null, "kilo") }],
-    fallback: "Removed: " + name,
-  };
+  return removed(removeLine(lineKey(hits[0])));
 }
 
+const tracked = f => f.text.split("\n").filter(l => l.trim() && !l.startsWith("#"));  // the lists as they are now; the watcher's files can be minutes behind
 function list() {
-  const lib = published("library.json"), sched = published("schedule.json"), now = Date.now();
-  const manga = lib.manga.map(m => bubble(m.name, m.latest ? "Latest " + m.latest : "Waiting for first check", m.cover, m.open));
-  const anime = sched.shows.map(s => {
-    const next = s.episodes.find(e => e.at * 1000 > now), last = s.episodes.filter(e => e.at * 1000 <= now).pop();
-    const sub = next ? `Next EP ${pad(next.ep)} · ${Utilities.formatDate(new Date(next.at * 1000), "Asia/Bangkok", "EEE d MMM HH:mm")}`
-                     : last ? `Latest EP ${pad(last.ep)}` : "No date yet";
-    return bubble(s.name, sub, s.cover, null);
+  const got = UrlFetchApp.fetchAll([github("get", "urls.txt"), github("get", "anime.txt"), published("library.json"), published("schedule.json")]);
+  const [urls, titles] = got.slice(0, 2).map(fileIn).map(tracked), [lib, sched] = got.slice(2).map(r => JSON.parse(r.getContentText())), now = Date.now();
+  const shows = sched.shows.concat(sched.ended || []);
+  const off = l => button("Remove", "del " + lineKey(l));
+  const manga = urls.map(l => {
+    const m = lib.manga.find(x => x.url === l.trim());
+    return bubble(m ? m.name : label(l), m && m.latest ? "Latest " + m.latest : "Waiting for first check", m && m.cover, m && m.open, null, off(l));
   });
-  const rows = chunks(manga, 12).map((b, i, all) => carousel(`Manga ${i + 1}/${all.length}`, b))
-    .concat(chunks(anime, 12).map((b, i, all) => carousel(`Anime ${i + 1}/${all.length}`, b)));
-  const messages = rows.length <= 5 ? rows : rows.slice(0, 4).concat([{ type: "text", text: listText() }]);
-  return { messages: messages, fallback: listText() };
+  const anime = titles.map(l => {
+    const s = shows.find(x => String(x.id) === lineKey(l));
+    if (!s) return bubble(label(l), "Waiting for first check", null, null, null, off(l));
+    const next = s.episodes.find(e => e.at * 1000 > now), last = Math.max.apply(null, Object.keys(s.old || {}).map(Number).concat(0));
+    const sub = next ? `Next EP ${pad(next.ep)} · ${Utilities.formatDate(new Date(next.at * 1000), "Asia/Bangkok", "EEE d MMM HH:mm")}`
+                     : last ? (last >= s.total ? "Finished" : "Latest") + ` · EP ${pad(last)}` : "No date yet";
+    return bubble(s.name, sub, s.cover, null, null, off(l));
+  });
+  const rows = chunks(anime, 12).map((b, i, all) => carousel(`Anime ${i + 1}/${all.length}`, b))
+    .concat(chunks(manga, 12).map((b, i, all) => carousel(`Manga ${i + 1}/${all.length}`, b)));
+  const names = (what, a) => `${what} (${a.length})\n${a.map(l => "- " + label(l)).join("\n")}`, text = names("Manga", urls) + "\n\n" + names("Anime", titles);
+  return { messages: rows.length <= 5 ? rows : rows.slice(0, 4).concat([{ type: "text", text: text.slice(0, 4900) }]), fallback: text };
 }
 
-function bubble(name, sub, image, uri, size) {
+function bubble(name, sub, image, uri, size, foot) {
   const card = { type: "bubble", size: size || "micro",
     body: { type: "box", layout: "vertical", spacing: "xs", paddingAll: "10px", contents: [
       { type: "text", text: name, size: "xs", weight: "bold", wrap: true, maxLines: 2 },
       { type: "text", text: sub, size: "xxs", color: "#8E8E93", wrap: true, maxLines: 2 } ] } };
   if (image && /^https:\/\/\S+\.(jpe?g|png)(\?\S*)?$/i.test(image))  // LINE cards show JPEG/PNG over https only
     card.hero = { type: "image", url: image, size: "full", aspectRatio: "3:4", aspectMode: "cover" };
-  if (uri) card.action = { type: "uri", label: "open", uri: uri };
+  if (uri && !foot) card.action = { type: "uri", label: "open", uri: uri };
+  if (uri && foot && card.hero) card.hero.action = { type: "uri", label: "open", uri: uri };  // the picture opens it, the button is its own
+  if (foot) card.footer = { type: "box", layout: "vertical", paddingAll: "8px", paddingTop: "0px", contents: [foot] };
   return card;
+}
+function button(text, data, main) {
+  return { type: "button", height: "sm", style: main ? "primary" : "secondary", ...(main ? { color: "#C24A44" } : {}),
+           action: { type: "postback", label: text, data: data } };
 }
 // cover of a series being added: the page's preview image, or the one in its layout (some sites)
 function pageCover(url) {
@@ -183,22 +295,14 @@ function pageCover(url) {
 // cover of a tracked series, from what the watcher publishes (library.json for manga, schedule.json for anime)
 function knownCover(line) {
   try {
-    if (/^\s*https?:/.test(line)) { const m = published("library.json").manga.find(x => x.url === line.trim()); return m && m.cover; }
-    const s = published("schedule.json").shows.find(x => x.name === label(line)); return s && s.cover;
+    const link = /^\s*https?:/.test(line), d = JSON.parse(UrlFetchApp.fetchAll([published(link ? "library.json" : "schedule.json")])[0].getContentText());
+    return (link ? d.manga : d.shows.concat(d.ended || [])).find(x => link ? x.url === line.trim() : x.name === label(line)).cover;
   } catch (e) { return null; }
 }
 function carousel(alt, bubbles) { return { type: "flex", altText: alt, contents: { type: "carousel", contents: bubbles } }; }
 function chunks(a, n) { const out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out; }
 function pad(n) { return String(n).padStart(2, "0"); }
-function published(path) {  // files the watcher publishes in the repository (public, so no token needed)
-  return JSON.parse(UrlFetchApp.fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${path}?t=${Date.now()}`).getContentText());
-}
-
-function listText() {
-  const manga = readFile("urls.txt").text.split("\n").filter(l => l.trim()).map(l => "- " + label(l));
-  const anime = readFile("anime.txt").text.split("\n").filter(l => l.trim() && !l.startsWith("#")).map(l => "- " + label(l));
-  return `Manga (${manga.length})\n${manga.join("\n")}\n\nAnime (${anime.length})\n${anime.join("\n")}`;
-}
+const published = path => ({ url: `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${path}?t=${Date.now()}` });  // files the watcher publishes in the repository (public, so no token needed)
 
 // a line's display name: the series slug for a link, the name before "|" for an anime
 function label(line) {
@@ -211,25 +315,37 @@ function seriesName(url) {
   return parts[parts.length - 1];
 }
 
+// requests as UrlFetchApp.fetchAll takes them: the ones that don't need each other's answers go out together
 function github(method, path, payload) {
-  const options = {
-    method: method, muteHttpExceptions: true,
+  const request = {
+    url: `https://api.github.com/repos/${REPO}/contents/${path}` + (payload ? "" : `?ref=${BRANCH}`), method: method, muteHttpExceptions: true,
     headers: { Authorization: "Bearer " + PropertiesService.getScriptProperties().getProperty("GITHUB_TOKEN"), Accept: "application/vnd.github+json" },
   };
-  if (payload) { options.contentType = "application/json"; options.payload = JSON.stringify(payload); }
-  const res = UrlFetchApp.fetch(`https://api.github.com/repos/${REPO}/contents/${path}` + (payload ? "" : `?ref=${BRANCH}`), options);
+  if (payload) { request.contentType = "application/json"; request.payload = JSON.stringify(payload); }
+  return request;
+}
+function fromGithub(res) {
   if (res.getResponseCode() >= 300) throw new Error(`GitHub answered ${res.getResponseCode()} (check GITHUB_TOKEN)`);
   return JSON.parse(res.getContentText());
 }
-function readFile(path) {
-  const f = github("get", path);
+function fileIn(res) {  // -> {sha, text}
+  const f = fromGithub(res);
   return { sha: f.sha, text: Utilities.newBlob(Utilities.base64Decode(f.content.replace(/\n/g, ""))).getDataAsString("UTF-8") };
 }
+const readFiles = paths => UrlFetchApp.fetchAll(paths.map(p => github("get", p))).map(fileIn);
+const readFile = path => readFiles([path])[0];
 function writeFile(path, text, sha, message) {
-  github("put", path, { message: message, branch: BRANCH, sha: sha, content: Utilities.base64Encode(text, Utilities.Charset.UTF_8) });
+  fromGithub(UrlFetchApp.fetchAll([github("put", path, { message: message, branch: BRANCH, sha: sha, content: Utilities.base64Encode(text, Utilities.Charset.UTF_8) })])[0]);
 }
 
-function reply(token, messages) {
+const QUICK = { items: [
+  { type: "action", action: { type: "postback", label: "＋ Add anime", data: "ask", inputOption: "openKeyboard" } },
+  { type: "action", action: { type: "message", label: "My list", text: "list" } },
+  { type: "action", action: { type: "message", label: "Undo", text: "undo" } },
+] };
+
+function reply(token, messages, quick) {
+  if (quick) messages[messages.length - 1].quickReply = QUICK;
   const res = UrlFetchApp.fetch("https://api.line.me/v2/bot/message/reply", {
     method: "post", contentType: "application/json", muteHttpExceptions: true,
     headers: { Authorization: "Bearer " + PropertiesService.getScriptProperties().getProperty("LINE_TOKEN") },

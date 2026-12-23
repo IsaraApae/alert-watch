@@ -19,5 +19,5 @@ jobs:
         run: python3 -m py_compile watch.py vpn_feeds.py
       - name: Self-checks (offline, every request mocked)
         run: python3 watch.py test
-      - name: LINE command script parses
-        run: cp line/Code.gs "$RUNNER_TEMP/Code.js" && node --check "$RUNNER_TEMP/Code.js"
+      - name: LINE command script (Google, GitHub and AniList mocked)
+        run: node line/test.js

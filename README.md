@@ -2,7 +2,7 @@
 
 Sends a LINE message (official account **Alert Watch**) when a tracked manga chapter, Webtoon episode or anime episode comes out, and after every Formula 1 session. It runs on GitHub Actions, so it works with your Mac off.
 
-- **Website:** https://isaraapae.github.io/alert-watch/anime/ (the old address, https://isaraapae.github.io/alert-watch/, forwards there; the move gave iPhone Safari a fresh address after it had remembered "no icon" for the old one). In the same style as [ป้าคีน](https://github.com/IsaraApae/paakeen): a floating menu (Next, Timetable, Aired) and a round Appearance button at the top. It has a countdown to the next episode and the next 7 days (**Next**), a Monday–Sunday **Timetable** (`?v=week`), and the episodes that aired in the past week with their Watch buttons (**Aired**, `?v=aired`), today's still to come included. An episode's Watch button appears once its LINE card is out, never before (a YouTube premiere waits until it plays). In **Aired**, a show whose newest episode has no Watch yet gets an **Older ep** button that opens the latest one that has. A show whose final episode has aired (12/12) leaves the Timetable straight away instead of waiting under "No date yet" (a show with no known episode count stays there), and leaves the site once its last episode is over a week old. Times are Thai time.
+- **Website:** https://isaraapae.github.io/alert-watch/anime/ (the old address, https://isaraapae.github.io/alert-watch/, forwards there; the move gave iPhone Safari a fresh address after it had remembered "no icon" for the old one). In the same style as [ป้าคีน](https://github.com/IsaraApae/paakeen): a floating menu (Next, Timetable, Aired, Shows) and a round Appearance button at the top. It has a countdown to the next episode and the next 7 days (**Next**), a Monday–Sunday **Timetable** (`?v=week`), and the episodes that aired in the past week with their Watch buttons (**Aired**, `?v=aired`), today's still to come included. An episode's Watch button appears once its LINE card is out, never before (a YouTube premiere waits until it plays). In **Aired**, a show whose newest episode has no Watch yet gets an **Older ep** button that opens the latest one that has. A show whose final episode has aired (12/12) leaves the Timetable straight away instead of waiting under "No date yet" (a show with no known episode count stays there), and is only in **Shows** once its last episode is over a week old. Tap any show to open a panel with all its episodes (EP 1, EP 2, ...), each a link to watch it. **Shows** (`?v=shows`) lists everything tracked, finished shows last, and can add an anime (searched on AniList) or remove one, with a passcode asked for once per phone. Times are Thai time.
 - **F1 Live:** https://isaraapae.github.io/f1-live/, its own site and repo ([IsaraApae/f1-live](https://github.com/IsaraApae/f1-live)): live timing, the track on a real map, calendar, standings, replays and lap battles.
 - **LINE menu:** four buttons on one white panel in the website's style, split by its hairlines, each with the site's icon: **Next**, **Timetable**, **Aired** and **F1 Live**. The menu image is [richmenu.png](richmenu.png), drawn from [richmenu.html](richmenu.html); after changing it, run the watch workflow with **richmenu** to install it in LINE.
 
@@ -12,6 +12,7 @@ Sends a LINE message (official account **Alert Watch**) when a tracked manga cha
 </p>
 <p>
   <img src="docs/aired.webp" width="400" alt="Website: episodes aired over the past week, with Watch buttons, light and dark">
+  <img src="docs/shows.webp" width="400" alt="Website: a show's panel with a button for every episode, over the list of shows, light and dark">
 </p>
 
 <img src="richmenu.png" width="600" alt="LINE menu: Next, Timetable, Aired and F1 Live">
@@ -76,16 +77,21 @@ Times on the cards are Thai time, and the winner's race time is written as "2:20
 
 ## Editing the lists
 
-You can manage the lists by messaging Alert Watch on LINE:
+On the anime website, open **Shows**: search for an anime and tap **Add**, or tap a show and **Remove from my list**. It asks for the passcode once per phone, shows the change at once, and offers **Undo**.
 
-| Command | What it does |
+On LINE, message Alert Watch:
+
+| Send | What it does |
 |---|---|
-| `add <link>` | Track a manga or Webtoon series (the series' own page: a site's front page is refused) |
-| `anime <title>` | Track an anime (searched on AniList; a `#` at the start of its title is left off, as such a line would be a comment) |
-| `thai <Thai name>` | Add the Thai title of the anime just added, so its Thai-sub uploads are found (optional: it's also learned from the uploads) |
-| `remove <name>` | Stop tracking a series |
-| `list` | Show everything tracked |
-| `help` | Show the commands |
+| an anime's title | Shows the matches from AniList as cards; tap **Add** on the right one (finished shows have no Add) |
+| a manga or Webtoon link | Tracks that series (the series' own page: a site's front page is refused) |
+| `list` | Shows everything tracked, each with a **Remove** button |
+| `undo` | Takes back the last add or remove, from LINE or the website |
+| `thai <Thai name>` | Adds the Thai title of the anime just added, so its Thai-sub uploads are found (optional: it's also learned from the uploads) |
+| `remove <name>` | Stops tracking a series |
+| `help` | Shows the commands |
+
+`add <link>` and `anime <title>` work too, and every answer has buttons for **Add anime**, **My list** and **Undo**.
 
 Every manga card and the LINE list say "Chapter 216" (several new chapters in a row come as one range: "Chapter 340-345"): the manga site's chapter, or for WEBTOON the chapter in the episode's title (WEBTOON's own episode numbers also count notices).
 
@@ -117,7 +123,8 @@ You can also edit the files directly:
   - For animegojo shows, each show's ซับไทย page is remembered (`gojo_pages` in `ci-state.json`). Besides animegojo's fast-moving home page, the watcher checks that page from a day before each episode is due, so an episode is caught even after it scrolls off the home page; the website's Watch buttons use the same page.
   - A show with no saved page (a new season, like Edgerunners 2 or Yozakura Cour 2) is found by searching animegojo (`gojo_search` in `ci-state.json`). Pages already there at the first search are older seasons and never count; a page counts once it is new or gains an episode that is due, and is then saved.
   - Watch links are saved in `ci-state.json` (`watch_links`) once found, so website buttons stay after a video drops out of the channel's newest uploads.
-  - The TV schedule is read from a month back, so a rerun on another channel is never taken for an episode's first broadcast.
+  - `schedule.json` gives each show all its episode links (`old`), kept in `watch_links`. A show added mid-season gets the ones before it: they're looked for once a day (`older_tried`), in the channel's whole upload list or on the show's animegojo page. Finished shows are listed apart (`ended`).
+  - The TV schedule is read from a month back, so a rerun on another channel is never taken for an episode's first broadcast; one the TV schedule marks as a rerun is left out (Kurumi-chan's episode 1, shown again on 25 Dec 2026 after 12/12).
   - Each episode is alerted once, from whichever source had it first. `first_source` in `ci-state.json` records the source, link, detection time, publication time (when known), and whether the order is uncertain. The list of alerted episodes (`anime` in `ci-state.json`) keeps its newest 500.
 - Repository secrets: `LINE_TOKEN` and `YOUTUBE_KEY`. Set them with `gh secret set NAME -R IsaraApae/alert-watch`.
 - Workflow inputs:
@@ -126,7 +133,7 @@ You can also edit the files directly:
   - **f1check** has LINE check every kind of card (anime, manga, and the F1 result, changed result, starting grid, live, No times and standings cards, built from the latest race) without sending anything, and shows this month's LINE messages used and left, and last month's count.
   - **sites** checks which anime sources GitHub can read right now (animegojo, suba-anime, sm-anime, animeruka and its episode feed).
 - `python3 watch.py test` runs the self-checks (offline: every request is mocked). The **ci** workflow runs them on every push and pull request.
-- [line/Code.gs](line/Code.gs) is the LINE command webhook. It runs on Google Apps Script with these script properties: `LINE_TOKEN`, `GITHUB_TOKEN`, `OWNER_ID`, and `WEBHOOK_KEY`, a long random string that the webhook URL in the LINE Developers console must then end with (`.../exec?key=<it>`). Apps Script can't read LINE's signature header, so the key is what shows a request comes from LINE; until it's set, requests are accepted as before. After you change the script, redeploy it with **Manage deployments → New version**.
+- [line/Code.gs](line/Code.gs) is the LINE command webhook. It runs on Google Apps Script with these script properties: `LINE_TOKEN`, `GITHUB_TOKEN`, `OWNER_ID`, and `WEBHOOK_KEY`, a long random string that the webhook URL in the LINE Developers console must then end with (`.../exec?key=<it>`). Apps Script can't read LINE's signature header, so the key is what shows a request comes from LINE; until it's set, requests are accepted as before. `SITE_PASSCODE` (8 characters or more) lets the website's Shows tab add and remove anime; its `/exec` address goes in `ADMIN` in [site/anime/index.html](site/anime/index.html), and without either the website only shows the list. After 10 wrong passcodes the script takes none for an hour. `node line/test.js` checks the script with every answer mocked. After you change the script, redeploy it with **Manage deployments → New version**.
 - The `site/` folder holds the website. `.github/workflows/pages.yml` publishes it to GitHub Pages whenever it changes (in **Settings → Pages** the source is **GitHub Actions**):
   - `anime/`, the anime site, one page that reads `schedule.json` from this repo;
   - `index.html`, which forwards to `anime/`;
@@ -148,7 +155,7 @@ You can also edit the files directly:
    ```
 4. Put your own series in [urls.txt](urls.txt), [anime.txt](anime.txt) and [thai_times.txt](thai_times.txt). To start from nothing, delete `ci-state.json`: the first check then records the anime episodes and manga chapters already out without sending them (F1 sends its latest session as a sample).
 5. Have [cron-job.org](https://cron-job.org) start the watcher every 5 minutes: a `POST` to `https://api.github.com/repos/<you>/alert-watch/actions/workflows/watch.yml/dispatches` with the body `{"ref":"main"}` and the headers `Accept: application/vnd.github+json` and `Authorization: Bearer <token>`. Use a fine-grained token for this repository only, with **Actions: Read and write** and nothing else.
-6. For the LINE commands (optional): make a Google Apps Script project, paste in [line/Code.gs](line/Code.gs), and set its script properties: `LINE_TOKEN`, `GITHUB_TOKEN` (a fine-grained token for this repository only, **Contents: Read and write**), `WEBHOOK_KEY`, and `OWNER_ID` (message the account once and it replies with yours). Deploy it as a web app (execute as you, anyone can access), then set the LINE webhook URL to its `/exec` address plus `?key=<WEBHOOK_KEY>`.
+6. For the LINE commands (optional): make a Google Apps Script project, paste in [line/Code.gs](line/Code.gs), and set its script properties: `LINE_TOKEN`, `GITHUB_TOKEN` (a fine-grained token for this repository only, **Contents: Read and write**), `WEBHOOK_KEY`, `OWNER_ID` (message the account once and it replies with yours), and `SITE_PASSCODE` if the website should change the list too (then also set `ADMIN` in [site/anime/index.html](site/anime/index.html)). Deploy it as a web app (execute as you, anyone can access), then set the LINE webhook URL to its `/exec` address plus `?key=<WEBHOOK_KEY>`.
 7. Run the workflow by hand with **ping** to get a test card, and with **richmenu** to install the menu.
 
 To try it on a computer, `python3 watch.py test` runs the self-checks, and `python3 watch.py` runs a check. Without `LINE_TOKEN` nothing is sent; it keeps its state in `state.json`, or the file named by `MANGA_STATE`. The environment variables it reads:

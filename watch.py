@@ -1195,6 +1195,8 @@ def tv_aired(xml, first_ep, now):
         p = dict(re.findall(r"<(\w+)>([^<]*)</\1>", item))
         if p.get("Deleted") == "1" or not p.get("Count", "").isdigit() or int(p["TID"]) not in first_ep:
             continue
+        if int(p.get("Flag") or 0) & 8:  # a rerun (Kurumi-chan's episode 1 again on 25 Dec 2026, after 12/12), not a new episode
+            continue
         t = datetime.strptime(p["StTime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=JST).timestamp()
         # the TV schedule keeps counting across seasons, and some channels count from a different start (Blue Box: 1 and 26)
         start = max((f for f in first_ep[int(p["TID"])] if f <= int(p["Count"])), default=None)
@@ -1267,6 +1269,22 @@ def read_youtube(channels=None):
             t, l, p = (re.search(r, e) for r in (r"<title>([^<]*)</title>", r'<link rel="alternate" href="([^"]+)"', r"<published>([^<]+)</published>"))
             if t and l and p:
                 out.append((html.unescape(t[1]), l[1], datetime.fromisoformat(p[1]).timestamp(), YT_CHANNELS[cid]))
+    return out
+
+
+def youtube_back(channel, since):
+    """A channel's uploads back to `since`, like read_youtube's rows but 50 at a time through its whole list: for the older
+    episodes of a show added late. One unit of YouTube's 10,000 a day per 50. Nothing without a YOUTUBE_KEY."""
+    key, cid, out, page = os.environ.get("YOUTUBE_KEY"), next(c for c, name in YT_CHANNELS.items() if name == channel), [], ""
+    for _ in range(60 if key else 0):  # ponytail: 3,000 uploads, a season and more; raise it if a channel uploads faster
+        r = json.loads(get(f"https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=UU{cid[2:]}&key={key}&pageToken={page}"))
+        for it in r.get("items", []):
+            sn, cd = it["snippet"], it.get("contentDetails", {})
+            when = (cd.get("videoPublishedAt") or sn["publishedAt"]).replace("Z", "+00:00")
+            out.append((html.unescape(sn["title"]), "https://www.youtube.com/watch?v=" + sn["resourceId"]["videoId"], datetime.fromisoformat(when).timestamp(), channel))
+        page = r.get("nextPageToken")
+        if not page or out and out[-1][2] < since:
+            break
     return out
 
 
@@ -1646,12 +1664,41 @@ def schedule(state=None):
                 print(f"FAIL {site_name(url)} {url}: {e}", file=sys.stderr)
                 gojo[i] = (shift, {})
         return gojo[i]
+    back = {}  # {channel: its uploads far enough back}, read at most once a run
+
+    def older(i, s, eps):
+        """Links for the episodes before the newest one out that have none (a show added mid-season), looked for once a day."""
+        newest = max((ep for ep, t in eps.items() if t <= now), default=0)
+        # from the count's first episode: JoJo's EP 1 is another AniList entry (offset 1), so it's this one's episode 0
+        missing = [ep for ep in range(1 - s["offset"], newest) if f"{i}:{ep}" not in links]
+        tried = state.setdefault("older_tried", {})  # {AniList id: when last looked for}
+        if not missing or now - tried.get(str(i), 0) < 86400:
+            return
+        tried[str(i)] = now
+        channel = thai[i][0] if i in thai else None
+        about = lambda ep: eps[newest] - (newest - ep + 1) * 7 * 86400  # a week an episode, and one to spare: never an older season's
+        try:
+            if channel in YT_CHANNELS.values():
+                if channel not in back or back[channel][0] > about(missing[0]):
+                    back[channel] = (about(missing[0]), youtube_back(channel, about(missing[0])))
+                found = {ep: s["yt"] and youtube_episode(back[channel][1], s["yt"], {ep, ep + s["offset"], ep + max(s["first"][0], 1) - 1}, about(ep)) for ep in missing}
+                found = {ep: in_brave(x) for ep, x in found.items() if x}
+            elif str(i) in pages or i in OTHER_PAGES:
+                shift, have = on_gojo(i)
+                found = {ep: have[ep + s["offset"] + shift] for ep in missing if ep + s["offset"] + shift in have}
+            else:
+                found = {}
+        except Exception as e:  # the message could hold the key: only its kind is shown
+            print(f"FAIL older episodes of {s['name']}: {type(e).__name__}", file=sys.stderr)
+            return
+        links.update({f"{i}:{ep}": x for ep, x in found.items()})
+        print(f"older episodes of {s['name']}: found {sorted(found)} of {missing}")
     for link in [k for k, (a, n, p) in kept.items() if p < now - 8 * 86400]:
         del kept[link]
     # the site's Watch button comes with the LINE card, never before it (Magic Repo Man 6, 8 Nov 2026: a premiere's link was
     # on the site at 01:00, its card at 01:55, when it played): episodes whose card is out, not still waiting for a "Watch now"
     carded = set(state.get("anime", [])) - set(state.get("watch_later", {}))
-    out, jp = [], {}
+    out, ended, jp = [], [], {}
     for i, s in shows.items():
         m = info.get(i, {})
         if s["tid"]:
@@ -1677,13 +1724,16 @@ def schedule(state=None):
                 r["watch"] = series_page(r["watch"])
         rows += [{"ep": n, "at": p, **({"watch": in_brave(link)} if link in state.get("specials", []) else {})} for link, (a, n, p) in kept.items() if a == i]
         rows.sort(key=lambda r: r["at"])
-        if m.get("status") == "FINISHED" and not rows:  # ended, its last episode over a week ago (off Aired too): off the site
-            continue
+        older(i, s, jp[i])
         total = episode_total(m, state)
-        out.append({"name": s["name"], "label": season_label(m), "cover": (m.get("coverImage") or {}).get("large"),
+        newest = max((int(k.split(":")[1]) for k in carded if k.startswith(f"{i}:")), default=0)
+        # every episode out, by its number on the site: the panel's EP 1, EP 2... (like Watch, none before its card)
+        old = {str(int(k.split(":")[1]) + s["offset"]): x for k, x in links.items() if k.startswith(f"{i}:") and (k in carded or int(k.split(":")[1]) < newest)}
+        # ended, its last episode over a week ago (off Aired too): only the Shows tab still has it
+        (ended if m.get("status") == "FINISHED" and not rows else out).append({"id": i, "name": s["name"], "label": season_label(m), "cover": (m.get("coverImage") or {}).get("large"),
                     "total": total and total + s["offset"], "where": thai[i][0] if i in thai else None,
-                    "episodes": rows})
-    for k in list(links)[:-300]:
+                    "episodes": rows, "old": dict(sorted(old.items(), key=lambda x: int(x[0]))), **({"from": s["offset"] + 1} if s["offset"] and "1" not in old else {})})
+    for k in list(links)[:-600]:
         del links[k]
     try:
         week = json.loads(get(BILIBILI_SCHEDULE))["data"]["items"]
@@ -1701,9 +1751,10 @@ def schedule(state=None):
         print("learned Thai release times:", "; ".join(f"{shows[int(k)]['name']}: {' '.join(x for x in v if x)}" for k, v in merged.items() if known.get(k) != v))
     path = HERE / "schedule.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if old.get("shows") != out:
-        write(path, json.dumps({"updated": now, "shows": out}, ensure_ascii=False, indent=1))
-    print(f"schedule: {sum(len(x['episodes']) for x in out)} episodes, {'updated' if old.get('shows') != out else 'unchanged'}")
+    changed = (old.get("shows"), old.get("ended")) != (out, ended)
+    if changed:
+        write(path, json.dumps({"updated": now, "shows": out, "ended": ended}, ensure_ascii=False, indent=1))
+    print(f"schedule: {sum(len(x['episodes']) for x in out)} episodes, {'updated' if changed else 'unchanged'}")
 
 
 def base_title(t):
@@ -2405,6 +2456,8 @@ if __name__ == "__main__":
         rss = "<item><link>https://www.webtoons.com/th/x/ep7-a/viewer?title_no=1&amp;episode_no=7</link></item>"
         with mock.patch(__name__ + ".get", lambda u: rss if "/rss?title_no=1" in u and "://www." in u else ""):
             assert webtoon("https://m.webtoons.com/th/x/y/list?title_no=1") == {"EP.7": "https://www.webtoons.com/th/x/ep7-a/viewer?title_no=1&episode_no=7"}
+        item = lambda n, day, flag: f"<ProgItem><TID>7</TID><StTime>2026-{day} 00:00:00</StTime><Count>{n}</Count><Flag>{flag}</Flag><Deleted>0</Deleted></ProgItem>"
+        assert list(tv_aired(item(12, "12-17", 4) + item(1, "12-25", 9), {7: [1]}, 2e9)) == [(7, 12)]  # a rerun is no new episode
         assert episode_line(5, 12, 1790866800) == "Episode 05/12\nAired 01 Oct 2026 22:00", episode_line(5, 12, 1790866800)
         assert episode_line(3, None, 1790866800).startswith("Episode 03/?")
         sat2330 = datetime(2026, 10, 3, 23, 30, tzinfo=THAI).timestamp()  # Magic Repo Man on Japanese TV
