@@ -36,6 +36,7 @@ assert(say("zzz")[0].text.includes("Couldn't find") && say("help")[0].text.inclu
 press("add 9"); assert(files["anime.txt"].endsWith("Ranma | 2\nShow 9 | 9\n"));
 files["anime.txt"] = files["anime.txt"].replace("Show 9 | 9", "Show 9 | 9 | 0 | 0 | 0 | show");   // the watcher filled it in
 say("undo"); assert.deepEqual(files, before); assert(say("undo")[0].text.includes("nothing to undo"));
+assert(!press("close"));   // Close gets no answer
 trips = 0; const all = say("list"); assert.equal(trips, 2);   // everything at once, then the reply
  assert.equal(all.length, 2); assert(all[1].quickReply && buttons(all)[0] === "del 1");
 press(all[1].contents.contents[1].footer.contents[0].action.data); assert.equal(files["urls.txt"], "https://manga-lc.net/manga/reborn-rich/\n");

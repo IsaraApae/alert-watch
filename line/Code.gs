@@ -31,6 +31,7 @@ function doPost(e) {
   if (key && (e.parameter || {}).key !== key) return ContentService.createTextOutput("ok");  // not from LINE's webhook: ignored
   for (const ev of body.events || []) {
     const tapped = ev.type === "postback";  // a card's Add or Remove button
+    if (tapped && ev.postback.data === "close") continue;  // the Close shortcut: LINE hides them itself when one is tapped, so there's nothing to say
     if (!tapped && (ev.type !== "message" || ev.message.type !== "text")) continue;
     const owner = props.getProperty("OWNER_ID");
     const uid = ev.source && ev.source.userId;
@@ -339,6 +340,7 @@ function writeFile(path, text, sha, message) {
 }
 
 const QUICK = { items: [
+  { type: "action", action: { type: "postback", label: "✕ Close", data: "close" } },
   { type: "action", action: { type: "postback", label: "＋ Add anime", data: "ask", inputOption: "openKeyboard" } },
   { type: "action", action: { type: "message", label: "My list", text: "list" } },
   { type: "action", action: { type: "message", label: "Undo", text: "undo" } },

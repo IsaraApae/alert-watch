@@ -4,7 +4,7 @@ Sends a LINE message (official account **Alert Watch**) when a tracked manga cha
 
 - **Website:** https://isaraapae.github.io/alert-watch/anime/ (the old address, https://isaraapae.github.io/alert-watch/, forwards there; the move gave iPhone Safari a fresh address after it had remembered "no icon" for the old one). In the same style as [ป้าคีน](https://github.com/IsaraApae/paakeen): a floating menu (Next, Timetable, Aired, Shows) and a round Appearance button at the top. It has a countdown to the next episode and the next 7 days (**Next**), a Monday–Sunday **Timetable** (`?v=week`), and the episodes that aired in the past week with their Watch buttons (**Aired**, `?v=aired`), today's still to come included. An episode's Watch button appears once its LINE card is out, never before (a YouTube premiere waits until it plays). In **Aired**, a show whose newest episode has no Watch yet gets an **Older ep** button that opens the latest one that has. A show whose final episode has aired (12/12) leaves the Timetable straight away instead of waiting under "No date yet" (a show with no known episode count stays there), and is only in **Shows** once its last episode is over a week old. Tap any show to open a panel with all its episodes (EP 1, EP 2, ...), each a link to watch it. **Shows** (`?v=shows`) lists everything tracked, finished shows last, and can add an anime (searched on AniList) or remove one, with a passcode asked for once per phone. Times are Thai time.
 - **F1 Live:** https://isaraapae.github.io/f1-live/, its own site and repo ([IsaraApae/f1-live](https://github.com/IsaraApae/f1-live)): live timing, the track on a real map, calendar, standings, replays and lap battles.
-- **LINE menu:** four buttons on one white panel in the website's style, split by its hairlines, each with the site's icon: **Next**, **Timetable**, **Aired** and **F1 Live**. The menu image is [richmenu.png](richmenu.png), drawn from [richmenu.html](richmenu.html); after changing it, run the watch workflow with **richmenu** to install it in LINE.
+- **LINE menu:** two buttons on one white panel in the website's style: **Anime** (the anime website) and **F1 Live**. The menu image is [richmenu.png](richmenu.png), drawn from [richmenu.html](richmenu.html); after changing it, run the watch workflow with **richmenu** to install it in LINE.
 
 <p>
   <img src="docs/next.webp" width="400" alt="Website: countdown to the next episode and today's episodes, light and dark">
@@ -15,7 +15,7 @@ Sends a LINE message (official account **Alert Watch**) when a tracked manga cha
   <img src="docs/shows.webp" width="400" alt="Website: a show's panel with a button for every episode, over the list of shows, light and dark">
 </p>
 
-<img src="richmenu.png" width="600" alt="LINE menu: Next, Timetable, Aired and F1 Live">
+<img src="richmenu.png" width="600" alt="LINE menu: Anime and F1 Live">
 
 ## Tech stack
 
@@ -91,7 +91,7 @@ On LINE, message Alert Watch:
 | `remove <name>` | Stops tracking a series |
 | `help` | Shows the commands |
 
-`add <link>` and `anime <title>` work too, and every answer has buttons for **Add anime**, **My list** and **Undo**.
+`add <link>` and `anime <title>` work too, and every answer has shortcuts for **Add anime**, **My list** and **Undo**, with **✕ Close** to hide them.
 
 Every manga card and the LINE list say "Chapter 216" (several new chapters in a row come as one range: "Chapter 340-345"): the manga site's chapter, or for WEBTOON the chapter in the episode's title (WEBTOON's own episode numbers also count notices).
 
