@@ -3175,7 +3175,9 @@
   "199426:12",
   "213657:11",
   "207329:12",
-  "198727:11"
+  "198727:11",
+  "176314:12",
+  "211778:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -5694,6 +5696,28 @@
    "published": 1797957000,
    "scheduled": 1797957000,
    "notified": true
+  },
+  "176314:12": {
+   "title": "Sasaki and Peeps Season 2",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "Muse Thailand",
+   "url": "https://www.youtube.com/watch?v=dXdMVh-x2co",
+   "detected": 1798030800,
+   "published": 1798030800,
+   "scheduled": 1798030800,
+   "notified": true
+  },
+  "211778:12": {
+   "title": "The World's Strongest Witch",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "Muse Thailand",
+   "url": "https://www.youtube.com/watch?v=_ZtMvB4DYvU",
+   "detected": 1798030800,
+   "published": 1798030800,
+   "scheduled": 1798030800,
+   "notified": true
   }
  },
  "watch_links": {
@@ -5918,7 +5942,9 @@
   "199426:12": "https://isaraapae.github.io/alert-watch/b.html?v=WVD7QIki20w",
   "213657:11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23",
   "207329:12": "https://isaraapae.github.io/alert-watch/b.html?v=fE1UeAGE85Q",
-  "198727:11": "https://isaraapae.github.io/alert-watch/b.html?v=xY_FmRCqHOE"
+  "198727:11": "https://isaraapae.github.io/alert-watch/b.html?v=xY_FmRCqHOE",
+  "176314:12": "https://isaraapae.github.io/alert-watch/b.html?v=dXdMVh-x2co",
+  "211778:12": "https://isaraapae.github.io/alert-watch/b.html?v=_ZtMvB4DYvU"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -6045,7 +6071,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798030213,
+ "anime_checked": 1798030511,
  "mal_totals": {
   "60601": [
    12,
