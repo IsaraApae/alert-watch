@@ -1,5 +1,5 @@
 {
- "updated": 1798126226,
+ "updated": 1798127460,
  "shows": [
   {
    "id": 213805,
@@ -16,7 +16,8 @@
     },
     {
      "ep": 13,
-     "at": 1798731000.0
+     "at": 1798731000.0,
+     "watch": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-13/"
     }
    ],
    "old": {
@@ -31,7 +32,8 @@
     "9": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-9/",
     "10": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-10/",
     "11": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-11/",
-    "12": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-12/"
+    "12": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-12/",
+    "13": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-13/"
    }
   },
   {
