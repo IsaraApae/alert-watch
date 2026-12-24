@@ -1,35 +1,6 @@
 {
- "updated": 1798124687,
+ "updated": 1798126226,
  "shows": [
-  {
-   "id": 159042,
-   "name": "Reincarnated as a Sword Season 2",
-   "label": "Fall 2026, ONA",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
-   "total": 12,
-   "where": "Ani-One Thailand",
-   "episodes": [
-    {
-     "ep": 12,
-     "at": 1797435000.0,
-     "watch": "https://isaraapae.github.io/alert-watch/b.html?v=JeyyRJx2MXU"
-    }
-   ],
-   "old": {
-    "1": "https://isaraapae.github.io/alert-watch/b.html?v=j7zFyWX6t8M",
-    "2": "https://isaraapae.github.io/alert-watch/b.html?v=xdFJROV84ZM",
-    "3": "https://isaraapae.github.io/alert-watch/b.html?v=orvbliz0Yis",
-    "4": "https://isaraapae.github.io/alert-watch/b.html?v=EZzAhqKWiMU",
-    "5": "https://isaraapae.github.io/alert-watch/b.html?v=IGOoHJ_WtQg",
-    "6": "https://isaraapae.github.io/alert-watch/b.html?v=TsbvBtwDS6Q",
-    "7": "https://isaraapae.github.io/alert-watch/b.html?v=hpEMbywAr7Q",
-    "8": "https://isaraapae.github.io/alert-watch/b.html?v=mj2B-peRruE",
-    "9": "https://isaraapae.github.io/alert-watch/b.html?v=f1kDx5lqCTw",
-    "10": "https://isaraapae.github.io/alert-watch/b.html?v=T7PWePGMuu0",
-    "11": "https://isaraapae.github.io/alert-watch/b.html?v=4DVwnM5KYPg",
-    "12": "https://isaraapae.github.io/alert-watch/b.html?v=JeyyRJx2MXU"
-   }
-  },
   {
    "id": 213805,
    "name": "The Ramparts of Ice Season 2",
@@ -998,6 +969,29 @@
     "10": "https://isaraapae.github.io/alert-watch/b.html?v=Cwp5sqQD2Sk",
     "11": "https://isaraapae.github.io/alert-watch/b.html?v=Jl-jBSowHb0",
     "12": "https://isaraapae.github.io/alert-watch/b.html?v=DzhiW43PtSs"
+   }
+  },
+  {
+   "id": 159042,
+   "name": "Reincarnated as a Sword Season 2",
+   "label": "Fall 2026, ONA",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
+   "total": 12,
+   "where": "Ani-One Thailand",
+   "episodes": [],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=j7zFyWX6t8M",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=xdFJROV84ZM",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=orvbliz0Yis",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=EZzAhqKWiMU",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=IGOoHJ_WtQg",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=TsbvBtwDS6Q",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=hpEMbywAr7Q",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=mj2B-peRruE",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=f1kDx5lqCTw",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=T7PWePGMuu0",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=4DVwnM5KYPg",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=JeyyRJx2MXU"
    }
   },
   {
