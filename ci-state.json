@@ -7451,7 +7451,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798085715,
+ "anime_checked": 1798086015,
  "mal_totals": {
   "60601": [
    12,
@@ -7484,6 +7484,10 @@
   "64084": [
    12,
    1794705927
+  ],
+  "63139": [
+   null,
+   1798086020
   ]
  },
  "webtoon_seasons": {
@@ -7723,7 +7727,12 @@
   "212503:10": 1796920080.0,
   "212503:11": 1797524880.0,
   "212503:12": 1798133280.0,
-  "212503:7": 1795539600.0
+  "212503:7": 1795539600.0,
+  "204363:1": 1800284400.0,
+  "204363:2": 1800889200.0,
+  "204363:3": 1801494000.0,
+  "204363:4": 1802098800.0,
+  "204363:5": 1802703600.0
  },
  "anilist_media": {
   "152677": {
@@ -7912,6 +7921,18 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202250-mpm2cvr92Au2.jpg"
+   }
+  },
+  "204363": {
+   "id": 204363,
+   "idMal": 63139,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204363-MtBgHE8uhEpJ.jpg"
    }
   },
   "206401": {

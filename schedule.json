@@ -1,5 +1,5 @@
 {
- "updated": 1798043420,
+ "updated": 1798086019,
  "shows": [
   {
    "id": 159042,
@@ -535,6 +535,37 @@
     "11": "https://isaraapae.github.io/alert-watch/b.html?v=epSSsgKduuw",
     "12": "https://isaraapae.github.io/alert-watch/b.html?v=_ZtMvB4DYvU"
    }
+  },
+  {
+   "id": 204363,
+   "name": "SAKAMOTO DAYS Season 2",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204363-MtBgHE8uhEpJ.jpg",
+   "total": null,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1800284400.0
+    },
+    {
+     "ep": 2,
+     "at": 1800889200.0
+    },
+    {
+     "ep": 3,
+     "at": 1801494000.0
+    },
+    {
+     "ep": 4,
+     "at": 1802098800.0
+    },
+    {
+     "ep": 5,
+     "at": 1802703600.0
+    }
+   ],
+   "old": {}
   }
  ],
  "ended": [
