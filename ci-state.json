@@ -7451,7 +7451,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798114213,
+ "anime_checked": 1798114518,
  "mal_totals": {
   "60601": [
    12,
@@ -8496,7 +8496,9 @@
   "210482": 1798042516,
   "211778": 1798042516
  },
- "unread": {},
+ "unread": {
+  "https://speed-manga.net/manga/investors-who-see-the-future/": 1798114524.4552577
+ },
  "moved": {
   "https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
   "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
