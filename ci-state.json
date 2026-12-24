@@ -7451,7 +7451,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798086015,
+ "anime_checked": 1798086319,
  "mal_totals": {
   "60601": [
    12,
@@ -7488,6 +7488,34 @@
   "63139": [
    null,
    1798086020
+  ],
+  "56732": [
+   12,
+   1798086320
+  ],
+  "58934": [
+   null,
+   1798086321
+  ],
+  "61338": [
+   null,
+   1798086321
+  ],
+  "63193": [
+   13,
+   1798086322
+  ],
+  "63822": [
+   12,
+   1798086322
+  ],
+  "64524": [
+   null,
+   1798086322
+  ],
+  "61304": [
+   null,
+   1798086323
   ]
  },
  "webtoon_seasons": {
@@ -7728,6 +7756,53 @@
   "212503:11": 1797524880.0,
   "212503:12": 1798133280.0,
   "212503:7": 1795539600.0,
+  "207251:1": 1799071200.0,
+  "207251:2": 1799676000.0,
+  "207251:3": 1800280800.0,
+  "207251:4": 1800885600.0,
+  "207251:5": 1801490400.0,
+  "207251:6": 1802095200.0,
+  "207251:7": 1802700000.0,
+  "188892:1": 1799161200.0,
+  "188892:2": 1799766000.0,
+  "188892:3": 1800370800.0,
+  "188892:4": 1800975600.0,
+  "188892:5": 1801580400.0,
+  "188892:6": 1802185200.0,
+  "188892:7": 1802790000.0,
+  "204747:1": 1799503200.0,
+  "204747:2": 1800108000.0,
+  "204747:3": 1800712800.0,
+  "204747:4": 1801317600.0,
+  "204747:5": 1801922400.0,
+  "204747:6": 1802527200.0,
+  "204747:7": 1803132000.0,
+  "177704:25": 1799506800.0,
+  "177704:26": 1800111600.0,
+  "177704:27": 1800716400.0,
+  "177704:28": 1801321200.0,
+  "177704:29": 1801926000.0,
+  "177704:30": 1802530800.0,
+  "177704:31": 1803135600.0,
+  "177704:1": 1799514480.0,
+  "177704:2": 1800119280.0,
+  "177704:3": 1800724080.0,
+  "177704:4": 1801328880.0,
+  "177704:5": 1801933680.0,
+  "177704:6": 1802538480.0,
+  "177704:7": 1803143280.0,
+  "209980:1": 1799767800.0,
+  "209980:2": 1800372600.0,
+  "209980:3": 1800977400.0,
+  "209980:4": 1801582200.0,
+  "209980:5": 1802187000.0,
+  "209980:6": 1802791800.0,
+  "209980:14": 1799767800.0,
+  "209980:15": 1800372600.0,
+  "209980:16": 1800977400.0,
+  "209980:17": 1801582200.0,
+  "209980:18": 1802187000.0,
+  "209980:19": 1802791800.0,
   "204363:1": 1800284400.0,
   "204363:2": 1800889200.0,
   "204363:3": 1801494000.0,
@@ -7759,6 +7834,70 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png"
    }
   },
+  "169579": {
+   "id": 169579,
+   "idMal": 56732,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169579-KxMH0iq7jlPr.png"
+   },
+   "airingSchedule": {
+    "nodes": [
+     {
+      "episode": 1,
+      "airingAt": 1799847000
+     },
+     {
+      "episode": 2,
+      "airingAt": 1800451800
+     },
+     {
+      "episode": 3,
+      "airingAt": 1801056600
+     },
+     {
+      "episode": 4,
+      "airingAt": 1801661400
+     },
+     {
+      "episode": 5,
+      "airingAt": 1802266200
+     },
+     {
+      "episode": 6,
+      "airingAt": 1802871000
+     },
+     {
+      "episode": 7,
+      "airingAt": 1803475800
+     },
+     {
+      "episode": 8,
+      "airingAt": 1804080600
+     },
+     {
+      "episode": 9,
+      "airingAt": 1804685400
+     },
+     {
+      "episode": 10,
+      "airingAt": 1805290200
+     },
+     {
+      "episode": 11,
+      "airingAt": 1805895000
+     },
+     {
+      "episode": 12,
+      "airingAt": 1806499800
+     }
+    ]
+   }
+  },
   "176314": {
    "id": 176314,
    "idMal": 58518,
@@ -7769,6 +7908,18 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176314-lpvca6vjmkeO.jpg"
+   }
+  },
+  "177704": {
+   "id": 177704,
+   "idMal": 58934,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177704-f2TBC7j9d7ug.png"
    }
   },
   "178083": {
@@ -7795,6 +7946,18 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185756-xPCl0RyQ7fXD.jpg"
    }
   },
+  "188892": {
+   "id": 188892,
+   "idMal": 61304,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188892-Ri32v0CZDL3z.png"
+   }
+  },
   "189123": {
    "id": 189123,
    "idMal": 61323,
@@ -7805,6 +7968,118 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189123-0secXELIhkIW.jpg"
+   }
+  },
+  "189323": {
+   "id": 189323,
+   "idMal": 61338,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189323-gHXhqIOBUY8F.jpg"
+   },
+   "airingSchedule": {
+    "nodes": [
+     {
+      "episode": 1,
+      "airingAt": 1800172800
+     },
+     {
+      "episode": 2,
+      "airingAt": 1800777600
+     },
+     {
+      "episode": 3,
+      "airingAt": 1801382400
+     },
+     {
+      "episode": 4,
+      "airingAt": 1801987200
+     },
+     {
+      "episode": 5,
+      "airingAt": 1802592000
+     },
+     {
+      "episode": 6,
+      "airingAt": 1803196800
+     },
+     {
+      "episode": 7,
+      "airingAt": 1803801600
+     },
+     {
+      "episode": 8,
+      "airingAt": 1804406400
+     },
+     {
+      "episode": 9,
+      "airingAt": 1805011200
+     },
+     {
+      "episode": 10,
+      "airingAt": 1805616000
+     },
+     {
+      "episode": 11,
+      "airingAt": 1806220800
+     },
+     {
+      "episode": 12,
+      "airingAt": 1806825600
+     },
+     {
+      "episode": 13,
+      "airingAt": 1807430400
+     },
+     {
+      "episode": 14,
+      "airingAt": 1808035200
+     },
+     {
+      "episode": 15,
+      "airingAt": 1808640000
+     },
+     {
+      "episode": 16,
+      "airingAt": 1809244800
+     },
+     {
+      "episode": 17,
+      "airingAt": 1809849600
+     },
+     {
+      "episode": 18,
+      "airingAt": 1810454400
+     },
+     {
+      "episode": 19,
+      "airingAt": 1811059200
+     },
+     {
+      "episode": 20,
+      "airingAt": 1811664000
+     },
+     {
+      "episode": 21,
+      "airingAt": 1812268800
+     },
+     {
+      "episode": 22,
+      "airingAt": 1812873600
+     },
+     {
+      "episode": 23,
+      "airingAt": 1813478400
+     },
+     {
+      "episode": 24,
+      "airingAt": 1814083200
+     }
+    ]
    }
   },
   "191656": {
@@ -7935,6 +8210,18 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204363-MtBgHE8uhEpJ.jpg"
    }
   },
+  "204747": {
+   "id": 204747,
+   "idMal": 63193,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204747-INMrngH10Kwq.png"
+   }
+  },
   "206401": {
    "id": 206401,
    "idMal": 63337,
@@ -7945,6 +8232,18 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206401-8cAebkI0i8BA.png"
+   }
+  },
+  "207251": {
+   "id": 207251,
+   "idMal": 63419,
+   "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg"
    }
   },
   "207329": {
@@ -7969,6 +8268,18 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209872-RBeVPqwejHFp.jpg"
+   }
+  },
+  "209980": {
+   "id": 209980,
+   "idMal": 63822,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209980-CTTwiweBKBS2.png"
    }
   },
   "210482": {
@@ -8065,6 +8376,70 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213657-ORNXVEBCjXaz.jpg"
+   }
+  },
+  "213752": {
+   "id": 213752,
+   "idMal": 64524,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213752-YfDpYySkg9ZM.jpg"
+   },
+   "airingSchedule": {
+    "nodes": [
+     {
+      "episode": 1,
+      "airingAt": 1799157600
+     },
+     {
+      "episode": 2,
+      "airingAt": 1799762400
+     },
+     {
+      "episode": 3,
+      "airingAt": 1800367200
+     },
+     {
+      "episode": 4,
+      "airingAt": 1800972000
+     },
+     {
+      "episode": 5,
+      "airingAt": 1801576800
+     },
+     {
+      "episode": 6,
+      "airingAt": 1802181600
+     },
+     {
+      "episode": 7,
+      "airingAt": 1802786400
+     },
+     {
+      "episode": 8,
+      "airingAt": 1803391200
+     },
+     {
+      "episode": 9,
+      "airingAt": 1803996000
+     },
+     {
+      "episode": 10,
+      "airingAt": 1804600800
+     },
+     {
+      "episode": 11,
+      "airingAt": 1805205600
+     },
+     {
+      "episode": 12,
+      "airingAt": 1805810400
+     }
+    ]
    }
   },
   "213805": {

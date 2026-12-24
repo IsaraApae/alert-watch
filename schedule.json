@@ -1,5 +1,5 @@
 {
- "updated": 1798086019,
+ "updated": 1798086320,
  "shows": [
   {
    "id": 159042,
@@ -563,6 +563,358 @@
     {
      "ep": 5,
      "at": 1802703600.0
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 169579,
+   "name": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169579-KxMH0iq7jlPr.png",
+   "total": 12,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1799847000
+    },
+    {
+     "ep": 2,
+     "at": 1800451800
+    },
+    {
+     "ep": 3,
+     "at": 1801056600
+    },
+    {
+     "ep": 4,
+     "at": 1801661400
+    },
+    {
+     "ep": 5,
+     "at": 1802266200
+    },
+    {
+     "ep": 6,
+     "at": 1802871000
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 177704,
+   "name": "MASHLE: MAGIC AND MUSCLES The Tri-Magicathlon Divine Visionary Final Exam Arc",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177704-f2TBC7j9d7ug.png",
+   "total": null,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 25,
+     "at": 1799506800.0
+    },
+    {
+     "ep": 1,
+     "at": 1799514480.0
+    },
+    {
+     "ep": 26,
+     "at": 1800111600.0
+    },
+    {
+     "ep": 2,
+     "at": 1800119280.0
+    },
+    {
+     "ep": 27,
+     "at": 1800716400.0
+    },
+    {
+     "ep": 3,
+     "at": 1800724080.0
+    },
+    {
+     "ep": 28,
+     "at": 1801321200.0
+    },
+    {
+     "ep": 4,
+     "at": 1801328880.0
+    },
+    {
+     "ep": 29,
+     "at": 1801926000.0
+    },
+    {
+     "ep": 5,
+     "at": 1801933680.0
+    },
+    {
+     "ep": 30,
+     "at": 1802530800.0
+    },
+    {
+     "ep": 6,
+     "at": 1802538480.0
+    },
+    {
+     "ep": 31,
+     "at": 1803135600.0
+    },
+    {
+     "ep": 7,
+     "at": 1803143280.0
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 189323,
+   "name": "Shangri-La Frontier Season 3",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189323-gHXhqIOBUY8F.jpg",
+   "total": null,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1800172800
+    },
+    {
+     "ep": 2,
+     "at": 1800777600
+    },
+    {
+     "ep": 3,
+     "at": 1801382400
+    },
+    {
+     "ep": 4,
+     "at": 1801987200
+    },
+    {
+     "ep": 5,
+     "at": 1802592000
+    },
+    {
+     "ep": 6,
+     "at": 1803196800
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 204747,
+   "name": "One Punch Man Season 3 Part 2",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204747-INMrngH10Kwq.png",
+   "total": 13,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1799503200.0
+    },
+    {
+     "ep": 2,
+     "at": 1800108000.0
+    },
+    {
+     "ep": 3,
+     "at": 1800712800.0
+    },
+    {
+     "ep": 4,
+     "at": 1801317600.0
+    },
+    {
+     "ep": 5,
+     "at": 1801922400.0
+    },
+    {
+     "ep": 6,
+     "at": 1802527200.0
+    },
+    {
+     "ep": 7,
+     "at": 1803132000.0
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 209980,
+   "name": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209980-CTTwiweBKBS2.png",
+   "total": 12,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1799767800.0
+    },
+    {
+     "ep": 14,
+     "at": 1799767800.0
+    },
+    {
+     "ep": 2,
+     "at": 1800372600.0
+    },
+    {
+     "ep": 15,
+     "at": 1800372600.0
+    },
+    {
+     "ep": 3,
+     "at": 1800977400.0
+    },
+    {
+     "ep": 16,
+     "at": 1800977400.0
+    },
+    {
+     "ep": 4,
+     "at": 1801582200.0
+    },
+    {
+     "ep": 17,
+     "at": 1801582200.0
+    },
+    {
+     "ep": 5,
+     "at": 1802187000.0
+    },
+    {
+     "ep": 18,
+     "at": 1802187000.0
+    },
+    {
+     "ep": 6,
+     "at": 1802791800.0
+    },
+    {
+     "ep": 19,
+     "at": 1802791800.0
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 213752,
+   "name": "MARRIAGETOXIN Season 2",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213752-YfDpYySkg9ZM.jpg",
+   "total": null,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1799157600
+    },
+    {
+     "ep": 2,
+     "at": 1799762400
+    },
+    {
+     "ep": 3,
+     "at": 1800367200
+    },
+    {
+     "ep": 4,
+     "at": 1800972000
+    },
+    {
+     "ep": 5,
+     "at": 1801576800
+    },
+    {
+     "ep": 6,
+     "at": 1802181600
+    },
+    {
+     "ep": 7,
+     "at": 1802786400
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 188892,
+   "name": "Medaka Kuroiwa is Impervious to My Charms Season 2",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188892-Ri32v0CZDL3z.png",
+   "total": null,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1799161200.0
+    },
+    {
+     "ep": 2,
+     "at": 1799766000.0
+    },
+    {
+     "ep": 3,
+     "at": 1800370800.0
+    },
+    {
+     "ep": 4,
+     "at": 1800975600.0
+    },
+    {
+     "ep": 5,
+     "at": 1801580400.0
+    },
+    {
+     "ep": 6,
+     "at": 1802185200.0
+    },
+    {
+     "ep": 7,
+     "at": 1802790000.0
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 207251,
+   "name": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
+   "total": 12,
+   "where": null,
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1799071200.0
+    },
+    {
+     "ep": 2,
+     "at": 1799676000.0
+    },
+    {
+     "ep": 3,
+     "at": 1800280800.0
+    },
+    {
+     "ep": 4,
+     "at": 1800885600.0
+    },
+    {
+     "ep": 5,
+     "at": 1801490400.0
+    },
+    {
+     "ep": 6,
+     "at": 1802095200.0
+    },
+    {
+     "ep": 7,
+     "at": 1802700000.0
     }
    ],
    "old": {}

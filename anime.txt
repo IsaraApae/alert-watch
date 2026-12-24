@@ -20,11 +20,11 @@ FX Senshi Kurumi-chan | 206401 | 7998 | 1 | 0 | kurumi-chan|fx fighter kurumi|fx
 The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life | 207329 | 8017 | 1 | 0 | จอมเวทสายซัพพลังสุดโกง|ผู้ถูกขับไล่จะขอใช้ชีวิต|laid-off cheat|tsuihou sareta cheat|chii-fuyo|จอมเวทมอบพลังโกง
 The World's Strongest Witch | 211778 | 8003 | 1 | 0 | sekai\ saikyou\ no\ majo,\ hajimemashita|the\ world's\ strongest\ witch|แม่มดสุดแกร่งแห่งปฐพี
 SAKAMOTO DAYS Season 2 | 204363 | 8171 | 1 | 0 | sakamoto\ days\ 2nd\ season|sakamoto\ days\ season\ 2
-The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2 | 169579
-MASHLE: MAGIC AND MUSCLES The Tri-Magicathlon Divine Visionary Final Exam Arc | 177704
-Shangri-La Frontier Season 3 | 189323
-One Punch Man Season 3 Part 2 | 204747
-I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season | 209980
-MARRIAGETOXIN Season 2 | 213752
-Medaka Kuroiwa is Impervious to My Charms Season 2 | 188892
-Welcome to Demon School! Iruma-kun: IruMafia Edition | 207251
+The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2 | 169579 | 0 | 0 | 0 | sekai\ saikou\ no\ ansatsusha,\ isekai\ kizoku\ ni\ tensei\ suru\ 2nd\ season|the\ world's\ finest\ assassin\ gets\ reincarnated\ in\ another\ world\ as\ an\ aristocrat\ season\ 2
+MASHLE: MAGIC AND MUSCLES The Tri-Magicathlon Divine Visionary Final Exam Arc | 177704 | 8138 | 1 | 0 | mashle
+Shangri-La Frontier Season 3 | 189323 | 0 | 0 | 0 | shangri\-la\ frontier\ 3rd\ season|shangri\-la\ frontier\ season\ 3
+One Punch Man Season 3 Part 2 | 204747 | 8126 | 37 | 0 | one\ punch\ man\ 3\ part\ 2|one\ punch\ man\ season\ 3\ part\ 2
+I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season | 209980 | 8155 | 1 | 0 | i\ got\ a\ cheat\ skill\ in\ another\ world\ and\ became\ unrivaled\ in\ the\ real\ world,\ too\ 2nd\ season|isekai\ de\ cheat\ skill\ wo\ te\ ni\ shita\ ore\ wa,\ genjitsu\ sekai\ wo\ mo\ musou\ suru
+MARRIAGETOXIN Season 2 | 213752 | 0 | 0 | 0 | marriagetoxin\ 2nd\ season|marriagetoxin\ season\ 2
+Medaka Kuroiwa is Impervious to My Charms Season 2 | 188892 | 8119 | 1 | 0 | kuroiwa\ medaka\ ni\ watashi\ no\ kawaii\ ga\ tsuujinai\ 2nd\ season|medaka\ kuroiwa\ is\ impervious\ to\ my\ charms\ season\ 2
+Welcome to Demon School! Iruma-kun: IruMafia Edition | 207251 | 8106 | 1 | 0 | mairimashita!\ iruma\-kun|welcome\ to\ demon\ school!\ iruma\-kun
