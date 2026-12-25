@@ -1,5 +1,5 @@
 {
- "updated": 1798127460,
+ "updated": 1798201820,
  "shows": [
   {
    "id": 213805,
@@ -405,35 +405,6 @@
     "10": "https://isaraapae.github.io/alert-watch/b.html?v=9Qmyv0hvNqY",
     "11": "https://isaraapae.github.io/alert-watch/b.html?v=4_Th4UTkP4o",
     "12": "https://isaraapae.github.io/alert-watch/b.html?v=HBZ1NdoC0NM"
-   }
-  },
-  {
-   "id": 206401,
-   "name": "FX Senshi Kurumi-chan",
-   "label": "Fall 2026, TV",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206401-8cAebkI0i8BA.png",
-   "total": 12,
-   "where": "Ani-One Thailand",
-   "episodes": [
-    {
-     "ep": 12,
-     "at": 1797510600.0,
-     "watch": "https://isaraapae.github.io/alert-watch/b.html?v=coYjVwJv44I"
-    }
-   ],
-   "old": {
-    "1": "https://isaraapae.github.io/alert-watch/b.html?v=LkuR5TFFb94",
-    "2": "https://isaraapae.github.io/alert-watch/b.html?v=U3NHBacTiv0",
-    "3": "https://isaraapae.github.io/alert-watch/b.html?v=Q_mbTgUGAxI",
-    "4": "https://isaraapae.github.io/alert-watch/b.html?v=MWZPtKMM08c",
-    "5": "https://isaraapae.github.io/alert-watch/b.html?v=yeMPSOTEJPE",
-    "6": "https://isaraapae.github.io/alert-watch/b.html?v=K0MzapNzy78",
-    "7": "https://isaraapae.github.io/alert-watch/b.html?v=gbMZFECYMeE",
-    "8": "https://isaraapae.github.io/alert-watch/b.html?v=qF4PMnN5lkQ",
-    "9": "https://isaraapae.github.io/alert-watch/b.html?v=ffKJo9tpYvs",
-    "10": "https://isaraapae.github.io/alert-watch/b.html?v=s8g2XlCBKrA",
-    "11": "https://isaraapae.github.io/alert-watch/b.html?v=aCn0bstXcw8",
-    "12": "https://isaraapae.github.io/alert-watch/b.html?v=coYjVwJv44I"
    }
   },
   {
@@ -1038,6 +1009,29 @@
     "10": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-10/",
     "11": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-11/",
     "12": "https://animeruka.com/ep/steel-ball-run-jojos-bizarre-adventure-ep-12/"
+   }
+  },
+  {
+   "id": 206401,
+   "name": "FX Senshi Kurumi-chan",
+   "label": "Fall 2026, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206401-8cAebkI0i8BA.png",
+   "total": 12,
+   "where": "Ani-One Thailand",
+   "episodes": [],
+   "old": {
+    "1": "https://isaraapae.github.io/alert-watch/b.html?v=LkuR5TFFb94",
+    "2": "https://isaraapae.github.io/alert-watch/b.html?v=U3NHBacTiv0",
+    "3": "https://isaraapae.github.io/alert-watch/b.html?v=Q_mbTgUGAxI",
+    "4": "https://isaraapae.github.io/alert-watch/b.html?v=MWZPtKMM08c",
+    "5": "https://isaraapae.github.io/alert-watch/b.html?v=yeMPSOTEJPE",
+    "6": "https://isaraapae.github.io/alert-watch/b.html?v=K0MzapNzy78",
+    "7": "https://isaraapae.github.io/alert-watch/b.html?v=gbMZFECYMeE",
+    "8": "https://isaraapae.github.io/alert-watch/b.html?v=qF4PMnN5lkQ",
+    "9": "https://isaraapae.github.io/alert-watch/b.html?v=ffKJo9tpYvs",
+    "10": "https://isaraapae.github.io/alert-watch/b.html?v=s8g2XlCBKrA",
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=aCn0bstXcw8",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=coYjVwJv44I"
    }
   }
  ]
