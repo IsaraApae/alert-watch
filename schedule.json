@@ -1,5 +1,5 @@
 {
- "updated": 1798212624,
+ "updated": 1798218025,
  "shows": [
   {
    "id": 213805,
@@ -289,11 +289,6 @@
    "total": 12,
    "where": "Ani-One Thailand",
    "episodes": [
-    {
-     "ep": 11,
-     "at": 1797526800.0,
-     "watch": "https://isaraapae.github.io/alert-watch/b.html?v=IfyrImL8Ytc"
-    },
     {
      "ep": 12,
      "at": 1798736400.0
