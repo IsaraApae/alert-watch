@@ -1,5 +1,5 @@
 {
- "updated": 1798211059,
+ "updated": 1798212624,
  "shows": [
   {
    "id": 213805,
@@ -9,11 +9,6 @@
    "total": 13,
    "where": "Netflix",
    "episodes": [
-    {
-     "ep": 12,
-     "at": 1797521400.0,
-     "watch": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-12/"
-    },
     {
      "ep": 13,
      "at": 1798731000.0,
@@ -731,6 +726,14 @@
     {
      "ep": 19,
      "at": 1802791800.0
+    },
+    {
+     "ep": 7,
+     "at": 1803396600.0
+    },
+    {
+     "ep": 20,
+     "at": 1803396600.0
     }
    ],
    "old": {}
