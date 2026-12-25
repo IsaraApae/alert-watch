@@ -1,5 +1,5 @@
 {
- "updated": 1798218025,
+ "updated": 1798220165,
  "shows": [
   {
    "id": 213805,
@@ -75,7 +75,8 @@
     },
     {
      "ep": 13,
-     "at": 1798218000.0
+     "at": 1798218000.0,
+     "watch": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-13/"
     }
    ],
    "old": {
@@ -90,7 +91,8 @@
     "9": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-9/",
     "10": "https://animegojos.com/list/3171/#ep-10",
     "11": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-11/",
-    "12": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-12/"
+    "12": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-12/",
+    "13": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-13/"
    }
   },
   {

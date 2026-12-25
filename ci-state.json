@@ -4461,7 +4461,8 @@
   "176314:12",
   "211778:12",
   "152677:12",
-  "213805:13"
+  "213805:13",
+  "178083:13"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -7104,6 +7105,16 @@
    "detected": 1798127413,
    "published": 1798127403,
    "notified": true
+  },
+  "178083:13": {
+   "title": "Tokyo Revengers Season 4",
+   "episode": 13,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-13/",
+   "detected": 1798220110,
+   "published": 1798219899,
+   "notified": true
   }
  },
  "watch_links": {
@@ -7340,7 +7351,8 @@
   "211778:3": "https://isaraapae.github.io/alert-watch/b.html?v=9Vg0ndf8_u8",
   "211778:4": "https://isaraapae.github.io/alert-watch/b.html?v=PuJXWvfkZkQ",
   "211778:5": "https://isaraapae.github.io/alert-watch/b.html?v=kB8isgcPeAg",
-  "213805:13": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-13/"
+  "213805:13": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-13/",
+  "178083:13": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-13/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -7467,7 +7479,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798219818,
+ "anime_checked": 1798220110,
  "mal_totals": {
   "60601": [
    12,
@@ -7704,7 +7716,7 @@
   "211778:10": 1796821200.0,
   "211778:11": 1797426000.0,
   "211778:12": 1798030800.0,
-  "211778:8": 1795626300.0,
+  "211778:8": 1795782600.0,
   "191656:9": 1796484600.0,
   "191656:10": 1797089400.0,
   "191656:11": 1797694200.0,
