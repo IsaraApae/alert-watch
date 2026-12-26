@@ -1197,21 +1197,53 @@ def episode_line(ep, total, aired_at, where=None):
 JST = timezone(timedelta(hours=9))
 
 
+def broadcasts(xml):
+    """(TV-schedule id, episode count, flags, time) of each broadcast in Syoboi Calendar's ProgLookup XML, reruns left out."""
+    for item in re.findall(r"<ProgItem\b.*?</ProgItem>", xml, re.S):
+        p = dict(re.findall(r"<(\w+)>([^<]*)</\1>", item))
+        flag = int(p.get("Flag") or 0)
+        if p.get("Deleted") == "1" or not p.get("Count", "").isdigit():
+            continue
+        if flag & 8:  # a rerun (Kurumi-chan's episode 1 again on 25 Dec 2026, after 12/12), not a new episode
+            continue
+        yield int(p["TID"]), int(p["Count"]), flag, datetime.strptime(p["StTime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=JST).timestamp()
+
+
+def learn_starts(shows, xml):
+    """Channels can count a season from different starts (MASHLE, Jan 2027: 1 and 25), which doubled every episode of a show
+    added from LINE or the website: only the lowest was known. Another channel's season premiere (flag 2) within 10 days of
+    a known one is the same episode 1, so its number is added to the show's first ones, here and in anime.txt."""
+    premieres = [(tid, n, t) for tid, n, flag, t in broadcasts(xml) if flag & 2]
+    learned = {}
+    for i, s in shows.items():
+        mine = [(n, t) for tid, n, t in premieres if s["tid"] and tid == s["tid"]]
+        more = {n for n, t in mine if n not in s["first"] and any(k in s["first"] and abs(t - u) <= 10 * 86400 for k, u in mine)}
+        if more:
+            s["first"] = learned[i] = s["first"] + sorted(more)  # the line's own number stays first: the channels' uploads count from it
+    if learned:
+        path = HERE / "anime.txt"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for n, line in enumerate(lines):
+            r = [x.strip() for x in line.split("|", 5)]
+            if not line.startswith("#") and len(r) >= 4 and r[1].isdigit() and int(r[1]) in learned:
+                r[3] = ",".join(map(str, learned[int(r[1])]))
+                lines[n] = " | ".join(r)
+                print(f"learned first episodes for {r[0]}: {r[3]}")
+        write(path, "\n".join(lines) + "\n")
+    return learned
+
+
 def tv_aired(xml, first_ep, now):
     """{(TV-schedule id, season episode): earliest broadcast} from Syoboi Calendar's ProgLookup XML, for episodes already on air."""
     out = {}
-    for item in re.findall(r"<ProgItem\b.*?</ProgItem>", xml, re.S):
-        p = dict(re.findall(r"<(\w+)>([^<]*)</\1>", item))
-        if p.get("Deleted") == "1" or not p.get("Count", "").isdigit() or int(p["TID"]) not in first_ep:
+    for tid, count, _, t in broadcasts(xml):
+        if tid not in first_ep:
             continue
-        if int(p.get("Flag") or 0) & 8:  # a rerun (Kurumi-chan's episode 1 again on 25 Dec 2026, after 12/12), not a new episode
-            continue
-        t = datetime.strptime(p["StTime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=JST).timestamp()
         # the TV schedule keeps counting across seasons, and some channels count from a different start (Blue Box: 1 and 26)
-        start = max((f for f in first_ep[int(p["TID"])] if f <= int(p["Count"])), default=None)
+        start = max((f for f in first_ep[tid] if f <= count), default=None)
         if start is None:
             continue
-        key = (int(p["TID"]), int(p["Count"]) - start + 1)
+        key = (tid, count - start + 1)
         if t <= now and (key not in out or t < out[key]):
             out[key] = t
     return out
@@ -1646,6 +1678,7 @@ def schedule(state=None):
     try:
         by_tid = {s["tid"]: i for i, s in shows.items() if s["tid"]}
         xml = syoboi(by_tid, now)
+        learn_starts(shows, xml)
         tv = {(by_tid[tid], ep): t for (tid, ep), t in tv_aired(xml, {tid: shows[i]["first"] for tid, i in by_tid.items()}, now + 60 * 86400).items()}
         state["tv_times"] = {f"{i}:{ep}": t for (i, ep), t in tv.items()}  # saved for when Syoboi is down
         tv_ok = True
@@ -1857,6 +1890,7 @@ def anime(state, meanwhile=lambda: None):
     if by_tid:
         try:
             xml = syoboi(by_tid, now)  # tv_aired keeps what aired up to `ahead`
+            learn_starts(shows, xml)
             first = {tid: shows[i]["first"] for tid, i in by_tid.items()}
             aired.update({(by_tid[tid], ep): t for (tid, ep), t in tv_aired(xml, first, ahead).items()})
         except Exception as e:  # Syoboi down: the times the last good check saved
@@ -2562,6 +2596,10 @@ if __name__ == "__main__":
             assert got == [(1, "คุรุมิจัง นักสู้ fx"), (2, "กลายเป็นดาบ")], got
             assert Path(tmp, "anime.txt").read_text(encoding="utf-8") == ("Kurumi | 1 | 0 | 1 | 0 | kurumi-chan|คุรุมิจัง นักสู้ fx\n"
                                                           "Sword | 2 | 0 | 1 | 0 | tensei shitara ken|กลายเป็นดาบ\nNew | 3\n")
+            two = {2: {"name": "Sword", "tid": 7, "first": [1]}}
+            on_air = item(1, "01-10", 2) + item(25, "01-10", 2) + item(13, "04-10", 2) + item(26, "01-17", 0)  # 13: a second half, not episode 1
+            assert learn_starts(two, on_air) == {2: [1, 25]} and learn_starts(two, on_air) == {} and set(tv_aired(on_air, {7: two[2]["first"]}, 2e9)) == {(7, 1), (7, 2), (7, 13)}
+            assert "Sword | 2 | 0 | 1,25 | 0 | tensei" in Path(tmp, "anime.txt").read_text(encoding="utf-8")
             assert re.search(sh[1]["yt"], "คุรุมิจัง นักสู้ fx ตอนที่ 6 [ซับไทย]") and learn_thai_titles(sh, vids, {(1, 5): 1100}, th) == []
         assert f1_time(92.274) == "1:32.274" and f1_time(6120.785) == "1:42:00.785" and f1_time(61.05) == "1:01.050"
         hadjar = {"full_name": "Isack HADJAR", "team_name": "Red Bull Racing", "year": 2026,
