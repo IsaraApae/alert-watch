@@ -1175,6 +1175,12 @@ def release_time(broadcast, entry):
     return thai_slot(broadcast - early * 86400, day, hhmm) if day else broadcast
 
 
+def came_out(t, rec, carded, now):
+    """When an episode came out: its slot, or when it was found if its card went out before that (The Ramparts of Ice 13:
+    up on 24 Dec 2026, AniList said 31 Dec, and the site went on waiting for it)."""
+    return (rec.get("published") or rec.get("detected") or t) if carded and t > now else t
+
+
 def thai_slot(broadcast, day, hhmm):
     """The first `day` at `hhmm` Thai time at or after the Japanese broadcast: Sat 23:30 -> "Sun 01:00" gives Sun 01:00."""
     h, m = map(int, hhmm.split(":"))
@@ -1711,10 +1717,10 @@ def schedule(state=None):
         jp[i] = dict(eps)
         rows = []
         for ep, t in sorted(eps.items()):
-            t = release_time(t, thai[i]) if i in thai else t
+            rec = state.get("first_source", {}).get(f"{i}:{ep}", {})  # the animegojo episode page, if that's where it was found first
+            t = came_out(release_time(t, thai[i]) if i in thai else t, rec, f"{i}:{ep}" in carded, now)
             if now - 8 * 86400 <= t <= now + 60 * 86400:
                 yt = t <= now and s["yt"] and youtube_episode(videos, s["yt"], {ep, ep + s["offset"], ep + max(s["first"][0], 1) - 1}, t)
-                rec = state.get("first_source", {}).get(f"{i}:{ep}", {})  # the animegojo episode page, if that's where it was found first
                 watch = (in_brave(yt) if yt else None) or links.get(f"{i}:{ep}") or (rec["url"] if rec.get("first") in ("animegojo", "suba-anime", "sm-anime", *FEEDS) else None)
                 if not watch and t <= now and (str(i) in pages or i in OTHER_PAGES) and not (i in thai and thai[i][0] in YT_CHANNELS.values()):
                     shift, have = on_gojo(i)  # aired, no button yet: the episode on its animegojo (or suba-anime) page, if it's up there
@@ -2531,6 +2537,8 @@ if __name__ == "__main__":
         tue2100 = datetime(2026, 10, 13, 21, 0, tzinfo=THAI).timestamp()  # Chitose on Japanese TV; Bilibili a week earlier
         assert datetime.fromtimestamp(release_time(tue2100, ("Bilibili", "Tue", "23:30", 7)), THAI) == datetime(2026, 10, 6, 23, 30, tzinfo=THAI)
         assert release_time(tue2100, ("Netflix", None, None, 0)) == tue2100
+        assert came_out(500, {"published": 200, "detected": 210}, True, 300) == 200 and came_out(500, {"detected": 210}, True, 300) == 210  # out before its slot
+        assert came_out(500, {"published": 200}, False, 300) == 500 and came_out(250, {"published": 280}, True, 300) == 250 and came_out(500, {}, True, 300) == 500
         v = [("[พากย์ไทย] ซวยเหลือหลายเกิดใหม่กลายเป็นดาบ ซีซั่น 2 ตอนที่ 1", "dub", 1790782200.0),
              ("ซวยเหลือหลายเกิดใหม่กลายเป็นดาบ ตอนที่ 1 [ซับไทย]", "season1", 1700000000.0),
              ("ซวยเหลือหลายเกิดใหม่กลายเป็นดาบ ซีซั่น 2 ตอนที่ 1 [ซับไทย]", "sub", 1790782200.0)]

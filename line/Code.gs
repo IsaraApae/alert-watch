@@ -257,7 +257,7 @@ function list() {
   const got = UrlFetchApp.fetchAll([github("get", "urls.txt"), github("get", "anime.txt"), published("library.json"), published("schedule.json")]);
   const [urls, all] = got.slice(0, 2).map(fileIn).map(tracked), [lib, sched] = got.slice(2).map(r => JSON.parse(r.getContentText())), now = Date.now();
   const newest = s => Math.max.apply(null, Object.keys(s.old || {}).map(Number).concat(0));
-  const over = s => s.total && newest(s) >= s.total && !s.episodes.some(e => e.at * 1000 > now);  // the website's rule for its Finished group
+  const over = s => s.total && newest(s) >= s.total && !s.episodes.some(e => e.at * 1000 > now);  // as the website's Finished group, once the last episode's link is in
   const done = sched.shows.filter(over).concat(sched.ended || []).map(s => String(s.id)), titles = all.filter(l => !done.includes(lineKey(l)));
   const anime = titles.map(l => {
     const s = sched.shows.find(x => String(x.id) === lineKey(l));

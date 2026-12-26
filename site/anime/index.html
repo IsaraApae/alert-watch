@@ -524,7 +524,7 @@ function renderShows() {  // shows view: what the search found, then every show 
     group(box, "Add", false, rows, found.text);
     box.querySelector(".label span")?.replaceChildren("from AniList");
   }
-  const by = (a, b) => a.name.localeCompare(b.name), newest = s => Math.max(0, ...Object.keys(s.old || {}).map(Number));
+  const by = (a, b) => a.name.localeCompare(b.name), newest = s => Math.max(0, ...Object.keys(s.old || {}).map(Number), ...s.eps.filter(e => e.at <= Date.now()).map(e => e.epEnd || e.ep).filter(n => typeof n === "number" && n <= s.total));  // out once its time comes; its link can follow later
   const line = s => (newest(s) ? epText(newest(s), s.total) : s.fresh ? "Added, its episodes show up within 10 minutes" : "No episodes yet") + on(s);
   const rows = list => [...list].sort(by).map(s => picked ? pickRow(s, line(s)) : plainRow(s, line(s), CHEVRON));
   const link = (text, act) => { const b = el("button", "chip press", text); b.type = "button"; b.onclick = () => { act(); renderShows(); }; return b; };
@@ -573,13 +573,16 @@ document.querySelectorAll("[data-view]").forEach(a => a.onclick = ev => {  // sw
   history.replaceState(null, "", VIEW === "next" ? location.pathname : "?v=" + VIEW);
   updateHeader(); renderAll(); window.scrollTo(0, 0);
 });
+let drawn = 0;
 function renderAll() {
+  drawn = Date.now();
   document.getElementById("next-up").hidden = VIEW !== "next";
   if (VIEW === "shows") renderShows(); else if (VIEW === "week") renderTimetable(); else if (VIEW === "aired") renderAired(); else { renderNext(); renderDays(); }
 }
 
 function tick() {
   tickNext();
+  if (episodes.some(e => e.at > drawn && e.at <= Date.now())) renderAll();   // an episode has just aired: Shows, Aired and the timetable move on by themselves
   document.querySelectorAll(".until[data-at]").forEach(u => {
     const at = Number(u.dataset.at);
     u.textContent = until(at);
@@ -655,6 +658,18 @@ setTheme(document.documentElement.dataset.theme || "device");
 load();
 setInterval(tick, 1000);
 setInterval(load, 5 * 60 * 1000);
+// a phone pauses the timers of a page it isn't showing: coming back to it asks for the schedule at once, and opens the
+// page again if a newer version of it is out (not while choosing shows, searching or in a panel)
+async function back() {
+  if (document.hidden) return;
+  load();
+  try {
+    const out = (await fetch(location.pathname, { method: "HEAD", cache: "no-store" })).headers.get("last-modified");
+    if (out && new Date(out) > new Date(document.lastModified) && !picked && !panel.open && !q.value) location.reload();
+  } catch (e) {}   // offline: keep what's here
+}
+document.addEventListener("visibilitychange", back);
+addEventListener("pageshow", e => { if (e.persisted) back(); });
 </script>
 </body>
 </html>
