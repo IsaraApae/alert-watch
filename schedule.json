@@ -1,5 +1,5 @@
 {
- "updated": 1798304429,
+ "updated": 1798305622,
  "shows": [
   {
    "id": 213805,
@@ -76,7 +76,8 @@
     },
     {
      "ep": 12,
-     "at": 1798304400.0
+     "at": 1798304400.0,
+     "watch": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/"
     }
    ],
    "old": {
@@ -90,7 +91,8 @@
     "8": "https://www.sm-anime.com/episode/48333/",
     "9": "https://www.sm-anime.com/episode/48438/",
     "10": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-10/",
-    "11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/"
+    "11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/",
+    "12": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/"
    }
   },
   {
