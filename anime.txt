@@ -1,5 +1,5 @@
 # name | AniList id | TV-schedule id at cal.syoboi.jp (0 = online-only, use AniList) | first episode number in the TV schedule | episodes before this AniList entry | YouTube title keywords (official Thai-sub channels)
-The Detective Is Already Dead Season 2 | 152677 | 8010 | 1 | 0 | นักสืบตายแล้ว|tantei wa mou|detective is already dead|แม่มดสุดแกร่งแห่งปฐพี ออกโรงแล้วค่ะ
+The Detective Is Already Dead Season 2 | 152677 | 8010 | 1 | 0 | นักสืบตายแล้ว|tantei wa mou|detective is already dead|แม่มดสุดแกร่งแห่งปฐพี ออกโรงแล้วค่ะ|ซาซากิกับพีจัง ซีซั่น 2
 The Iceblade Sorcerer Shall Rule the World Season 2 | 212503 | 8037 | 1 | 0 | ดาบเหมันต์|hyouken|iceblade|เรย์ไวท์
 Mission: Yozakura Family Season 2 Cour 2 | 213657 | 8011 | 40 | 0 | โยซากุระ|yozakura
 SAKAMOTO DAYS Season 2 | 204363 | 8171 | 1 | 0 | sakamoto\ days\ 2nd\ season|sakamoto\ days\ season\ 2
