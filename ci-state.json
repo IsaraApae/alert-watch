@@ -4474,7 +4474,8 @@
   "152677:12",
   "213805:13",
   "178083:13",
-  "191656:12"
+  "191656:12",
+  "189123:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -7137,6 +7138,16 @@
    "detected": 1798305613,
    "published": 1798305569,
    "notified": true
+  },
+  "189123:12": {
+   "title": "Blue Box Season 2",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "animeruka",
+   "url": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-12/",
+   "detected": 1798383911,
+   "published": 1798383789,
+   "notified": true
   }
  },
  "watch_links": {
@@ -7375,7 +7386,8 @@
   "211778:5": "https://isaraapae.github.io/alert-watch/b.html?v=kB8isgcPeAg",
   "213805:13": "https://animeruka.com/ep/koori-no-jouheki-season-2-ep-13/",
   "178083:13": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-13/",
-  "191656:12": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/"
+  "191656:12": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/",
+  "189123:12": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-12/"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -7605,7 +7617,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798383622,
+ "anime_checked": 1798383911,
  "mal_totals": {
   "60601": [
    12,

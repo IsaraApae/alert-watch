@@ -1,5 +1,5 @@
 {
- "updated": 1798317316,
+ "updated": 1798383919,
  "shows": [
   {
    "id": 213805,
@@ -139,7 +139,8 @@
     },
     {
      "ep": 12,
-     "at": 1798358400.0
+     "at": 1798358400.0,
+     "watch": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-12/"
     }
    ],
    "old": {
@@ -153,7 +154,8 @@
     "8": "https://www.sm-anime.com/episode/48541/",
     "9": "https://www.sm-anime.com/episode/48637/",
     "10": "https://www.sm-anime.com/episode/48736/",
-    "11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/"
+    "11": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-11/",
+    "12": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-12/"
    }
   },
   {
