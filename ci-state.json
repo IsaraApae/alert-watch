@@ -7404,34 +7404,6 @@
  },
  "special_rows": {},
  "gojo_pages": {
-  "213805": [
-   "/list/3165/",
-   0
-  ],
-  "195516": [
-   "/list/3120/",
-   0
-  ],
-  "178083": [
-   "/list/3171/",
-   0
-  ],
-  "191656": [
-   "/list/3211/",
-   0
-  ],
-  "209872": [
-   "/list/3197/",
-   0
-  ],
-  "189123": [
-   "/list/3200/",
-   0
-  ],
-  "210482": [
-   "/list/2831/",
-   0
-  ],
   "212503": [
    "/list/3186/",
    0
@@ -7442,20 +7414,6 @@
   ]
  },
  "gojo_search": {
-  "195539": {
-   "/list/1870/": [],
-   "/list/1869/": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    8,
-    9,
-    10
-   ]
-  },
   "207251": {
    "/list/2880/": [],
    "/list/2879/": [
@@ -7630,20 +7588,8 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798392309,
+ "anime_checked": 1798392620,
  "mal_totals": {
-  "60601": [
-   12,
-   1793361035
-  ],
-  "64534": [
-   13,
-   1794558627
-  ],
-  "63801": [
-   null,
-   1795972525
-  ],
   "64254": [
    12,
    1792087825
@@ -7651,18 +7597,6 @@
   "64503": [
    12,
    1797083429
-  ],
-  "62922": [
-   12,
-   1794689422
-  ],
-  "63431": [
-   12,
-   1794692121
-  ],
-  "64084": [
-   12,
-   1794705927
   ],
   "63139": [
    null,
@@ -7845,45 +7779,6 @@
   "ซีซั่น-1/ตอนที่-9"
  ],
  "tv_times": {
-  "159042:9": 1796223600.0,
-  "159042:10": 1796225400.0,
-  "159042:11": 1796830200.0,
-  "159042:12": 1797435000.0,
-  "206401:10": 1796301000.0,
-  "206401:11": 1796905800.0,
-  "206401:12": 1797510600.0,
-  "202250:9": 1795883400.0,
-  "202250:10": 1796488200.0,
-  "202250:11": 1797093000.0,
-  "202250:12": 1797697800.0,
-  "178083:10": 1796401380.0,
-  "178083:11": 1797006180.0,
-  "178083:12": 1797611580.0,
-  "178083:9": 1795798980.0,
-  "178083:13": 1798216680.0,
-  "211778:9": 1796216400.0,
-  "211778:10": 1796821200.0,
-  "211778:11": 1797426000.0,
-  "211778:12": 1798030800.0,
-  "211778:8": 1795887480.0,
-  "191656:9": 1796484600.0,
-  "191656:10": 1797089400.0,
-  "191656:11": 1797694200.0,
-  "191656:12": 1798299000.0,
-  "189123:8": 1795937400.0,
-  "189123:9": 1796542200.0,
-  "189123:10": 1797147000.0,
-  "189123:11": 1797751800.0,
-  "189123:12": 1798356600.0,
-  "189123:7": 1795804200.0,
-  "213805:10": 1796309760.0,
-  "213805:11": 1796914560.0,
-  "213805:12": 1797519360.0,
-  "213805:9": 1795959000.0,
-  "213805:13": 1798127760.0,
-  "185756:10": 1795962600.0,
-  "185756:11": 1796567400.0,
-  "185756:12": 1797172200.0,
   "152677:9": 1796214600.0,
   "152677:10": 1796819400.0,
   "152677:11": 1797424200.0,
@@ -7895,33 +7790,6 @@
   "213657:11": 1797753600.0,
   "213657:12": 1798358400.0,
   "213657:7": 1796140800.0,
-  "209872:9": 1795881300.0,
-  "209872:10": 1796487000.0,
-  "209872:11": 1797090900.0,
-  "209872:12": 1797696600.0,
-  "199426:9": 1795967400.0,
-  "199426:10": 1796572200.0,
-  "199426:11": 1797173100.0,
-  "199426:12": 1797777900.0,
-  "199426:13": 1798382700.0,
-  "207329:9": 1796137800.0,
-  "207329:10": 1796742000.0,
-  "207329:11": 1797346800.0,
-  "207329:12": 1797951600.0,
-  "198727:8": 1796133600.0,
-  "198727:9": 1796738400.0,
-  "198727:10": 1797343200.0,
-  "198727:11": 1797948000.0,
-  "176314:9": 1796216400.0,
-  "176314:10": 1796821200.0,
-  "176314:11": 1797426000.0,
-  "176314:12": 1798030800.0,
-  "195516:10": 1796393700.0,
-  "195516:11": 1796997600.0,
-  "195516:12": 1797602400.0,
-  "195516:9": 1795874400.0,
-  "195516:7": 1795865400.0,
-  "195516:8": 1796470200.0,
   "212503:9": 1796315280.0,
   "212503:10": 1796920080.0,
   "212503:11": 1797524880.0,
@@ -7991,18 +7859,6 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx152677-gtJbgjE94lCN.png"
    }
   },
-  "159042": {
-   "id": 159042,
-   "idMal": 53913,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "ONA",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png"
-   }
-  },
   "169579": {
    "id": 169579,
    "idMal": 56732,
@@ -8067,18 +7923,6 @@
     ]
    }
   },
-  "176314": {
-   "id": 176314,
-   "idMal": 58518,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176314-lpvca6vjmkeO.jpg"
-   }
-  },
   "177704": {
    "id": 177704,
    "idMal": 58934,
@@ -8091,30 +7935,6 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177704-f2TBC7j9d7ug.png"
    }
   },
-  "178083": {
-   "id": 178083,
-   "idMal": 59088,
-   "status": "FINISHED",
-   "episodes": 13,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178083-bg7pg6TCHwtG.jpg"
-   }
-  },
-  "185756": {
-   "id": 185756,
-   "idMal": 60601,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185756-xPCl0RyQ7fXD.jpg"
-   }
-  },
   "188892": {
    "id": 188892,
    "idMal": 61304,
@@ -8125,18 +7945,6 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188892-Ri32v0CZDL3z.png"
-   }
-  },
-  "189123": {
-   "id": 189123,
-   "idMal": 61323,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189123-0secXELIhkIW.jpg"
    }
   },
   "189323": {
@@ -8251,122 +8059,6 @@
     ]
    }
   },
-  "191656": {
-   "id": 191656,
-   "idMal": 61578,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191656-xFHtxM8SUTdU.png"
-   }
-  },
-  "195516": {
-   "id": 195516,
-   "idMal": 61987,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195516-MJpUZlOberqH.jpg"
-   }
-  },
-  "195539": {
-   "id": 195539,
-   "idMal": 61990,
-   "status": "FINISHED",
-   "episodes": 10,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "ONA",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195539-4LdfmKIHzuxr.png"
-   },
-   "airingSchedule": {
-    "nodes": [
-     {
-      "episode": 1,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 2,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 3,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 4,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 5,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 6,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 7,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 8,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 9,
-      "airingAt": 1792479600
-     },
-     {
-      "episode": 10,
-      "airingAt": 1792479600
-     }
-    ]
-   }
-  },
-  "198727": {
-   "id": 198727,
-   "idMal": 62484,
-   "status": "FINISHED",
-   "episodes": 11,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198727-BL0JTpg0G8tq.jpg"
-   }
-  },
-  "199426": {
-   "id": 199426,
-   "idMal": 62590,
-   "status": "RELEASING",
-   "episodes": 13,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199426-0nBgTV9BrcJn.jpg"
-   }
-  },
-  "202250": {
-   "id": 202250,
-   "idMal": 62922,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202250-mpm2cvr92Au2.jpg"
-   }
-  },
   "204363": {
    "id": 204363,
    "idMal": 63139,
@@ -8391,18 +8083,6 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204747-INMrngH10Kwq.png"
    }
   },
-  "206401": {
-   "id": 206401,
-   "idMal": 63337,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206401-8cAebkI0i8BA.png"
-   }
-  },
   "207251": {
    "id": 207251,
    "idMal": 63419,
@@ -8413,30 +8093,6 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg"
-   }
-  },
-  "207329": {
-   "id": 207329,
-   "idMal": 63431,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b207329-6VPeZIDfF4Sr.png"
-   }
-  },
-  "209872": {
-   "id": 209872,
-   "idMal": 63801,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209872-RBeVPqwejHFp.jpg"
    }
   },
   "209980": {
@@ -8461,78 +8117,6 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210199-THddm86dG5PI.jpg"
-   }
-  },
-  "210482": {
-   "id": 210482,
-   "idMal": 61469,
-   "status": "FINISHED",
-   "episodes": 11,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "ONA",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210482-P1VNKbqdJ6Zj.jpg"
-   },
-   "airingSchedule": {
-    "nodes": [
-     {
-      "episode": 1,
-      "airingAt": 1790323200
-     },
-     {
-      "episode": 2,
-      "airingAt": 1790928000
-     },
-     {
-      "episode": 3,
-      "airingAt": 1791532800
-     },
-     {
-      "episode": 4,
-      "airingAt": 1792137600
-     },
-     {
-      "episode": 5,
-      "airingAt": 1792742400
-     },
-     {
-      "episode": 6,
-      "airingAt": 1793347200
-     },
-     {
-      "episode": 7,
-      "airingAt": 1793952000
-     },
-     {
-      "episode": 8,
-      "airingAt": 1794556800
-     },
-     {
-      "episode": 9,
-      "airingAt": 1795161600
-     },
-     {
-      "episode": 10,
-      "airingAt": 1795766400
-     },
-     {
-      "episode": 11,
-      "airingAt": 1796371200
-     }
-    ]
-   }
-  },
-  "211778": {
-   "id": 211778,
-   "idMal": 64084,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211778-0MXK5HqVFBYH.jpg"
    }
   },
   "212503": {
@@ -8621,18 +8205,6 @@
       "airingAt": 1805810400
      }
     ]
-   }
-  },
-  "213805": {
-   "id": 213805,
-   "idMal": 64534,
-   "status": "FINISHED",
-   "episodes": 13,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213805-Nokui3uWlIlw.png"
    }
   }
  },
