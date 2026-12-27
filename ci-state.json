@@ -4475,7 +4475,8 @@
   "213805:13",
   "178083:13",
   "191656:12",
-  "189123:12"
+  "189123:12",
+  "199426:13"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -7148,6 +7149,17 @@
    "detected": 1798383911,
    "published": 1798383789,
    "notified": true
+  },
+  "199426:13": {
+   "title": "HOTEL INHUMANS Season 2",
+   "episode": 13,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=0LjbiI4c5JQ",
+   "detected": 1798389901,
+   "published": 1798389900,
+   "scheduled": 1798386300,
+   "notified": true
   }
  },
  "watch_links": {
@@ -7618,7 +7630,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798389313,
+ "anime_checked": 1798389612,
  "mal_totals": {
   "60601": [
    12,
