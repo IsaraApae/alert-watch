@@ -1,5 +1,5 @@
 {
- "updated": 1798389902,
+ "updated": 1798390826,
  "shows": [
   {
    "id": 213805,
@@ -70,11 +70,6 @@
    "where": "Bilibili",
    "episodes": [
     {
-     "ep": 11,
-     "at": 1797699600.0,
-     "watch": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/"
-    },
-    {
      "ep": 12,
      "at": 1798304400.0,
      "watch": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/"
@@ -93,35 +88,6 @@
     "10": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-10/",
     "11": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-11/",
     "12": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/"
-   }
-  },
-  {
-   "id": 209872,
-   "name": "Ranma 1/2 Season 3",
-   "label": "Fall 2026, TV",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209872-RBeVPqwejHFp.jpg",
-   "total": 12,
-   "where": "Netflix",
-   "episodes": [
-    {
-     "ep": 12,
-     "at": 1797699600.0,
-     "watch": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/"
-    }
-   ],
-   "old": {
-    "1": "https://animegojos.com/list/3197/#ep-1",
-    "2": "https://animegojos.com/list/3197/#ep-2",
-    "3": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-3/",
-    "4": "https://animegojos.com/list/3197/#ep-4",
-    "5": "https://animegojos.com/list/3197/#ep-5",
-    "6": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-6/",
-    "7": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-7/",
-    "8": "https://animegojos.com/list/3197/#ep-8",
-    "9": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-9/",
-    "10": "https://animegojos.com/list/3197/#ep-10",
-    "11": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-11/",
-    "12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/"
    }
   },
   {
@@ -892,6 +858,29 @@
     "10": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-10/",
     "11": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-11/",
     "12": "https://animeruka.com/ep/kusuriya-no-hitorigoto-season-3-ep-12/"
+   }
+  },
+  {
+   "id": 209872,
+   "name": "Ranma 1/2 Season 3",
+   "label": "Fall 2026, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209872-RBeVPqwejHFp.jpg",
+   "total": 12,
+   "where": "Netflix",
+   "episodes": [],
+   "old": {
+    "1": "https://animegojos.com/list/3197/#ep-1",
+    "2": "https://animegojos.com/list/3197/#ep-2",
+    "3": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-3/",
+    "4": "https://animegojos.com/list/3197/#ep-4",
+    "5": "https://animegojos.com/list/3197/#ep-5",
+    "6": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-6/",
+    "7": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-7/",
+    "8": "https://animegojos.com/list/3197/#ep-8",
+    "9": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-9/",
+    "10": "https://animegojos.com/list/3197/#ep-10",
+    "11": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-11/",
+    "12": "https://animeruka.com/ep/ranma-%c2%bd-season-3-ep-12/"
    }
   },
   {
