@@ -4480,7 +4480,8 @@
   "178083:13",
   "191656:12",
   "189123:12",
-  "199426:13"
+  "199426:13",
+  "213657:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -7164,6 +7165,17 @@
    "published": 1798389900,
    "scheduled": 1798386300,
    "notified": true
+  },
+  "213657:12": {
+   "title": "Mission: Yozakura Family Season 2 Cour 2",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "suba-anime",
+   "url": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-24",
+   "detected": 1798460716,
+   "published": null,
+   "notified": true,
+   "order": "estimated"
   }
  },
  "watch_links": {
@@ -7404,7 +7416,8 @@
   "178083:13": "https://animeruka.com/ep/tokyo-revengers-santen-sensou-hen-season-4-ep-13/",
   "191656:12": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/",
   "189123:12": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-12/",
-  "199426:13": "https://isaraapae.github.io/alert-watch/b.html?v=0LjbiI4c5JQ"
+  "199426:13": "https://isaraapae.github.io/alert-watch/b.html?v=0LjbiI4c5JQ",
+  "213657:12": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-24"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -7592,7 +7605,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798460412,
+ "anime_checked": 1798460716,
  "mal_totals": {
   "64254": [
    12,

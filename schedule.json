@@ -1,5 +1,5 @@
 {
- "updated": 1798444829,
+ "updated": 1798460726,
  "shows": [
   {
    "id": 152677,
@@ -71,7 +71,8 @@
    "episodes": [
     {
      "ep": 12,
-     "at": 1798358400.0
+     "at": 1798358400.0,
+     "watch": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-24"
     }
    ],
    "old": {
@@ -85,7 +86,8 @@
     "8": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-20",
     "9": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-21",
     "10": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-22",
-    "11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23"
+    "11": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23",
+    "12": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-24"
    }
   },
   {
