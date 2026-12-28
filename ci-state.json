@@ -7591,7 +7591,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798434314,
+ "anime_checked": 1798434612,
  "mal_totals": {
   "64254": [
    12,
@@ -7603,7 +7603,7 @@
   ],
   "63139": [
    null,
-   1798413022
+   1798434628
   ],
   "56732": [
    12,
@@ -7611,11 +7611,11 @@
   ],
   "58934": [
    null,
-   1798413023
+   1798434629
   ],
   "61338": [
    null,
-   1798413023
+   1798434629
   ],
   "63193": [
    13,
@@ -7627,15 +7627,15 @@
   ],
   "64524": [
    null,
-   1798413023
+   1798434629
   ],
   "61304": [
    null,
-   1798413023
+   1798434630
   ],
   "63885": [
    null,
-   1798413024
+   1798434630
   ]
  },
  "webtoon_seasons": {
@@ -8223,9 +8223,7 @@
   "210482": 1798042516,
   "211778": 1798042516
  },
- "unread": {
-  "https://speed-manga.net/manga/investors-who-see-the-future/": 1798434335.2723715
- },
+ "unread": {},
  "moved": {
   "https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
   "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
