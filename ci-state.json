@@ -7433,16 +7433,7 @@
   "212503:12": "https://isaraapae.github.io/alert-watch/b.html?v=LUrylmKzApE"
  },
  "special_rows": {},
- "gojo_pages": {
-  "212503": [
-   "/list/3186/",
-   0
-  ],
-  "213657": [
-   "/list/2927/",
-   12
-  ]
- },
+ "gojo_pages": {},
  "gojo_search": {
   "207251": {
    "/list/2880/": [],
@@ -7620,16 +7611,8 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798474213,
+ "anime_checked": 1798474513,
  "mal_totals": {
-  "64254": [
-   12,
-   1792087825
-  ],
-  "64503": [
-   12,
-   1797083429
-  ],
   "63139": [
    null,
    1798456521
@@ -7816,17 +7799,6 @@
   "152677:11": 1797424200.0,
   "152677:12": 1798029000.0,
   "152677:13": 1798633800.0,
-  "213657:8": 1795939200.0,
-  "213657:9": 1796544000.0,
-  "213657:10": 1797148800.0,
-  "213657:11": 1797753600.0,
-  "213657:12": 1798358400.0,
-  "213657:7": 1796140800.0,
-  "212503:9": 1796315280.0,
-  "212503:10": 1796920080.0,
-  "212503:11": 1797524880.0,
-  "212503:12": 1798133280.0,
-  "212503:8": 1796149800.0,
   "210199:1": 1799510100.0,
   "210199:2": 1800114900.0,
   "210199:3": 1800719700.0,
@@ -8149,30 +8121,6 @@
    "format": "TV",
    "coverImage": {
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210199-THddm86dG5PI.jpg"
-   }
-  },
-  "212503": {
-   "id": 212503,
-   "idMal": 64254,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212503-sXBpRZr96c4e.jpg"
-   }
-  },
-  "213657": {
-   "id": 213657,
-   "idMal": 64503,
-   "status": "FINISHED",
-   "episodes": 12,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213657-ORNXVEBCjXaz.jpg"
    }
   },
   "213752": {
