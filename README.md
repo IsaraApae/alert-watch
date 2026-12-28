@@ -82,7 +82,7 @@ Times on the cards are Thai time, and the winner's race time is written as "2:20
 
 ## Editing the lists
 
-On the anime website, open **Shows**: search for an anime and tap **Add**, or tap a show and **Remove from my list**. To remove several at once, tap **Select**, tick them (or **Select all**), then **Remove**; one **Undo** brings them all back. A show moves to **Finished** once its last episode is out. It asks for the passcode once per phone, shows the change at once, and offers **Undo**.
+On the anime website, open **Shows**: search for an anime and tap **Add** (the season buttons list the anime of a year's Winter, Spring, Summer or Fall; a finished anime can be added too: it stays in **My list**, with no alerts, and its episode links come from the ซับไทย playlists of Muse, Ani-One and Tropics Anime Asia on YouTube, else its page on animegojo or suba-anime), or tap a show and **Remove from my list**. A show's panel also has a **platform** button (Netflix, Disney+, Bilibili, Muse Thailand, Ani-One Thailand), saved in [thai_times.txt](thai_times.txt) without a time. To remove several at once, tap **Select**, tick them (or **Select all**), then **Remove**; one **Undo** brings them all back. A show moves to **Finished** once its last episode is out with Thai subs. It asks for the passcode once per phone, shows the change at once, and offers **Undo**.
 
 On LINE, message Alert Watch:
 

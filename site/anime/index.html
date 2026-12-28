@@ -134,6 +134,10 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
 .row .watch, .row .pill { position: relative; z-index: 1; }
 .pill { border: 0; cursor: pointer; min-height: 36px; border-radius: 999px; padding: 0 14px; background: var(--tint); color: var(--accent); font: 600 14px var(--font); }
 /* choosing several shows to remove: a tick on each cover, and X and Remove in the menu's place */
+.seasons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.seasons[hidden] { display: none; }
+.seasons .chip { margin: 0; padding: 0 4px; min-height: 40px; min-width: 0; text-align: center; text-align-last: center; appearance: none; -webkit-appearance: none; }
+.seasons .chip[aria-pressed="true"] { background: var(--accent); color: var(--card); }
 .label:has(.chip) { margin-bottom: 3px; }
 .chip { border: 0; cursor: pointer; min-height: 32px; margin: -9px 0 -9px 10px; padding: 0 13px; border-radius: 999px; background: var(--tint); color: var(--accent); font: 600 14px var(--font); }
 .row:has(.tick) { padding-right: 52px; }  /* the arrow's place stays, so no title wraps anew and the list doesn't jump */
@@ -174,6 +178,7 @@ dialog h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
 .eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
 .eps > * { min-height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--fill); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
 .eps a { background: var(--tint); color: var(--accent); font-weight: 600; }
+select.quiet { appearance: none; -webkit-appearance: none; width: 100%; padding: 0 20px; text-align: center; text-align-last: center; }
 .quiet { border: 0; cursor: pointer; min-height: 44px; border-radius: 999px; background: var(--fill); color: var(--accent); font: 600 16px var(--font); }
 dialog form { display: grid; gap: 10px; }
 dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--fill); padding: 0 14px; }
@@ -224,6 +229,7 @@ dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radiu
 
   <label class="search" id="find" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input type="search" id="q" placeholder="Search anime to add" aria-label="Search anime to add" autocomplete="off" enterkeyhint="search"></label>
+  <div class="seasons" id="seasons" role="group" aria-label="Anime of a season" hidden><select id="year" class="chip" aria-label="Year"></select></div>
 
   <section id="week" aria-label="Schedule"></section>
 </main>
@@ -329,8 +335,17 @@ function openPanel(show) {
     grid.append(e);
   }
   const rest = last ? [grid] : [];
+  if (ADMIN && show.id) {   // the platform: the phone's own list of choices, on a button
+    const p = el("select", "quiet press"), add = (text, value) => { const o = el("option", null, text); o.value = value; p.append(o); };
+    p.setAttribute("aria-label", "Platform");
+    add(show.where ? "No platform (find it automatically)" : "＋ Add platform", "");
+    [...new Set([...PLATFORMS, ...(show.where ? [show.where] : [])])].forEach(x => add(x, x));
+    p.value = show.where || "";
+    p.onchange = () => change("platform", { ...show, platform: p.value });
+    rest.push(p);
+  }
   if (ADMIN && show.id) { const b = el("button", "quiet press", "Remove from my list"); b.type = "button"; b.onclick = () => change("remove", show); rest.push(b); }
-  fillPanel(show, [show.where, nums.length ? "tap an episode to watch" : "no episodes to watch yet"].filter(Boolean).join(" · "), ...rest);
+  fillPanel(show, [show.where, nums.length ? "tap an episode to watch" : show.over ? "finished, no episode links" : "no episodes to watch yet"].filter(Boolean).join(" · "), ...rest);
 }
 
 function toast(text, undo) {
@@ -345,32 +360,40 @@ function toast(text, undo) {
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
 let CHANGES = (store("changes") || []).filter(c => Date.now() - c.at < 30 * 60000);
 let passcode = store("passcode");
-async function ask(action, id) {
+async function ask(action, id, platform) {
   // text/plain: a plain request, which Apps Script can answer (it can't answer the check a JSON one sends first)
-  const r = await fetch(ADMIN, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ site: 1, pass: passcode, action, id }) });
+  const r = await fetch(ADMIN, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ site: 1, pass: passcode, action, id, platform }) });
   return r.json();
 }
+const PLATFORMS = ["Netflix", "Disney+", "Bilibili", "Muse Thailand", "Ani-One Thailand"];   // as in line/Code.gs
 let busy = false;
 async function change(action, show) {  // show: one, or several to remove (one Undo for all)
   const all = [].concat(show), ids = all.map(s => s.id), name = all.length > 1 ? `${all.length} shows` : all[0].name;
   if (!passcode) return askPasscode(action, show);
   if (busy) return;
   if (panel.open) panel.close();   // the messages show under an open panel
-  busy = true; toast(action === "add" ? "Adding…" : action === "remove" ? "Removing…" : "Undoing…");
+  busy = true; toast(action === "add" ? "Adding…" : action === "remove" ? "Removing…" : action === "platform" ? "Saving…" : "Undoing…");
   let a;
-  try { a = await ask(action, all.length > 1 && action === "remove" ? ids : ids[0]); } catch (e) { a = { ok: false, error: "Couldn't reach the list. Check your connection, then try again." }; }
+  try { a = await ask(action, all.length > 1 && action === "remove" ? ids : ids[0], show.platform); } catch (e) { a = { ok: false, error: "Couldn't reach the list. Check your connection, then try again." }; }
   busy = false;
   if (a.wrong) { passcode = null; store("passcode", null); return askPasscode(action, show, a.error); }
   if (!a.ok) { toast(a.error); return; }
+  if (action === "platform") {
+    const fresh = CHANGES.find(c => c.id === show.id && c.added);
+    if (fresh) fresh.added.where = show.platform || null;
+    else CHANGES = [...CHANGES.filter(c => c.id !== show.id), { id: show.id, at: Date.now(), where: show.platform || null }];
+    store("changes", CHANGES); use();
+    return toast(show.platform ? `${name}: ${show.platform}` : `${name}: no platform set`);
+  }
   CHANGES = CHANGES.filter(c => !ids.includes(c.id));
-  if (action !== "undo") CHANGES.push(...all.map(s => ({ id: s.id, at: Date.now(), added: action === "add" && { id: s.id, name: s.name, cover: s.cover, total: s.total, episodes: [], old: {} } })));
+  if (action !== "undo") CHANGES.push(...all.map(s => ({ id: s.id, at: Date.now(), added: action === "add" && { id: s.id, name: s.name, cover: s.cover, total: s.total, over: s.over, added: s.over, episodes: [], old: {} } })));
   store("changes", CHANGES);
   use();
   toast(action === "undo" ? `Undone: ${name}` : `${action === "add" ? "Added" : "Removed"}: ${name}`, action === "undo" ? null : () => change("undo", show));
 }
 function askPasscode(action, show, error) {
   document.getElementById("toast").hidden = true;
-  const f = el("form"), user = el("input"), i = el("input"), b = el("button", "primary press", action === "add" ? "Add" : action === "remove" ? "Remove" : "Undo");
+  const f = el("form"), user = el("input"), i = el("input"), b = el("button", "primary press", { add: "Add", remove: "Remove", platform: "Save" }[action] || "Undo");
   user.hidden = true; user.autocomplete = "username"; user.value = "Alert Watch";  // for the phone's password manager
   i.type = "password"; i.required = true; i.autocomplete = "current-password"; i.placeholder = "Passcode"; i.setAttribute("aria-label", "Passcode");
   f.append(user, i, b);
@@ -515,28 +538,32 @@ function renderShows() {  // shows view: what the search found, then every show 
   box.replaceChildren();
   if (found) {
     const rows = found.list.map(m => {
-      const over = m.status === "FINISHED" || m.status === "CANCELLED";
+      const over = m.status === "FINISHED", off = m.status === "CANCELLED";
       const s = { id: m.id, name: m.title.english || m.title.romaji, cover: m.coverImage && m.coverImage.large, total: m.episodes, eps: [] };
       const when = [m.season && m.seasonYear ? `${m.season[0]}${m.season.slice(1).toLowerCase()} ${m.seasonYear}` : "", (m.format || "").replace("_", " ")].filter(Boolean).join(", ");
+      s.over = over;
       let b = null;
-      if (!mine.has(m.id) && !over) { b = el("button", "pill press", "Add"); b.type = "button"; b.setAttribute("aria-label", `Add ${s.name}`); b.onclick = () => change("add", s); }
-      return plainRow(s, when + (mine.has(m.id) ? " · on your list" : over ? " · finished" : ""), b);
+      if (!mine.has(m.id) && !off) { b = el("button", "pill press", "Add"); b.type = "button"; b.setAttribute("aria-label", `Add ${s.name}`); b.onclick = () => change("add", s); }
+      return plainRow(s, when + (mine.has(m.id) ? " · on your list" : over ? " · finished" : off ? " · cancelled" : ""), b);
     });
     group(box, "Add", false, rows, found.text);
     box.querySelector(".label span")?.replaceChildren("from AniList");
   }
   const by = (a, b) => a.name.localeCompare(b.name), newest = s => Math.max(0, ...Object.keys(s.old || {}).map(Number), ...s.eps.filter(e => e.at <= Date.now()).map(e => e.epEnd || e.ep).filter(n => typeof n === "number" && n <= s.total));  // out once its time comes; its link can follow later
-  const line = s => (newest(s) ? epText(newest(s), s.total) : s.fresh ? "Added, its episodes show up within 10 minutes" : "No episodes yet") + on(s);
+  const line = s => (newest(s) ? epText(newest(s), s.total) : s.over && !s.fresh ? (s.total > 1 ? `${s.total} episodes` : "Finished") : s.fresh ? "Added, its episodes show up within 10 minutes" : "No episodes yet") + on(s);
   const rows = list => [...list].sort(by).map(s => picked ? pickRow(s, line(s)) : plainRow(s, line(s), CHEVRON));
   const link = (text, act) => { const b = el("button", "chip press", text); b.type = "button"; b.onclick = () => { act(); renderShows(); }; return b; };
   const side = n => { const l = box.querySelectorAll(".label")[n]; return l.querySelector("span") || l; };
   const count = (title, list, empty) => { group(box, title, false, rows(list), empty); const n = [...box.querySelectorAll(".label")].pop().querySelector("span"); if (n) n.textContent = `${list.length} ${list.length === 1 ? "show" : "shows"}`; };
-  // finished: every episode is out and none is still to come (the schedule itself keeps a show a week longer, for Aired)
-  const over = s => s.total && newest(s) >= s.total && !s.eps.some(e => e.at > Date.now()), done = [...shows.filter(over), ...ended];
-  count("My list", shows.filter(s => !over(s)), done.length ? "Every show here has finished." : "Nothing here yet.");
+  // finished: its last episode is really out with Thai subs (it has its link, not only its time) and none is still to come
+  // (the schedule itself keeps a show a week longer, for Aired)
+  const out = s => (s.old || {})[s.total] || s.eps.some(e => e.watch && (e.epEnd || e.ep) >= s.total && e.at <= Date.now());
+  // one added when it was already over stays in My list
+  const over = s => !s.added && (s.over || s.total && out(s) && !s.eps.some(e => e.at > Date.now())), every = [...shows, ...ended], done = every.filter(over), airing = every.filter(s => !over(s));
+  count("My list", airing, done.length ? "Every show here has finished." : "Nothing here yet.");
   if (done.length) count("Finished", done, "");
   const all = list => { const on = () => list.every(s => picked.has(s.id)); return link(on() ? "Clear" : "Select all", () => { const off = on(); list.forEach(s => off ? picked.delete(s.id) : picked.add(s.id)); }); };
-  const airing = shows.filter(s => !over(s)), first = found ? 1 : 0;
+  const first = found ? 1 : 0;
   if (ADMIN && !picked) [airing, done].forEach((list, n) => { if (list.length) side(first + n).append(link("Select", () => { picked = new Set(); })); });   // either one starts choosing, in both groups
   if (picked && airing.length) side(first).append(all(airing));
   if (picked && done.length) side(first + 1).append(all(done));
@@ -544,28 +571,47 @@ function renderShows() {  // shows view: what the search found, then every show 
 }
 const q = document.getElementById("q");
 const SEARCH = "query($s:String){Page(perPage:10){media(search:$s,type:ANIME,format_not:MUSIC,sort:[SEARCH_MATCH]){id status episodes season seasonYear format coverImage{large} title{romaji english}}}}";
-q.oninput = () => {
+const SEASON = "query($p:Int,$n:MediaSeason,$y:Int){Page(page:$p,perPage:50){media(season:$n,seasonYear:$y,type:ANIME,format_not:MUSIC,isAdult:false,sort:[POPULARITY_DESC]){id status episodes season seasonYear format coverImage{large} title{romaji english}}}}";
+const anilist = async (query, variables) => {
+  const r = await fetch("https://graphql.anilist.co", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).data.Page.media;
+};
+// the season buttons: a year and Winter to Fall; the one that's on lists that season's anime, a second tap or typing a name turns it off
+let pick = "";
+const year = document.getElementById("year"), soon = new Date(Date.now() + 31 * 86400000).getFullYear();   // from December, next year's
+for (let y = soon + 1; y >= 1980; y--) year.append(el("option", null, y));
+year.value = soon;
+const press = name => { pick = name; document.querySelectorAll("#seasons button").forEach(b => b.setAttribute("aria-pressed", b.textContent === name)); };
+for (const name of ["Winter", "Spring", "Summer", "Fall"]) {
+  const b = el("button", "chip press", name); b.type = "button"; b.setAttribute("aria-pressed", false);
+  b.onclick = () => { press(pick === name ? "" : name); q.value = ""; lookup(); };
+  document.getElementById("seasons").append(b);
+}
+year.onchange = () => { if (pick) lookup(); };
+q.oninput = () => { press(""); lookup(); };
+const wanted = () => pick ? `${pick} ${year.value}` : q.value.trim();
+function lookup() {
   clearTimeout(q.timer);
-  const s = q.value.trim();
+  const s = wanted(), t = pick && { n: pick.toUpperCase(), y: Number(year.value) };
   if (s.length < 2) { found = null; if (VIEW === "shows") renderShows(); return; }
   q.timer = setTimeout(async () => {
     let answer;
     found = { list: [], text: "Searching…" }; if (VIEW === "shows") renderShows();
     try {
-      const r = await fetch("https://graphql.anilist.co", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: SEARCH, variables: { s } }), signal: AbortSignal.timeout(30000) });
-      if (!r.ok) throw new Error(r.status);
-      const list = (await r.json()).data.Page.media, over = m => m.status === "FINISHED" || m.status === "CANCELLED";
-      answer = { list: [...list.filter(m => !over(m)), ...list.filter(over)], text: `Nothing on AniList matches “${s}”. Try the English or Japanese title.` };
+      // a season's anime: the 100 most popular
+      const list = t ? (await Promise.all([1, 2].map(p => anilist(SEASON, { p, ...t })))).flat() : await anilist(SEARCH, { s }), over = m => m.status === "FINISHED" || m.status === "CANCELLED";
+      answer = { list: [...list.filter(m => !over(m)), ...list.filter(over)], text: t ? `AniList has nothing for ${s} yet.` : `Nothing on AniList matches “${s}”. Try the English or Japanese title.` };
     } catch (e) { answer = { list: [], text: "AniList isn't answering. Try again in a minute." }; }
-    if (q.value.trim() !== s) return;   // typed on since
+    if (wanted() !== s) return;   // typed on, or another season, since
     found = answer; if (VIEW === "shows") renderShows();
-  }, 400);
-};
+  }, pick ? 0 : 400);
+}
 let season = "";
 function updateHeader() {
   document.querySelector("h1").textContent = { next: "Anime", week: "Timetable", aired: "Aired", shows: "Shows" }[VIEW];
   document.getElementById("sub").textContent = `${season && VIEW !== "shows" ? season + " · " : ""}${shows.length + (VIEW === "shows" ? ended.length : 0)} shows`;
-  document.getElementById("find").hidden = VIEW !== "shows" || !ADMIN;
+  document.getElementById("seasons").hidden = document.getElementById("find").hidden = VIEW !== "shows" || !ADMIN;
   document.querySelectorAll("[data-view]").forEach(a => a.setAttribute("aria-current", a.dataset.view === VIEW ? "page" : "false"));
 }
 document.querySelectorAll("[data-view]").forEach(a => a.onclick = ev => {  // switch views in place; the address changes so a reload keeps the view
@@ -594,10 +640,11 @@ function tick() {
 let DATED = null;   // schedule.json as it came
 function show(data) { DATED = data; use(); }
 function use() {  // the schedule, with this phone's last few minutes of adding and removing on top
-  const data = DATED, gone = new Set(CHANGES.filter(c => !c.added).map(c => c.id)), known = new Set([...data.shows, ...(data.ended || [])].map(s => s.id));
-  const ready = s => ({ ...s, eps: together(s.episodes.map(e => ({ ...e, at: e.at * 1000 }))) });
-  shows = [...data.shows.filter(s => !gone.has(s.id)), ...CHANGES.filter(c => c.added && !known.has(c.id)).map(c => ({ ...c.added, fresh: true }))].map(ready);
-  ended = (data.ended || []).filter(s => !gone.has(s.id)).map(ready);
+  const data = DATED, gone = new Set(CHANGES.filter(c => !c.added && c.where === undefined).map(c => c.id)), put = new Map(CHANGES.filter(c => c.where !== undefined).map(c => [c.id, c.where])), known = new Set([...data.shows, ...(data.ended || [])].map(s => s.id));
+  const ready = s => ({ ...s, ...(put.has(s.id) ? { where: put.get(s.id) } : {}), eps: together(s.episodes.map(e => ({ ...e, at: e.at * 1000 }))) });
+  const added = CHANGES.filter(c => c.added && !known.has(c.id)).map(c => ({ ...c.added, fresh: true }));
+  shows = [...data.shows.filter(s => !gone.has(s.id)), ...added.filter(s => !s.over)].map(ready);
+  ended = [...(data.ended || []).filter(s => !gone.has(s.id)), ...added.filter(s => s.over)].map(s => ({ ...ready(s), over: true }));
   episodes = shows.flatMap(s => s.eps.map(e => ({ ...e, show: s }))).sort((a, b) => a.at - b.at);
   season = ((shows.find(s => s.label) || {}).label || "").split(", ")[0];
   updateHeader();

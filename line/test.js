@@ -56,6 +56,12 @@ assert.equal(site({ pass: "correct horse", action: "remove", id: [2, 1, 77] }).n
 assert.equal(site({ pass: "correct horse", action: "undo" }).name, "2 shows"); assert.deepEqual(files, before);
 assert(!site({ pass: "correct horse", action: "add", id: [9, 8] }).ok); assert.deepEqual(files, before);
 assert.equal(site({ pass: "correct horse", action: "add", id: 9 }).name, "Show 9"); site({ pass: "correct horse", action: "undo" }); assert.deepEqual(files, before);
+files["thai_times.txt"] = "# id | where\n1 | Muse Thailand | Sun | 01:00\n";
+const platform = (id, platform) => site({ pass: "correct horse", action: "platform", id, platform }).ok, times = files["thai_times.txt"];
+assert(platform(1, "Muse Thailand") && files["thai_times.txt"] === times);   // the same one: its time stays
+assert(platform(2, "Netflix") && files["thai_times.txt"] === times + "2 | Netflix | - | -\n");
+assert(platform(2, "") && files["thai_times.txt"] === times && !platform(2, "x | y") && files["thai_times.txt"] === times);
+assert(platform(1, "Disney+") && files["thai_times.txt"] === "# id | where\n1 | Disney+ | - | -\n"); delete files["thai_times.txt"];
 for (let i = 0; i < 9; i++) assert(site({ pass: "guess" + i, action: "check" }).wrong);
 assert(!site({ pass: "correct horse", action: "check" }).ok);   // 10 wrong: locked, even for the right one
 console.log("ok");

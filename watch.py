@@ -5,7 +5,7 @@ import email.utils, gzip, html, json, os, re, shutil, subprocess, sys, threading
 from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote, unquote, urlparse
+from urllib.parse import quote, unquote, urlencode, urlparse
 
 HERE = Path(__file__).parent
 STATE = HERE / os.environ.get("MANGA_STATE", "state.json")  # GitHub Actions keeps its own state file
@@ -1132,7 +1132,8 @@ def thai_times():
             continue
         early = int(r[4]) if len(r) == 5 and r[4].isdigit() else 0  # e.g. 7: released a week before Japanese TV
         if r[2] == r[3] == "-":  # platform known, release time not: keep the Japanese time, but name where to watch
-            out[int(r[0])] = (r[1], None, None, 0)
+            if out.get(int(r[0]), ("",))[0] != r[1]:  # (the time learned on that same platform stays)
+                out[int(r[0])] = (r[1], None, None, 0)
         elif r[2][:3].title() in WEEKDAYS and re.fullmatch(r"([01]?\d|2[0-3])[:.][0-5]\d", r[3]):  # a real time: 25:00 would stop every check
             out[int(r[0])] = (r[1], r[2][:3].title(), r[3].replace(".", ":"), early)
         else:
@@ -1182,11 +1183,13 @@ def came_out(t, rec, carded, now):
 
 
 def thai_slot(broadcast, day, hhmm):
-    """The first `day` at `hhmm` Thai time at or after the Japanese broadcast: Sat 23:30 -> "Sun 01:00" gives Sun 01:00."""
+    """The first `day` at `hhmm` Thai time at or after the Japanese broadcast: Sat 23:30 -> "Sun 01:00" gives Sun 01:00.
+    Japanese TV can run late while the Thai release keeps its time (Iceblade 12, 25 Dec 2026: TV 00:28, Ani-One 00:00 as
+    always, and the site waited for the next Friday), so a slot up to an hour before the broadcast counts too."""
     h, m = map(int, hhmm.split(":"))
     t = datetime.fromtimestamp(broadcast, THAI).replace(hour=h, minute=m, second=0, microsecond=0)
     t += timedelta(days=(WEEKDAYS.index(day) - t.weekday()) % 7)
-    return (t + timedelta(days=7) if t.timestamp() < broadcast else t).timestamp()
+    return (t + timedelta(days=7) if t.timestamp() < broadcast - 3600 else t).timestamp()
 
 
 def episode_line(ep, total, aired_at, where=None):
@@ -1340,6 +1343,13 @@ def youtube_episode(videos, pattern, eps, aired):
     return None
 
 
+def youtube_time(videos, s, ep, t):
+    """When an episode due at `t` really comes out on its channel: its upload's time (a premiere's start, also one still to
+    come), to the minute; `t` while there's no upload."""
+    link = s["yt"] and youtube_episode(videos, s["yt"], {ep, ep + s["offset"], ep + max(s["first"][0], 1) - 1}, t)
+    return next((int(v[2]) // 60 * 60 for v in videos if link and v[1] == link), t)
+
+
 def thai_title(title):
     """The show's Thai name in an official upload's title: "คุรุมิจัง นักสู้ FX ตอนที่ 5  [ซับไทย]【Ani-One Thailand】" -> "คุรุมิจัง
     นักสู้ fx". The part before the episode number, without bracketed tags, the piece (of "Thai / English") with Thai
@@ -1361,7 +1371,8 @@ def learn_thai_titles(shows, videos, due, thai):
     which the English keywords miss. So every show's Thai name is learned from the channels' Thai-sub uploads and added
     to its keywords in anime.txt, where every check uses it: (1) from an upload the keywords already match (its title
     had both names), and (2) from an upload nothing matches, when it's the only tracked show on that channel with that
-    episode number due within 45 minutes of the upload (Muse and Ani-One post on the dot). Returns [(show, name)]."""
+    episode number due within 10 minutes of the upload (Muse and Ani-One post on the dot; at 45, The
+    Detective Is Already Dead, 20:30, learned the name of The World's Strongest Witch, 20:00). Returns [(show, name)]."""
     learned = []
     match = lambda t: [i for i, s in shows.items() if s["yt"] and re.search(s["yt"], t)]
     for title, link, published, channel in videos:
@@ -1373,7 +1384,7 @@ def learn_thai_titles(shows, videos, due, thai):
         if not hit:   # by timing: that channel's show with this episode number due now
             n = re.search(r"ตอนที่\s*0*(\d+)(?![\d.])", t)
             hit = n and [i for i, s in shows.items() if i in thai and thai[i][0] == channel
-                         and any(int(n[1]) in {e, e + s["offset"], e + max(s["first"][0], 1) - 1} and abs(at - published) <= 45 * 60
+                         and any(int(n[1]) in {e, e + s["offset"], e + max(s["first"][0], 1) - 1} and abs(at - published) <= 10 * 60
                                  for (j, e), at in due.items() if j == i)]
         if not hit or len(hit) > 1:
             continue
@@ -1434,6 +1445,117 @@ def gojo_sub_episodes(page):
     if not title or "(ซับไทย)" not in title[1] or "พากย์ไทย" in title[1]:
         return set()
     return {int(x) for x in re.findall(r'href="#ep-(\d+)"', page)}
+
+
+def title_key(title):
+    """(name, season number) of an AniList or animegojo title, its Thai part left out of the name: "Jujutsu Kaisen 2nd Season
+    มหาเวทย์ผนึกมาร ภาค2" -> ("jujutsukaisen", 2). "Part 2", a year or a subtitle stays in the name, so another entry never matches."""
+    t = unicodedata.normalize("NFKC", title).lower()
+    n = re.search(r"(\d+)(?:st|nd|rd|th)\s+season|season\s+(\d+)|(?:ภาค|ซีซั่น|ซีซัน)(?:ที่)?\s*(\d+)", t)
+    head = re.split(r"[\u0E00-\u0E7F]", t)[0]
+    roman = re.search(r"\s(ii|iii|iv)\s*$", head)
+    season = int(next(x for x in n.groups() if x)) if n else {"ii": 2, "iii": 3, "iv": 4}[roman[1]] if roman else 1
+    head = re.sub(r"\d+(?:st|nd|rd|th)\s+season|season\s+\d+|\s(?:ii|iii|iv)\s*$", " ", head)
+    return re.sub(r"[\W_]+", "", head), season
+
+
+def thai_key(title):
+    """(Thai name, season number) of a title, for names only in Thai: "เรย์ไวท์ จอมเวทดาบเหมันต์ 2 [ซับไทย]" -> ("เรย์ไวท์จอมเวทดาบเหมันต์", 2)."""
+    t = unicodedata.normalize("NFKC", title).lower().replace("เเ", "แ").strip()
+    n = re.search(r"(?:ภาค|ซีซั่น|ซีซัน)(?:ที่)?\s*(\d+)|\s([2-6])$", t)
+    return "".join(re.findall(r"[\u0E00-\u0E7F]", t[:n.start()] if n else t)), int(n[1] or n[2]) if n else 1
+
+
+def is_show(title, m):
+    """True when a site's or playlist's title is this AniList show, the same season: by its English or romaji name, or
+    its Thai one (from 8 letters, and one may be the start of the other: AniList's are often longer)."""
+    names = [title_key(x) for x in (m["title"].get("romaji"), m["title"].get("english")) if x]
+    # tags and channel names off: "รวมตอน X [ซับไทย]", "📓《Death Note เดธโน้ต》｜ซับไทย｜TROPICS ENTERTAINMENT"
+    inside = re.search(r"《([^》]+)》", title)
+    title = inside[1] if inside else re.sub(r"\[[^\]]*\]|【[^】]*】|รวมตอน|ซับไทย|\s-\s*$", " ", title).strip(" -|")
+    if title_key(title) in names and title_key(title)[0]:
+        return True
+    key, season = thai_key(title)
+    return len(key) >= 8 and season in {n for _, n in names} and any(
+        len(k) >= 8 and (k.startswith(key) or key.startswith(k)) for k in (thai_key(x)[0] for x in m.get("synonyms") or []))
+
+
+FINISHED_CHANNELS = {**YT_CHANNELS, "UCC-g5hWSvCbdB8HQQIA0_pg": "Tropics Anime Asia"}  # official channels with whole seasons; the last for finished shows only
+PLAYLISTS = {}  # channel -> its ซับไทย playlists ({id, title, ...}): read once a run, and only when a finished show is looked up
+
+
+def youtube_pages(what, **query):
+    """Every item of a YouTube list ("playlists", "playlistItems"), 50 at a time: one unit of the 10,000 a day each."""
+    page, out = "", []
+    for _ in range(60):  # ponytail: 3,000 items; raise it if a channel has more playlists
+        r = json.loads(get(f"https://www.googleapis.com/youtube/v3/{what}?" + urlencode({"part": "snippet", "maxResults": 50, "key": os.environ["YOUTUBE_KEY"], "pageToken": page, **query})))
+        out += [{**x["snippet"], "id": x.get("id")} for x in r.get("items", [])]
+        page = r.get("nextPageToken")
+        if not page:
+            break
+    return out
+
+
+def finished_on_youtube(m, total):
+    """{episode number: link} from the official channels' ซับไทย playlists; nothing without a YOUTUBE_KEY."""
+    best = {}
+    for cid in FINISHED_CHANNELS if os.environ.get("YOUTUBE_KEY") else ():
+        if cid not in PLAYLISTS:
+            PLAYLISTS[cid] = [p for p in youtube_pages("playlists", channelId=cid) if "ซับไทย" in p["title"] and "พากย์ไทย" not in p["title"]]
+        for p in PLAYLISTS[cid]:
+            if is_show(p["title"], m):
+                have = {}
+                for v in youtube_pages("playlistItems", playlistId=p["id"]):
+                    n = re.search(r"(?:ตอนที่|\bep\.?)\s*0*(\d+)(?![\d.])", v["title"], re.I)
+                    if n and "พากย์ไทย" not in v["title"]:
+                        have.setdefault(int(n[1]), in_brave("https://www.youtube.com/watch?v=" + v["resourceId"]["videoId"]))
+                best = max(best, own_numbers(have, total), key=len)
+        if best and len(best) >= (total or 1):
+            break
+    return best
+
+
+def own_numbers(have, total):
+    """A season's episodes by its own numbers: 13-24 of a 12-episode season are its 1-12; more than the season has is left out."""
+    if total and have and min(have) > 1 and max(have) - min(have) + 1 == total:
+        have = {n - min(have) + 1: x for n, x in have.items()}
+    return {n: x for n, x in have.items() if 1 <= n <= (total or n)}
+
+
+def finished_on_sites(m, total):
+    """{episode number: link} from the show's ซับไทย page on animegojo, else suba-anime. (sm-anime and animeruka answer
+    searches from GitHub's servers with a refusal, so they aren't asked.)"""
+    names, best = [t for t in (m["title"].get("romaji"), m["title"].get("english")) if t], {}
+    for name in dict.fromkeys(" ".join(re.sub(r"[^\w\s'-]", " ", t).split()[:3]) for t in names):  # its start only: the sites punctuate the rest differently
+        for url, row in ((f"{GOJO}/search?name=", r'<a class="anime-card" href="(/list/\d+/)">(.*?)</a>'),
+                         ("https://suba-anime.com/search?search=&value=", r'<a class="pagelink" title="([^"]*)" href="([^"]+)"')):
+            try:
+                for x, y in dict.fromkeys(re.findall(row, get(url + quote(name)), re.S)):
+                    if url.startswith(GOJO):
+                        title, link, sub = (re.search(r"<h3>([^<]*)", y) or ["", ""])[1], GOJO + x, 'badge sub"' in y
+                    else:
+                        title, link, sub = x, y, "ซับไทย" in x and "พากย์ไทย" not in x
+                    if not sub or not is_show(re.sub(r"\s*\[จบแล้ว\]", "", html.unescape(title)), m):
+                        continue
+                    have = own_numbers(site_episodes(link), total)
+                    if not have and total == 1 and url.startswith(GOJO):  # a film: its page has no numbers
+                        have = {1: link}
+                    best = max(best, have, key=len)
+            except Exception as e:
+                print(f"FAIL {site_name(url)} search {name}: {e}", file=sys.stderr)
+            if best and len(best) >= (total or 1):
+                return best
+    return best
+
+
+def finished_episodes(m, total):
+    """{episode number: link} for a finished AniList show with Thai subs: the official YouTube channels' first, the rest from the sites."""
+    try:
+        official = finished_on_youtube(m, total)
+    except Exception as e:  # the message could hold the key: only its kind is shown
+        print(f"FAIL youtube playlists: {type(e).__name__}", file=sys.stderr)
+        official = {}
+    return official if official and len(official) >= (total or 1) else {**finished_on_sites(m, total), **official}
 
 
 # animegojo may carry a new cour on an older page: Yozakura Season 2 Cour 1 was its 1-12, so its 13 would be Cour 2's 1
@@ -1616,6 +1738,11 @@ def anilist(query, variables):
     return json.loads(urllib.request.urlopen(req, timeout=30).read())["data"]
 
 
+def by_50(query, ids):
+    """AniList's media for any number of ids: it answers at most 50 a page."""
+    return [m for n in range(0, len(ids), 50) for m in anilist(query, {"ids": ids[n:n + 50]})["Page"]["media"]]
+
+
 def saved_media(state, shows):
     """{AniList id: AniList's last answer for the show}, for when AniList is down (on 21 Oct 2026 its API was switched off
     for everyone, "temporarily disabled due to severe stability issues", and every anime alert stopped): what schedule()
@@ -1665,16 +1792,22 @@ def schedule(state=None):
     """Write schedule.json for the countdown page: every show's episodes from a week ago to two months ahead,
     with the same times and numbering as the alerts. Rewritten only when something changed, so it isn't committed every run."""
     shows, now = anime_list(), int(time.time())
-    q = "query($ids:[Int]){Page(perPage:50){media(id_in:$ids){id idMal status episodes season seasonYear format coverImage{large} airingSchedule(perPage:50){nodes{episode airingAt}}}}}"
+    q = ("query($ids:[Int]){Page(perPage:50){media(id_in:$ids){id idMal status episodes season seasonYear format coverImage{large} airingSchedule(perPage:50){nodes{episode airingAt}}"
+         " title{english romaji} synonyms relations{edges{relationType node{synonyms}}}}}}")
     state = {} if state is None else state
     try:
-        info = {m["id"]: m for m in anilist(q, {"ids": list(shows)})["Page"]["media"]}
+        info = {m["id"]: m for m in by_50(q, list(shows))}
+        # added once they were over: they stay in My list on the site (the ones followed to their end go to Finished)
+        if before := state.get("anilist_media"):
+            state["added_over"] = [i for i in state.get("added_over", []) if i in shows] + [i for i, m in info.items() if str(i) not in before and m.get("status") == "FINISHED"]
         # saved for when AniList is down; TV shows' airing times come from Syoboi, so theirs aren't kept
-        state["anilist_media"] = {str(i): {k: v for k, v in m.items() if k != "airingSchedule" or not shows.get(i, {}).get("tid")}
+        state["anilist_media"] = {str(i): {k: v for k, v in m.items() if k not in ("title", "synonyms", "relations")
+                                           and (k != "airingSchedule" or not shows.get(i, {}).get("tid"))}
                                   for i, m in info.items()}
     except Exception as e:
         print(f"FAIL anilist: {e} (using its last saved answer)", file=sys.stderr)
         info = saved_media(state, shows)
+    learn_anilist_names(shows, info)
     try:
         by_tid = {s["tid"]: i for i, s in shows.items() if s["tid"]}
         xml = syoboi(by_tid, now)
@@ -1740,6 +1873,10 @@ def schedule(state=None):
     # the site's Watch button comes with the LINE card, never before it (Magic Repo Man 6, 8 Nov 2026: a premiere's link was
     # on the site at 01:00, its card at 01:55, when it played): episodes whose card is out, not still waiting for a "Watch now"
     carded = set(state.get("anime", [])) - set(state.get("watch_later", {}))
+    finished = state.setdefault("finished_links", {})  # {AniList id: [when last looked for, {episode: link}]}; apart from watch_links, which keeps 600
+    for k in [k for k in finished if int(k) not in shows]:
+        del finished[k]
+    looks = 5  # finished shows looked up per check, so adding many can't hold the alerts up
     out, ended, jp = [], [], {}
     for i, s in shows.items():
         m = info.get(i, {})
@@ -1751,7 +1888,10 @@ def schedule(state=None):
         rows = []
         for ep, t in sorted(eps.items()):
             rec = state.get("first_source", {}).get(f"{i}:{ep}", {})  # the animegojo episode page, if that's where it was found first
-            t = came_out(release_time(t, thai[i]) if i in thai else t, rec, f"{i}:{ep}" in carded, now)
+            t = release_time(t, thai[i]) if i in thai else t
+            if i in thai and thai[i][0] in YT_CHANNELS.values():  # the channel's own time, once it's known, over the usual slot
+                t = rec["published"] // 60 * 60 if rec.get("published") and rec.get("first") in YT_CHANNELS.values() else youtube_time(videos, s, ep, t)
+            t = came_out(t, rec, f"{i}:{ep}" in carded, now)
             if now - 8 * 86400 <= t <= now + 60 * 86400:
                 yt = t <= now and s["yt"] and youtube_episode(videos, s["yt"], {ep, ep + s["offset"], ep + max(s["first"][0], 1) - 1}, t)
                 watch = (in_brave(yt) if yt else None) or links.get(f"{i}:{ep}") or (rec["url"] if rec.get("first") in ("animegojo", "suba-anime", "sm-anime", *FEEDS) else None)
@@ -1771,10 +1911,24 @@ def schedule(state=None):
         newest = max((int(k.split(":")[1]) for k in carded if k.startswith(f"{i}:")), default=0)
         # every episode out, by its number on the site: the panel's EP 1, EP 2... (like Watch, none before its card)
         old = {str(int(k.split(":")[1]) + s["offset"]): x for k, x in links.items() if k.startswith(f"{i}:") and (k in carded or int(k.split(":")[1]) < newest)}
-        # ended, its last episode over a week ago (off Aired too): only the Shows tab still has it
-        (ended if m.get("status") == "FINISHED" and not rows else out).append({"id": i, "name": s["name"], "label": season_label(m), "cover": (m.get("coverImage") or {}).get("large"),
+        # ended, its last episode over a week ago (off Aired too): only the Shows tab still has it. Not while its last episode
+        # isn't out with Thai subs yet; a show with no episode found at all (added once it was over) has nothing to wait for
+        added = i in state.get("added_over", [])
+        if m.get("status") == "FINISHED" and not rows and not s["offset"]:
+            tried, have = finished.get(str(i), [0, {}])
+            if looks and m.get("title") and now - tried > 3 * 86400 and len({**have, **old}) < (total or 1):
+                looks -= 1
+                try:
+                    have = {**have, **{str(n): x for n, x in finished_episodes(m, total).items()}}
+                    print(f"finished {s['name']}: {len(have)} of {total or '?'} episodes found")
+                except Exception as e:
+                    print(f"FAIL finished {s['name']}: {e}", file=sys.stderr)
+                finished[str(i)] = [now, have]
+            old = {**have, **old}
+        waiting = not added and total and old and str(total + s["offset"]) not in old
+        (ended if m.get("status") == "FINISHED" and not rows and not waiting else out).append({"id": i, "name": s["name"], "label": season_label(m), "cover": (m.get("coverImage") or {}).get("large"),
                     "total": total and total + s["offset"], "where": thai[i][0] if i in thai else None,
-                    "episodes": rows, "old": dict(sorted(old.items(), key=lambda x: int(x[0]))), **({"from": s["offset"] + 1} if s["offset"] and "1" not in old else {})})
+                    "episodes": rows, "old": dict(sorted(old.items(), key=lambda x: int(x[0]))), **({"from": s["offset"] + 1} if s["offset"] and "1" not in old else {}), **({"added": True} if added else {})})
     for k in list(links)[:-600]:
         del links[k]
     try:
@@ -1832,10 +1986,58 @@ def tv_entry(native, start, days_after=21):
     return 0, 0
 
 
+def long_over(m):
+    """True for an AniList show that finished over 30 days ago (or on no known date)."""
+    d = m.get("endDate") or {}
+    if m.get("status") != "FINISHED":
+        return False
+    return not (d.get("year") and d.get("month")) or datetime(d["year"], d["month"], d.get("day") or 28, tzinfo=THAI).timestamp() < time.time() - 30 * 86400
+
+
+def thai_names(m):
+    """The Thai names AniList has for a show, or for the season before it (MARRIAGETOXIN Season 2 has none of its own, and
+    Muse titles it only "วิวาห์แต้มพิษ ซีซั่น 2"). A long name's first word only: the channels shorten and respell the rest."""
+    before = [x for e in (m.get("relations") or {}).get("edges", []) if e["relationType"] in ("PREQUEL", "PARENT") for x in e["node"].get("synonyms") or []]
+    names = {x.lower().replace("เเ", "แ") for x in (m.get("synonyms") or []) + before if re.search(r"[\u0E00-\u0E7F]", x)}
+    return {w if len(w := x.split()[0]) >= 8 else x for x in names}
+
+
+def show_names(m):
+    """What the channels may call an AniList show, as keywords: its English and romaji names (before any subtitle, and without
+    "Season 2", which they write in Thai) and its Thai ones."""
+    season = r"[\s,]+(?:\d+(?:st|nd|rd|th)\s+season|season\s+\d+|part\s+\d+|cour\s+\d+)\b.*"
+    words = {re.sub(season, "", t.split(":")[0].strip().lower()) for t in (m["title"].get("english"), m["title"].get("romaji")) if t}
+    return {x for x in words if len(x) >= 5} | thai_names(m)
+
+
+def learn_anilist_names(shows, info):
+    """AniList gets names later, or has them only on the season before, so each check adds the ones a show still to end
+    doesn't have (shows, anime.txt). A name another tracked show's keywords match is left out."""
+    learned = {}
+    for i, s in shows.items():
+        m = info.get(i, {})
+        if not s["yt"] or m.get("status") not in ("RELEASING", "NOT_YET_RELEASED") or not m.get("title"):
+            continue
+        new = [literal(x) for x in sorted(show_names(m)) if not any(o["yt"] and re.search(o["yt"], x) for o in shows.values())]
+        if new:
+            s["yt"] = learned[i] = "|".join([s["yt"], *new])
+            print(f"learned names for {s['name']}: {', '.join(new)}")
+    if learned:
+        path = HERE / "anime.txt"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for n, line in enumerate(lines):
+            r = [x.strip() for x in line.split("|", 5)]
+            if not line.startswith("#") and len(r) == 6 and r[1].isdigit() and int(r[1]) in learned:
+                lines[n] = " | ".join(r[:5] + [learned[int(r[1])]])
+        write(path, "\n".join(lines) + "\n")
+    return learned
+
+
 def complete_anime():
     """Fill in short anime.txt lines ("name | AniList id", as the LINE command adds them, maybe with a Thai name sent by
     the LINE "thai" command in the last field) with the Japanese TV schedule details and YouTube title keywords,
-    so they get TV times and Thai-sub links like the hand-made entries. A Thai name already there is kept."""
+    so they get TV times and Thai-sub links like the hand-made entries. A Thai name already there is kept.
+    A show that ended over a month ago gets neither: a rerun, or its next season's uploads, must not alert as this one."""
     path = HERE / "anime.txt"
     lines = path.read_text(encoding="utf-8").splitlines()
     done = []
@@ -1845,7 +2047,12 @@ def complete_anime():
         if line.startswith("#") or not pending or not r[1].isdigit():
             continue
         name, aid = r[0], int(r[1])
-        m = anilist("query($i:Int){Media(id:$i){format title{romaji english native} synonyms airingSchedule(perPage:1){nodes{airingAt}}}}", {"i": aid})["Media"]
+        m = anilist("query($i:Int){Media(id:$i){format status endDate{year month day} title{romaji english native} synonyms "
+                    "relations{edges{relationType node{synonyms}}} airingSchedule(perPage:1){nodes{airingAt}}}}", {"i": aid})["Media"]
+        if long_over(m):
+            lines[n] = f"{name} | {aid} | 0 | 0 | 0 | {r[5] if len(r) == 6 else ''}".rstrip()
+            done.append(f"{name}: finished")
+            continue
         start = ((m.get("airingSchedule") or {}).get("nodes") or [{}])[0].get("airingAt")
         tid, first = 0, 0
         if m["format"] in ("TV", "TV_SHORT", "ONA") and m["title"].get("native"):  # online releases can air on TV too
@@ -1853,10 +2060,7 @@ def complete_anime():
             tid, first = tv_entry(m["title"]["native"], start) if start else tv_entry(m["title"]["native"], int(time.time()), 60)
         if not start and not tid:
             continue  # nothing to go on yet: stays short and is tried again on a later check
-        # the English and romaji names (before any subtitle), plus any Thai title AniList knows, for matching YouTube uploads
-        words = {t.split(":")[0].strip().lower() for t in (m["title"]["english"], m["title"]["romaji"]) if t}
-        words |= {x.lower() for x in m.get("synonyms") or [] if re.search(r"[\u0E00-\u0E7F]", x)}
-        keywords = "|".join([re.escape(x) for x in sorted(words) if len(x) >= 4] + ([r[5]] if len(r) == 6 and r[5] else []))
+        keywords = "|".join([literal(x) for x in sorted(show_names(m)) or [name.lower()]] + ([r[5]] if len(r) == 6 and r[5] else []))
         lines[n] = f"{name} | {aid} | {tid} | {first} | 0 | {keywords}"
         done.append(f"{name}: TV schedule {tid or 'none, AniList times'}, first episode {first or '-'}")
     if done:
@@ -1876,7 +2080,8 @@ def anime(state, meanwhile=lambda: None):
              " web:Page(perPage:50){airingSchedules(mediaId_in:$web,airingAt_greater:$a,airingAt_lesser:$b){episode airingAt media{id}}}}")
     web_only = [i for i, s in shows.items() if not s["tid"]]
     try:
-        data = anilist(query, {"ids": list(shows), "web": web_only or [0], "a": now - 8 * 86400, "b": now + 8 * 86400})
+        data = anilist(query, {"ids": list(shows)[:50], "web": web_only or [0], "a": now - 8 * 86400, "b": now + 8 * 86400})
+        data["info"]["media"] += by_50("query($ids:[Int]){Page(perPage:50){media(id_in:$ids){id idMal episodes season seasonYear format coverImage{large}}}}", list(shows)[50:])
     except Exception as e:  # AniList down: its last answer, so the TV shows (Syoboi) and YouTube links still alert
         print(f"FAIL anilist: {e} (using its last saved answer)", file=sys.stderr)
         saved = saved_media(state, shows)
@@ -1918,7 +2123,8 @@ def anime(state, meanwhile=lambda: None):
         now = int(time.time())
         learn_thai_titles(shows, videos, due, thai)  # (new Thai names go into anime.txt and shows, before anything matches)
         later = {}
-        aired = {k: t for k, t in due.items() if t <= now}
+        times = {(i, ep): t if gojo_only(i) else youtube_time(videos, shows[i], ep, t) for (i, ep), t in due.items()}  # early, late or on its slot
+        aired = {k: t for k, t in times.items() if t <= now}
         new = sorted((t, i, ep) for (i, ep), t in aired.items() if f"{i}:{ep}" not in seen)
         for t, i, ep in new:
             if not seed:
@@ -1946,7 +2152,7 @@ def anime(state, meanwhile=lambda: None):
                                     "url": yt or None, "detected": now, "published": v and int(v[2]), "scheduled": int(t), "notified": True,
                                     **({} if v else {"order": "uncertain"})}  # no video: the platform's time is a schedule, not a verified release
             seen.append(f"{i}:{ep}")
-        for (i, ep), t in due.items():  # due later: at its time, or its premiere's if the channel has one set for later
+        for (i, ep), t in times.items():  # due later: at its time, or its premiere's if the channel has one set for later
             if t > now and not seed and not gojo_only(i) and f"{i}:{ep}" not in seen:
                 s = shows[i]
                 yt = s["yt"] and youtube_episode(videos, s["yt"], {ep, ep + s["offset"], ep + max(s["first"][0], 1) - 1}, t)
@@ -2566,7 +2772,9 @@ if __name__ == "__main__":
         assert datetime.fromtimestamp(thai_slot(sat2330, "Sun", "01:00"), THAI) == datetime(2026, 10, 4, 1, 0, tzinfo=THAI)
         sun2145 = datetime(2026, 10, 4, 21, 45, tzinfo=THAI).timestamp()
         assert datetime.fromtimestamp(thai_slot(sun2145, "Sun", "22:00"), THAI) == datetime(2026, 10, 4, 22, 0, tzinfo=THAI)
-        assert datetime.fromtimestamp(thai_slot(sun2145, "Sun", "21:00"), THAI) == datetime(2026, 10, 11, 21, 0, tzinfo=THAI)  # never before the broadcast
+        assert datetime.fromtimestamp(thai_slot(sun2145, "Sun", "20:00"), THAI) == datetime(2026, 10, 11, 20, 0, tzinfo=THAI)  # long before the broadcast: the next one
+        late = datetime(2026, 12, 25, 0, 28, tzinfo=THAI).timestamp()  # Iceblade 12: Japanese TV an hour late, Ani-One on time
+        assert datetime.fromtimestamp(thai_slot(late, "Fri", "00:00"), THAI) == datetime(2026, 12, 25, 0, 0, tzinfo=THAI)
         assert episode_line(2, 12, sun2145, "Ani-One Thailand").endswith("\nAni-One Thailand · 04 Oct 2026 21:45")
         tue2100 = datetime(2026, 10, 13, 21, 0, tzinfo=THAI).timestamp()  # Chitose on Japanese TV; Bilibili a week earlier
         assert datetime.fromtimestamp(release_time(tue2100, ("Bilibili", "Tue", "23:30", 7)), THAI) == datetime(2026, 10, 6, 23, 30, tzinfo=THAI)
@@ -2578,6 +2786,26 @@ if __name__ == "__main__":
              ("ซวยเหลือหลายเกิดใหม่กลายเป็นดาบ ซีซั่น 2 ตอนที่ 1 [ซับไทย]", "sub", 1790782200.0)]
         assert youtube_episode(v, "กลายเป็นดาบ", {1}, 1790782200) == "sub"  # Thai-sub, this season, right episode
         assert youtube_episode(v, "กลายเป็นดาบ", {2}, 1790782200) is None
+        ys = {"yt": "กลายเป็นดาบ", "offset": 0, "first": [1]}
+        assert youtube_time(v, ys, 1, 1790782200 - 3600) == 1790782200 and youtube_time(v, ys, 2, 500) == 500  # an hour late; not up: its slot
+        assert long_over({"status": "FINISHED", "endDate": {"year": 2007, "month": 6, "day": 27}}) and long_over({"status": "FINISHED"})
+        assert not long_over({"status": "RELEASING"}) and not long_over({"status": "FINISHED", "endDate": {"year": 2999, "month": 1, "day": None}})
+        assert thai_names({"synonyms": ["x", "นักสืบตายเเล้ว ภาค 2"], "relations": {"edges": [{"relationType": "PREQUEL", "node": {"synonyms": ["วิวาห์แต้มพิษ"]}},
+                          {"relationType": "OTHER", "node": {"synonyms": ["เรื่องอื่น"]}}]}}) == {"นักสืบตายแล้ว", "วิวาห์แต้มพิษ"}
+        assert title_key("Jujutsu Kaisen 2nd Season มหาเวทย์ผนึกมาร ภาค2") == title_key("JUJUTSU KAISEN Season 2") == ("jujutsukaisen", 2)
+        assert title_key("The Iceblade Sorcerer Shall Rule the World II เรย์ไวท์")[1] == 2 and title_key("Spy x Family Code: White") != title_key("Spy x Family สปาย")
+        cards = "".join(f'<a class="anime-card" href="/list/{n}/"><span class="badge {b}"></span><h3>{t}</h3></a>' for n, b, t in
+                        ((1, "dub", "Show ไทย"), (2, "sub", "Show Season 2 ไทย ภาค2"), (3, "sub", "Show ไทย")))
+        with mock.patch(__name__ + ".get", lambda u: cards if "/search" in u else '<title>Show (ซับไทย)</title><a href="#ep-1"><a href="#ep-2"><a href="#ep-3">'):
+            assert finished_on_sites({"title": {"romaji": "Show"}}, 2) == {1: GOJO + "/list/3/#ep-1", 2: GOJO + "/list/3/#ep-2"}  # not the dub, not Season 2
+        dn, ice = {"title": {"romaji": "DEATH NOTE"}}, {"title": {"english": "The Iceblade Sorcerer Shall Rule the World II"}, "synonyms": ["เรย์ไวท์ จอมเวทดาบเหมันต์ เด็กหนุ่มจอมเวท ภาคที่ 2"]}
+        assert is_show("📓《Death Note เดธโน้ต》｜ซับไทย｜TROPICS ENTERTAINMENT", dn) and not is_show("📓《Death Note RELIGHT》｜ซับไทย", dn)
+        assert is_show("เรย์ไวท์ จอมเวทดาบเหมันต์ 2 [ซับไทย]", ice) and not is_show("เรย์ไวท์ จอมเวทดาบเหมันต์ [ซับไทย]", ice) and not is_show("[ซับไทย]", dn)
+        assert own_numbers({13: "a", 14: "b"}, 2) == {1: "a", 2: "b"} and own_numbers({1: "a", 2: "b", 3: "c"}, 2) == {1: "a", 2: "b"}
+        yt = lambda u: json.dumps({"items": [{"id": "PL1", "snippet": {"title": "《Death Note เดธโน้ต》｜ซับไทย｜TROPICS"}}, {"id": "PL2", "snippet": {"title": "《Death Note เดธโน้ต》｜พากย์ไทย｜TROPICS"}}]} if "/playlists?" in u else
+                                  {"items": [{"snippet": {"title": f"【ซับไทย】《Death Note เดธโน้ต》｜ตอนที่ 0{n}｜TROPICS", "resourceId": {"videoId": f"abcdefghij{n}"}}} for n in (1, 2)]} if "playlistId=PL1" in u else {})
+        with mock.patch(__name__ + ".get", yt), mock.patch.dict(os.environ, {"YOUTUBE_KEY": "k"}), mock.patch.dict(PLAYLISTS, clear=True):
+            assert finished_episodes(dn, 2) == {1: BRAVE + "abcdefghij1", 2: BRAVE + "abcdefghij2"}
         # Thai names learned from the channels' uploads (into a scratch anime.txt)
         assert thai_title("คุรุมิจัง นักสู้ FX ตอนที่ 5  [ซับไทย]【Ani-One Thailand】") == "คุรุมิจัง นักสู้ fx"
         assert thai_title("FX Fighter Kurumi-chan ตอนที่ 2 [ซับไทย]") is None
@@ -2596,6 +2824,15 @@ if __name__ == "__main__":
             assert got == [(1, "คุรุมิจัง นักสู้ fx"), (2, "กลายเป็นดาบ")], got
             assert Path(tmp, "anime.txt").read_text(encoding="utf-8") == ("Kurumi | 1 | 0 | 1 | 0 | kurumi-chan|คุรุมิจัง นักสู้ fx\n"
                                                           "Sword | 2 | 0 | 1 | 0 | tensei shitara ken|กลายเป็นดาบ\nNew | 3\n")
+            nm = {"status": "NOT_YET_RELEASED", "title": {"english": "Sword Season 2", "romaji": "New Show 2nd Season"}, "synonyms": ["ดาบใหม่เอี่ยม"]}
+            nw = {2: {"name": "Sword", "yt": "x sword"}, 3: {"name": "Old", "yt": "new show"}}
+            assert show_names(nm) == {"sword", "new show", "ดาบใหม่เอี่ยม"}
+            assert learn_anilist_names(nw, {2: nm}) == {2: "x sword|sword|ดาบใหม่เอี่ยม"} and learn_anilist_names(nw, {2: nm}) == {}  # "new show" is another's
+            assert "Sword | 2 | 0 | 1 | 0 | x sword|sword|ดาบใหม่เอี่ยม" in Path(tmp, "anime.txt").read_text(encoding="utf-8")
+            Path(tmp, "anime.txt").write_text("Kurumi | 1 | 0 | 1 | 0 | kurumi-chan|คุรุมิจัง นักสู้ fx\nSword | 2 | 0 | 1 | 0 | tensei\nNew | 3\n", encoding="utf-8")
+            Path(tmp, "thai_times_auto.json").write_text('{"1": ["Muse Thailand", "Sun", "01:00"], "2": ["Muse Thailand", "Sun", "01:00"]}', encoding="utf-8")
+            Path(tmp, "thai_times.txt").write_text("1 | Muse Thailand | - | -\n2 | Netflix | - | -\n", encoding="utf-8")  # as the website's platform picker writes them
+            assert thai_times() == {1: ("Muse Thailand", "Sun", "01:00", 0), 2: ("Netflix", None, None, 0)}, thai_times()
             two = {2: {"name": "Sword", "tid": 7, "first": [1]}}
             on_air = item(1, "01-10", 2) + item(25, "01-10", 2) + item(13, "04-10", 2) + item(26, "01-17", 0)  # 13: a second half, not episode 1
             assert learn_starts(two, on_air) == {2: [1, 25]} and learn_starts(two, on_air) == {} and set(tv_aired(on_air, {7: two[2]["first"]}, 2e9)) == {(7, 1), (7, 2), (7, 13)}

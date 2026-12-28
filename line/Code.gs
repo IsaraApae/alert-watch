@@ -59,8 +59,8 @@ function locked(work) {  // two quick changes must not overwrite each other's ed
   try { return work(); } finally { lock.releaseLock(); }
 }
 
-// The website's Shows tab: {site: 1, pass, action: "check", "add", "remove" or "undo", id: AniList id, or several to
-// remove} -> {ok, name} or {ok: false, error}.
+// The website's Shows tab: {site: 1, pass, action: "check", "add", "remove", "undo" or "platform", id: AniList id, or several to
+// remove, platform: one of PLATFORMS, or "" for none} -> {ok, name} or {ok: false, error}.
 // After 10 wrong passcodes it takes none for an hour (LINE still works), so it can't be guessed.
 function fromSite(body, props) {
   const pass = props.getProperty("SITE_PASSCODE") || "", cache = CacheService.getScriptCache();
@@ -79,12 +79,28 @@ function fromSite(body, props) {
       if (body.action === "remove" && /^\d{1,9}(,\d{1,9})+$/.test(id)) return { ok: true, name: removeLines(id.split(",")).length + " shows" };
       if (!/^\d{1,9}$/.test(id)) throw new Error("no show given");
       if (body.action === "add") return { ok: true, name: addById(id).name };
+      if (body.action === "platform") return { ok: true, name: setPlatform(id, String(body.platform || "")) };
       if (body.action === "remove") return { ok: true, name: label(removeLine(id)) };
       throw new Error("unknown action");
     });
   } catch (err) {
     return { ok: false, error: "That didn't work: " + err.message };
   }
+}
+
+// Where a show comes out, in thai_times.txt. Another platform's day and time don't carry over ("- | -": the watcher uses
+// Japanese TV's, or what it learns from Muse and Ani-One); "" takes the line out, so the watcher names it only if it can.
+const PLATFORMS = ["Netflix", "Disney+", "Bilibili", "Muse Thailand", "Ani-One Thailand"];
+function setPlatform(id, platform) {
+  if (platform && PLATFORMS.indexOf(platform) < 0) throw new Error("unknown platform");
+  const f = readFile("thai_times.txt"), lines = f.text.replace(/\n+$/, "").split("\n");
+  const at = lines.findIndex(l => !l.startsWith("#") && l.split("|")[0].trim() === id);
+  if (at >= 0 && lines[at].split("|")[1].trim() === platform) return platform;   // its day and time stay
+  if (at < 0 && !platform) return platform;
+  if (at >= 0) lines.splice(at, 1);
+  if (platform) lines.push(`${id} | ${platform} | - | -`);
+  writeFile("thai_times.txt", lines.join("\n") + "\n", f.sha, "Set platform from the website");
+  return platform;
 }
 
 function handle(text) {
