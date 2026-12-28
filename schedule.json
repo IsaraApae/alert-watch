@@ -1,5 +1,5 @@
 {
- "updated": 1798392627,
+ "updated": 1798444829,
  "shows": [
   {
    "id": 152677,
@@ -69,11 +69,6 @@
    "total": 12,
    "where": null,
    "episodes": [
-    {
-     "ep": 11,
-     "at": 1797753600.0,
-     "watch": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-23"
-    },
     {
      "ep": 12,
      "at": 1798358400.0
