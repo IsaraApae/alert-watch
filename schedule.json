@@ -1,5 +1,5 @@
 {
- "updated": 1798460726,
+ "updated": 1798473920,
  "shows": [
   {
    "id": 152677,
@@ -11,7 +11,7 @@
    "episodes": [
     {
      "ep": 12,
-     "at": 1798032600.0,
+     "at": 1798032600,
      "watch": "https://isaraapae.github.io/alert-watch/b.html?v=Ojj1Toxqd7c"
     },
     {
@@ -44,7 +44,8 @@
    "episodes": [
     {
      "ep": 12,
-     "at": 1798736400.0
+     "at": 1798131600,
+     "watch": "https://isaraapae.github.io/alert-watch/b.html?v=LUrylmKzApE"
     }
    ],
    "old": {
@@ -58,7 +59,8 @@
     "8": "https://isaraapae.github.io/alert-watch/b.html?v=HZjUZXsdqeA",
     "9": "https://isaraapae.github.io/alert-watch/b.html?v=XSWcnvllAAA",
     "10": "https://isaraapae.github.io/alert-watch/b.html?v=_TFgamopwWM",
-    "11": "https://isaraapae.github.io/alert-watch/b.html?v=IfyrImL8Ytc"
+    "11": "https://isaraapae.github.io/alert-watch/b.html?v=IfyrImL8Ytc",
+    "12": "https://isaraapae.github.io/alert-watch/b.html?v=LUrylmKzApE"
    }
   },
   {

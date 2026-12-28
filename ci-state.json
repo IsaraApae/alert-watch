@@ -4481,7 +4481,8 @@
   "191656:12",
   "189123:12",
   "199426:13",
-  "213657:12"
+  "213657:12",
+  "212503:12"
  ],
  "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
   "EP.197",
@@ -7176,6 +7177,17 @@
    "published": null,
    "notified": true,
    "order": "estimated"
+  },
+  "212503:12": {
+   "title": "The Iceblade Sorcerer Shall Rule the World Season 2",
+   "episode": 12,
+   "version": "ซับไทย",
+   "first": "Ani-One Thailand",
+   "url": "https://www.youtube.com/watch?v=LUrylmKzApE",
+   "detected": 1798473917,
+   "published": 1798131606,
+   "scheduled": 1798131600,
+   "notified": true
   }
  },
  "watch_links": {
@@ -7417,7 +7429,8 @@
   "191656:12": "https://animeruka.com/ep/seitokai-ni-mo-ana-wa-aru-ep-12/",
   "189123:12": "https://animeruka.com/ep/ao-no-hako-blue-box-season-2-ep-12/",
   "199426:13": "https://isaraapae.github.io/alert-watch/b.html?v=0LjbiI4c5JQ",
-  "213657:12": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-24"
+  "213657:12": "https://suba-anime.com/yozakura-san-chi-no-daisakusen-ss2/ep-24",
+  "212503:12": "https://isaraapae.github.io/alert-watch/b.html?v=LUrylmKzApE"
  },
  "special_rows": {},
  "gojo_pages": {
@@ -7607,7 +7620,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798473621,
+ "anime_checked": 1798473916,
  "mal_totals": {
   "64254": [
    12,
@@ -8257,5 +8270,7 @@
   "https://manga-lc.net/manga/solo-leveling-ragnarok/": "https://comicgo.to/comic/solo-leveling-ragnarok",
   "https://manga-lc.net/manga/reality-quest/": "https://comicgo.to/comic/reality-quest"
  },
- "moved_checked": 1798391715.0549345
+ "moved_checked": 1798391715.0549345,
+ "added_over": [],
+ "finished_links": {}
 }
