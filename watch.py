@@ -172,8 +172,14 @@ def prefetch(urls):
 
 
 def get(url):
-    early = EARLY.get(url)
-    return early.result() if early else fetch(url)
+    early, host = EARLY.get(url), urlparse(url).netloc
+    if not early:
+        return fetch(url)
+    try:  # fetch()'s 20 seconds start again with every bit that arrives: a page that trickled in held all alerts up for 66 (30 Dec 2026)
+        return early.result(0 if host in SLOW else 25)
+    except TimeoutError:
+        SLOW.add(host)
+        raise TimeoutError(f"{host}: no whole answer in 25 seconds") from None
 
 
 def fetch(url):
@@ -3198,6 +3204,16 @@ if __name__ == "__main__":
             reads[sp] = nums(11, 12, 500)
             round_()
             assert [m for m, _ in sent] == ["Chapter 11", "Chapter 12"], sent
+        # a site that stopped answering halfway: its unread pages are given up at once, the ones already read still count
+        done = Future()
+        done.set_result("page")
+        with mock.patch.dict(EARLY, {"https://slow.net/a": Future(), "https://slow.net/b": done}), mock.patch(__name__ + ".SLOW", {"slow.net"}):
+            assert get("https://slow.net/b") == "page"
+            try:
+                get("https://slow.net/a")
+                assert False
+            except TimeoutError:
+                pass
         # a series that can't be read: said once, after a day, and again only if it came back in between
         sent, clock, page_now = [], [1e9], ["", "", "", page, "", ""]
         with mock.patch(__name__ + ".get", lambda u: page_now[0]), mock.patch(__name__ + ".cover", lambda u: (None, None)), mock.patch("builtins.print"), \
