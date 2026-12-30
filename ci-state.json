@@ -7528,7 +7528,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798639219,
+ "anime_checked": 1798639357,
  "mal_totals": {
   "63139": [
    null,
@@ -8077,5 +8077,22 @@
  "finished_links": {},
  "slots_seen": {
   "152677": 1798637400
- }
+ },
+ "others": {
+  "https://manga-lc.net/manga/reborn-rich/": [
+   1798639427.7748697,
+   [
+    "https://comicgo.to/comic/reborn-rich"
+   ]
+  ],
+  "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": [
+   1798639430.562082,
+   [
+    "https://speed-manga.net/manga/the-regressed-son-of-a-duke-is-an-assassin/",
+    "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin"
+   ]
+  ]
+ },
+ "ahead": {},
+ "others_read": 1798639430.562138
 }
