@@ -7528,7 +7528,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798648814,
+ "anime_checked": 1798649120,
  "mal_totals": {
   "63139": [
    null,
@@ -7569,6 +7569,10 @@
   "60253": [
    null,
    1798638222
+  ],
+  "63424": [
+   null,
+   1798649148
   ]
  },
  "webtoon_seasons": {
@@ -7717,11 +7721,6 @@
   "ซีซั่น-1/ตอนที่-9"
  ],
  "tv_times": {
-  "152677:9": 1796214600.0,
-  "152677:10": 1796819400.0,
-  "152677:11": 1797424200.0,
-  "152677:12": 1798029000.0,
-  "152677:13": 1798633800.0,
   "189323:1": 1799568000.0,
   "189323:2": 1800172800.0,
   "189323:3": 1800777600.0,
@@ -7730,6 +7729,14 @@
   "189323:6": 1802592000.0,
   "189323:7": 1803196800.0,
   "189323:8": 1803801600.0,
+  "207328:1": 1799499600.0,
+  "207328:2": 1800104400.0,
+  "207328:3": 1800709200.0,
+  "207328:4": 1801314000.0,
+  "207328:5": 1801918800.0,
+  "207328:6": 1802523600.0,
+  "207328:7": 1803128400.0,
+  "207328:8": 1803733200.0,
   "210199:1": 1799510100.0,
   "210199:2": 1800114900.0,
   "210199:3": 1800719700.0,
@@ -7793,18 +7800,6 @@
   "204363:6": 1803308400.0
  },
  "anilist_media": {
-  "152677": {
-   "id": 152677,
-   "idMal": 52480,
-   "status": "FINISHED",
-   "episodes": 13,
-   "season": "FALL",
-   "seasonYear": 2026,
-   "format": "TV",
-   "coverImage": {
-    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx152677-gtJbgjE94lCN.png"
-   }
-  },
   "169579": {
    "id": 169579,
    "idMal": 56732,
@@ -7953,6 +7948,18 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg"
    }
   },
+  "207328": {
+   "id": 207328,
+   "idMal": 63424,
+   "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "season": "WINTER",
+   "seasonYear": 2027,
+   "format": "TV",
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207328-IukfCTafnp3u.jpg"
+   }
+  },
   "209980": {
    "id": 209980,
    "idMal": 63822,
@@ -8054,7 +8061,10 @@
   "210482": 1798042516,
   "211778": 1798042516
  },
- "unread": {},
+ "unread": {
+  "https://manga-lc.net/manga/reincarnated-as-a-new-employee/": 1798649148.3158243,
+  "https://speed-manga.net/manga/investors-who-see-the-future/": 1798649148.320024
+ },
  "moved": {
   "https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
   "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
