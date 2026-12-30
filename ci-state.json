@@ -7528,7 +7528,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798640113,
+ "anime_checked": 1798640413,
  "mal_totals": {
   "63139": [
    null,
@@ -8141,8 +8141,22 @@
   "https://manga-lc.net/manga/genius-grandson-of-the-loan-shark-king-หลานอัจฉริยะของรา/": [
    1798640121.1239078,
    []
+  ],
+  "https://manga-lc.net/manga/what-a-bountiful-harvest-demon-lord-วิถีชาวนาของราชาปี/": [
+   1798640420.3847055,
+   [
+    "https://speed-manga.net/manga/what-a-bountiful-harvest-demon-lord/",
+    "https://comicgo.to/comic/what-a-bountiful-harvest-demon-lord"
+   ]
+  ],
+  "https://manga-lc.net/manga/killer-peter-นักฆ่าย้อนวัย/": [
+   1798640423.0762935,
+   [
+    "https://speed-manga.net/manga/killer-peter/",
+    "https://comicgo.to/comic/killer-peter"
+   ]
   ]
  },
  "ahead": {},
- "others_read": 1798639430.562138
+ "others_read": 1798640423.0763373
 }
