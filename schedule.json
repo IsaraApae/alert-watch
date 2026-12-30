@@ -1,5 +1,5 @@
 {
- "updated": 1798617628,
+ "updated": 1798620621,
  "shows": [
   {
    "id": 152677,
@@ -445,5 +445,17 @@
    "old": {}
   }
  ],
- "ended": []
+ "ended": [
+  {
+   "id": 200929,
+   "name": "The Apothecary Diaries: The Late Lady’s Treasure",
+   "label": "Fall 2026, MOVIE",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg",
+   "total": 1,
+   "where": null,
+   "episodes": [],
+   "old": {},
+   "added": true
+  }
+ ]
 }
