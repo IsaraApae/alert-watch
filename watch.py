@@ -2510,6 +2510,19 @@ def tracked():
     return [url for url in urls if series_slug(url)]
 
 
+# manga-lc series whose page is gone (404 since 29 Dec 2026) and that comicgo.to doesn't have yet: read here meanwhile, for the
+# chapters past the last one recorded. urls.txt keeps the manga-lc address, so find_moved() goes on looking for them on
+# comicgo.to every day, and once it finds one, that page takes over by itself.
+STAND_INS = {"https://manga-lc.net/manga/reincarnated-as-a-new-employee/": "https://speed-manga.net/manga/reincarnated-as-a-new-employee/",
+             "https://manga-lc.net/manga/from-the-grave-and-back/": "https://www.slowmanga.net/manga/from-the-grave-and-back/",
+             **{u: t for u, t in WEBTOON_TWINS.items() if "/life-changer-voice-phishing-" in u or "/genius-grandson-of-the-loan-shark-king-" in u}}
+
+
+def page_of(state, url):
+    """Where a series in urls.txt is read: the comicgo.to page it moved to, else its stand-in, else its own address."""
+    return state.get("moved", {}).get(url) or STAND_INS.get(url, url)
+
+
 def find_moved(state, urls):
     """manga-lc.net is moving, series by series, to comicgo.to (since Dec 2026). It sends visitors in Thailand on to the new page but
     shows GitHub's servers the old one, which gets no new chapters, so once a day each series still there is looked for on
@@ -2563,8 +2576,8 @@ def library(state, urls):
         latest = max(ids, key=lambda c: [int(x) for x in re.findall(r"\d+", c)] or [0]) if ids else ""
         # and opens there, unless the site is ahead of WEBTOON's newest free chapter
         twin = WEBTOON_TWINS.get(url)
-        wt = twin if twin and (not ids or max(map(chapter_number, ids)) <= state.get("webtoon_newest", {}).get(twin, 0)) else url
-        tap = WEBTOON_APP + re.search(r"title_no=(\d+)", wt)[1] if "webtoons.com" in wt else quote(state.get("moved", {}).get(url, url), safe=":/%")
+        wt = twin if twin and (not ids or max(map(chapter_number, ids)) <= state.get("webtoon_newest", {}).get(twin, 0)) else page_of(state, url)
+        tap = WEBTOON_APP + re.search(r"title_no=(\d+)", wt)[1] if "webtoons.com" in wt else quote(wt, safe=":/%")
         out.append({"url": url, "name": title or series_slug(url), "title": title, "cover": image,
                     "latest": state.get("chapter_labels", {}).get(url) or (f"Chapter {chapter_number(latest):g}" if latest else ""), "open": tap})
     if old != {m["url"]: m for m in out} or len(old) != len(out):
@@ -2585,7 +2598,13 @@ def manga(state, urls):
     for url in urls:
         name = series_slug(url)
         try:
-            found = webtoon(url) if "webtoons.com" in url else chapters(url, get(state.get("moved", {}).get(url, url)))
+            page = page_of(state, url)
+            if "webtoons.com" in url:
+                found = webtoon(url)
+            elif "webtoons.com" in page:  # a stand-in: by chapter number, as the manga site counts
+                found = {f"{n:g}": page for n in webtoon_chapters(page, state).values()}
+            else:
+                found = chapters(page, get(page))
         except Exception as e:
             print(f"FAIL {name}: {e}", file=sys.stderr)
             unread.setdefault(url, time.time())
@@ -2619,7 +2638,7 @@ def manga(state, urls):
                 out = True
                 # a new one in the app, ahead of the manga site (one the site has came with the site's card)
                 if (tno in WEBTOON_LOCKED or tno in WEBTOON_WEEKLY) and twin in seen_app and app > seen_app[twin] \
-                        and app > max(map(chapter_number, found)):
+                        and app > max(map(chapter_number, [*found, *state.get(url, [])])):
                     title, image = cover(twin)
                     line = f"Chapter {app:g}"
                     out = notify(f"New chapter: {title or name}", line, f"{line}\nlinewebtoon://episodeList/webtoon?titleNo={tno}", image, WEBTOON_APP + tno)
@@ -2629,6 +2648,11 @@ def manga(state, urls):
             except Exception as e:  # keep the last count
                 print(f"FAIL webtoon {name}: {e}", file=sys.stderr)
         new = sorted(set(found) - set(state[url])) if url in state else []  # first sight of a url = seed silently
+        stand_in = page == STAND_INS.get(url)
+        if stand_in and url in state:  # it may be behind: only chapters past the newest one recorded count, and are recorded
+            last = max(map(chapter_number, state[url]), default=0)
+            found = {c: x for c, x in found.items() if chapter_number(c) > last}
+            new = [c for c in new if c in found]
         if new and new[0].startswith("ch-"):  # comicgo.to: only what's past the newest one recorded (under the old site's ids, or
             last = max(map(chapter_number, state[url]), default=0)  # further back than the 100 its page shows)
             new = [c for c in new if chapter_number(c) > last]
@@ -2689,7 +2713,7 @@ def main():
         find_moved(state, urls)
     except Exception as e:  # tried again at the next check; until then they're read where they were
         print(f"FAIL finding moved manga: {e}", file=sys.stderr)
-    prefetch([webtoon_rss(u) if "webtoons.com" in u else state["moved"].get(u, u) for u in urls] + [webtoon_rss(t) for t in twins])
+    prefetch([webtoon_rss(u) for u in urls if "webtoons.com" in u] + [page_of(state, u) for u in urls if "webtoons.com" not in page_of(state, u)] + [webtoon_rss(t) for t in twins])
 
     def run_f1():
         try:
@@ -3051,6 +3075,23 @@ if __name__ == "__main__":
             find_moved(st, urls)
             find_moved(st, urls)
         assert st["moved"] == {lc + "prison-life/": go + "jail", lc + "toy-ของเล่น/": go + "toy"} and len(asked) == 1, (st, asked)
+        # a stand-in page: only chapters past the last one recorded, though it has older ones under other ids; comicgo.to takes over once it's found there
+        gone, there = lc + "from-the-grave-and-back/", "https://www.slowmanga.net/manga/from-the-grave-and-back/"
+        nums = lambda *r: "".join(f'<li data-num="{n}"><a href="https://s.net/{n}">x</a></li>' for n in r)
+        st, sent, reads = {gone: ["ซีซั่น-1/ตอนที่-136"]}, [], {there: nums(127, 128)}
+        with mock.patch(__name__ + ".get", lambda u: reads[u]), mock.patch(__name__ + ".cover", lambda u: (None, None)), \
+                mock.patch(__name__ + ".notify", lambda title, msg, links, *a: sent.append(msg) or True), mock.patch("builtins.print"):
+            manga(st, [gone])
+            assert not sent and st[gone] == ["ซีซั่น-1/ตอนที่-136"], (sent, st)
+            reads[there] = nums(136, 137)
+            manga(st, [gone])
+            manga(st, [gone])
+            assert sent == ["Chapter 137"] and page_of(st, gone) == there, (sent, st)
+            reads = {"https://comicgo.to/llms-full.txt": f"# x\n\n## From the Grave and Back\n\n- URL: {go}grave\n", go + "grave": moved + row(137) + row(138)}
+            with mock.patch(__name__ + ".fetch", lambda u: reads[u]):
+                find_moved(st, [gone])
+            manga(st, [gone])
+            assert sent == ["Chapter 137", "Chapter 138"] and page_of(st, gone) == go + "grave", (sent, st)
         # a series that can't be read: said once, after a day, and again only if it came back in between
         sent, clock, page_now = [], [1e9], ["", "", "", page, "", ""]
         with mock.patch(__name__ + ".get", lambda u: page_now[0]), mock.patch(__name__ + ".cover", lambda u: (None, None)), mock.patch("builtins.print"), \
