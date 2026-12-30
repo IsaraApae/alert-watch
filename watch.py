@@ -2558,6 +2558,78 @@ def find_moved(state, urls):
             print(f"{series_slug(url)}: moved to {page}")
 
 
+OTHER_SITES = ("https://speed-manga.net/manga/%s/", "https://www.slowmanga.net/manga/%s/", "https://comicgo.to/comic/%s")
+
+
+def newest_known(state, url):
+    """The newest chapter of a series you've had a card for, from any site or the WEBTOON app; None before its first check."""
+    if not state.get(url):
+        return None
+    label = re.search(r"[\d.]+$", state.get("chapter_labels", {}).get(url, "")) if "webtoons.com" in url else None  # (WEBTOON's own ids count notices too)
+    return max(float(label[0]) if label else max(map(chapter_number, state[url])),
+               state.get("webtoon_app", {}).get(WEBTOON_TWINS.get(url), 0), state.get("ahead", {}).get(url, [0])[0])
+
+
+def find_others(state, urls, some=2):
+    """The same series on the other manga sites, by its address names there: state["others"] {url: [when looked for, [pages]]}.
+    Each once a day, `some` per check, so it never holds the alerts up. A page whose chapters don't fit the ones recorded (over
+    10 ahead or 50 behind) is another series, or counts differently: left out."""
+    others = state.setdefault("others", {})
+    for url in [u for u in others if u not in urls]:
+        del others[url]
+    for url in sorted((u for u in urls if newest_known(state, u) and time.time() - others.get(u, [0])[0] > 86400), key=lambda u: others.get(u, [0])[0])[:some]:
+        known, top = others.get(url, [0, []])[1], newest_known(state, url)
+        names = {re.match(r"[\x00-\x7f]*", series_slug(p))[0].strip("-") for p in (url, page_of(state, url), WEBTOON_TWINS.get(url)) if p}
+        pages, look = [], [site % n for n in sorted(names) if n for site in OTHER_SITES]
+        prefetch(look)
+        for page in look:
+            try:
+                if -50 <= max(map(chapter_number, chapters(page, get(page)))) - top <= 10:
+                    pages.append(page)
+            except Exception:  # not there; one found before stays (its site may only be down)
+                pages += [page] if page in known else []
+        others[url] = [time.time(), pages]
+        if set(pages) != set(known):
+            print(f"{series_slug(url)}: also on {', '.join(pages) or 'no other site'}")
+
+
+def read_ahead(state, urls):
+    """Whichever site is ahead: a chapter past the newest one you've had, on any other site a series is on, gets its card from
+    there. state["ahead"] {url: [that chapter, its page]}; manga() then doesn't send it again when the usual site has it.
+    Every 15 minutes, to go easy on those sites."""
+    ahead = state.setdefault("ahead", {})
+    for url in [u for u in ahead if u not in urls]:
+        del ahead[url]
+    if time.time() - state.get("others_read", 0) < 14 * 60:
+        return
+    state["others_read"] = time.time()
+    where = {u: [p for p in state.get("others", {}).get(u, [0, []])[1] if p != page_of(state, u)] for u in urls}
+    prefetch([p for pages in where.values() for p in pages])
+    try:
+        covers = {m["url"]: m for m in json.loads((HERE / "library.json").read_text(encoding="utf-8"))["manga"]}
+    except Exception:
+        covers = {}
+    for url, pages in where.items():
+        top, best = newest_known(state, url), None
+        for page in pages if top else []:
+            try:
+                new = {chapter_number(c): x for c, x in chapters(page, get(page)).items() if top < chapter_number(c) <= top + 10}
+            except Exception as e:
+                print(f"FAIL {site_name(page)} {series_slug(page)}: {e}", file=sys.stderr)
+                continue
+            if new and (not best or max(new) > max(best[0])):
+                best = new, page
+        if not best:
+            continue
+        new, page = best
+        links = {n: quote(new[n], safe=":/%?=&#") for n in sorted(new)}
+        m = covers.get(url, {})
+        if notify(f"New chapter: {m.get('name') or series_slug(url)}", chapter_runs(links)[:200], "\n".join(f"Chapter {n:g}\n{x}" for n, x in links.items()),
+                  m.get("cover"), links[min(links)]):
+            ahead[url] = [max(links), page]
+            print(f"{series_slug(url)}: Chapter {max(links):g} first on {site_name(page)}")
+
+
 def library(state, urls):
     """library.json for the LINE "list" cards: every manga with its cover, latest chapter and where its card opens.
     Covers are fetched once per series and reused; the file is rewritten only when something changed."""
@@ -2578,6 +2650,10 @@ def library(state, urls):
         twin = WEBTOON_TWINS.get(url)
         wt = twin if twin and (not ids or max(map(chapter_number, ids)) <= state.get("webtoon_newest", {}).get(twin, 0)) else page_of(state, url)
         tap = WEBTOON_APP + re.search(r"title_no=(\d+)", wt)[1] if "webtoons.com" in wt else quote(wt, safe=":/%")
+        first = state.get("ahead", {}).get(url)  # another site has a newer chapter than the usual one: that one, there
+        if first and first[0] >= newest_known(state, url) and first[0] > max(map(chapter_number, ids), default=0):
+            out.append({"url": url, "name": title or series_slug(url), "title": title, "cover": image, "latest": f"Chapter {first[0]:g}", "open": quote(first[1], safe=":/%")})
+            continue
         out.append({"url": url, "name": title or series_slug(url), "title": title, "cover": image,
                     "latest": state.get("chapter_labels", {}).get(url) or (f"Chapter {chapter_number(latest):g}" if latest else ""), "open": tap})
     if old != {m["url"]: m for m in out} or len(old) != len(out):
@@ -2638,7 +2714,7 @@ def manga(state, urls):
                 out = True
                 # a new one in the app, ahead of the manga site (one the site has came with the site's card)
                 if (tno in WEBTOON_LOCKED or tno in WEBTOON_WEEKLY) and twin in seen_app and app > seen_app[twin] \
-                        and app > max(map(chapter_number, [*found, *state.get(url, [])])):
+                        and app > max(map(chapter_number, [*found, *state.get(url, [])])) and app > state.get("ahead", {}).get(url, [0])[0]:
                     title, image = cover(twin)
                     line = f"Chapter {app:g}"
                     out = notify(f"New chapter: {title or name}", line, f"{line}\nlinewebtoon://episodeList/webtoon?titleNo={tno}", image, WEBTOON_APP + tno)
@@ -2663,6 +2739,8 @@ def manga(state, urls):
             if old:
                 print(f"{name}: {', '.join(f'Chapter {chapter_number(c):g}' for c in old)} already in WEBTOON's card, not sent again")
             new = [c for c in new if c not in old]
+        # already sent from another site that had it first (read_ahead)
+        new = [c for c in new if (real.get(c) or chapter_number(c)) + (WEBTOON_LOCKED.get(no, 0) if no else 0) > state.get("ahead", {}).get(url, [0])[0]]
         out = True
         if new:
             number = lambda c: real.get(c) or chapter_number(c)  # "ซีซั่น-1/ตอนที่-216" -> 216, WEBTOON's "EP.48" -> 47 (its title's)
@@ -2734,6 +2812,11 @@ def main():
     def run_manga():
         manga_done.append(True)
         manga(state, urls)
+        try:
+            find_others(state, urls)
+            read_ahead(state, urls)
+        except Exception as e:  # an extra: it must never stop the usual alerts
+            print(f"FAIL other manga sites: {e}", file=sys.stderr)
     youtube, later, failed = None, [], False
     try:
         youtube, later = anime(state, run_manga)  # manga between the YouTube cards and the VPN feed's wait
@@ -3092,6 +3175,29 @@ if __name__ == "__main__":
                 find_moved(st, [gone])
             manga(st, [gone])
             assert sent == ["Chapter 137", "Chapter 138"] and page_of(st, gone) == go + "grave", (sent, st)
+        # the site that's ahead: found by its address, its new chapter's card once, not again from the usual site or the next one; a series that doesn't fit is left out
+        a, sp, sl = "https://manga-lc.net/manga/some-hero-ไทย/", "https://speed-manga.net/manga/some-hero/", "https://www.slowmanga.net/manga/some-hero/"
+        st, sent, reads = {a: ["10"]}, [], {a: nums(10), sp: nums(9, 10), sl: nums(400), "https://comicgo.to/comic/some-hero": ""}
+        def round_():
+            st["others_read"] = 0
+            manga(st, [a])
+            find_others(st, [a])
+            read_ahead(st, [a])
+        with mock.patch(__name__ + ".get", lambda u: reads[u]), mock.patch(__name__ + ".cover", lambda u: (None, None)), mock.patch(__name__ + ".prefetch", lambda u: None), \
+                mock.patch(__name__ + ".notify", lambda title, msg, links, *x: sent.append((msg, x[-1])) or True), mock.patch("builtins.print"):
+            round_()
+            assert st["others"][a][1] == [sp] and not sent, (st, sent)
+            reads[sp] = nums(9, 10, 11)
+            round_()
+            round_()
+            assert sent == [("Chapter 11", "https://s.net/11")] and st["ahead"][a] == [11, sp], (sent, st)
+            reads[a] = nums(10, 11)
+            round_()
+            assert len(sent) == 1 and "11" in st[a], (sent, st)
+            reads[a] = nums(10, 11, 12)
+            reads[sp] = nums(11, 12, 500)
+            round_()
+            assert [m for m, _ in sent] == ["Chapter 11", "Chapter 12"], sent
         # a series that can't be read: said once, after a day, and again only if it came back in between
         sent, clock, page_now = [], [1e9], ["", "", "", page, "", ""]
         with mock.patch(__name__ + ".get", lambda u: page_now[0]), mock.patch(__name__ + ".cover", lambda u: (None, None)), mock.patch("builtins.print"), \
