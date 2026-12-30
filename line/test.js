@@ -61,7 +61,11 @@ const platform = (id, platform) => site({ pass: "correct horse", action: "platfo
 assert(platform(1, "Muse Thailand") && files["thai_times.txt"] === times);   // the same one: its time stays
 assert(platform(2, "Netflix") && files["thai_times.txt"] === times + "2 | Netflix | - | -\n");
 assert(platform(2, "") && files["thai_times.txt"] === times && !platform(2, "x | y") && files["thai_times.txt"] === times);
-assert(platform(1, "Disney+") && files["thai_times.txt"] === "# id | where\n1 | Disney+ | - | -\n"); delete files["thai_times.txt"];
+assert(platform(1, "Disney+") && files["thai_times.txt"] === "# id | where\n1 | Disney+ | - | -\n");
+const time = x => site({ pass: "correct horse", action: "time", id: 1, platform: "Muse Thailand", day: "Mon", time: "22:30", ...x }).ok;
+assert(time({ early: 1 }) && files["thai_times.txt"] === "# id | where\n1 | Muse Thailand | Mon | 22:30 | 1\n");
+assert(time({ day: "Tue" }) && files["thai_times.txt"] === "# id | where\n1 | Muse Thailand | Tue | 22:30\n");
+assert(!time({ time: "25:00" }) && !time({ day: "x\n2" }) && !time({ early: -1 }) && !time({ platform: "" })); delete files["thai_times.txt"];
 for (let i = 0; i < 9; i++) assert(site({ pass: "guess" + i, action: "check" }).wrong);
 assert(!site({ pass: "correct horse", action: "check" }).ok);   // 10 wrong: locked, even for the right one
 console.log("ok");

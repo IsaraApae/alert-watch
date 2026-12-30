@@ -343,9 +343,31 @@ function openPanel(show) {
     p.value = show.where || "";
     p.onchange = () => change("platform", { ...show, platform: p.value });
     rest.push(p);
+    const next = show.eps.find(e => e.at > Date.now() && e.ep % 1 === 0 && e.ep > 0);
+    if (next && PLATFORMS.includes(show.where)) rest.push(timeForm(show, next));
   }
   if (ADMIN && show.id) { const b = el("button", "quiet press", "Remove from my list"); b.type = "button"; b.onclick = () => change("remove", show); rest.push(b); }
   fillPanel(show, [show.where, nums.length ? "tap an episode to watch" : show.over ? "finished, no episode links" : "no episodes to watch yet"].filter(Boolean).join(" · "), ...rest);
+}
+
+// the next episode's time: the ones after it follow, every week
+const thaiClock = ms => new Date(ms + 7 * 3600000).toISOString().slice(0, 16);   // "2027-01-11T22:30", as the input wants it
+function slotOf(value, jp) {  // -> its weekday and time, and how many days before Japan's broadcast (jp) to count from; null: a week or more after it (less the hour thai_slot() in watch.py allows a slot before it)
+  const at = Date.parse(value + "+07:00"), early = Math.max(0, Math.ceil((jp - at) / 86400000));
+  return at - jp >= 7 * 86400000 - 3600000 ? null : { at, day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(value + "Z").getUTCDay()], time: value.slice(11, 16), early };
+}
+function timeForm(show, next) {
+  const f = el("form"), l = el("label", "meta", `Episode ${next.ep} comes out (Thai time). Later episodes follow weekly.`), i = el("input"), b = el("button", "quiet press", "Save time");
+  i.type = "datetime-local"; i.required = true; i.value = thaiClock(next.at); i.id = "when"; l.htmlFor = "when";
+  f.append(l, i, b);
+  f.onsubmit = ev => {
+    ev.preventDefault();
+    const slot = slotOf(i.value, next.jp || next.at);
+    i.setCustomValidity(slot ? "" : "That's a week or more after Japan's broadcast");
+    if (slot) change("time", { ...show, platform: show.where, slot, moved: { ep: next.ep, from: next.at, by: slot.at - next.at } }); else i.reportValidity();
+  };
+  i.oninput = () => i.setCustomValidity("");
+  return f;
 }
 
 function toast(text, undo) {
@@ -360,9 +382,9 @@ function toast(text, undo) {
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
 let CHANGES = (store("changes") || []).filter(c => Date.now() - c.at < 30 * 60000);
 let passcode = store("passcode");
-async function ask(action, id, platform) {
+async function ask(action, id, platform, slot) {
   // text/plain: a plain request, which Apps Script can answer (it can't answer the check a JSON one sends first)
-  const r = await fetch(ADMIN, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ site: 1, pass: passcode, action, id, platform }) });
+  const r = await fetch(ADMIN, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ site: 1, pass: passcode, action, id, platform, ...slot }) });
   return r.json();
 }
 const PLATFORMS = ["Netflix", "Disney+", "Bilibili", "Muse Thailand", "Ani-One Thailand"];   // as in line/Code.gs
@@ -372,12 +394,17 @@ async function change(action, show) {  // show: one, or several to remove (one U
   if (!passcode) return askPasscode(action, show);
   if (busy) return;
   if (panel.open) panel.close();   // the messages show under an open panel
-  busy = true; toast(action === "add" ? "Adding…" : action === "remove" ? "Removing…" : action === "platform" ? "Saving…" : "Undoing…");
+  busy = true; toast(action === "add" ? "Adding…" : action === "remove" ? "Removing…" : action === "platform" || action === "time" ? "Saving…" : "Undoing…");
   let a;
-  try { a = await ask(action, all.length > 1 && action === "remove" ? ids : ids[0], show.platform); } catch (e) { a = { ok: false, error: "Couldn't reach the list. Check your connection, then try again." }; }
+  try { a = await ask(action, all.length > 1 && action === "remove" ? ids : ids[0], show.platform, show.slot); } catch (e) { a = { ok: false, error: "Couldn't reach the list. Check your connection, then try again." }; }
   busy = false;
   if (a.wrong) { passcode = null; store("passcode", null); return askPasscode(action, show, a.error); }
   if (!a.ok) { toast(a.error); return; }
+  if (action === "time") {
+    CHANGES = [...CHANGES.filter(c => c.id !== show.id), { id: show.id, at: Date.now(), where: show.platform, moved: show.moved }];
+    store("changes", CHANGES); use();
+    return toast(`${name}: ${show.slot.day} ${show.slot.time}`);
+  }
   if (action === "platform") {
     const fresh = CHANGES.find(c => c.id === show.id && c.added);
     if (fresh) fresh.added.where = show.platform || null;
@@ -393,7 +420,7 @@ async function change(action, show) {  // show: one, or several to remove (one U
 }
 function askPasscode(action, show, error) {
   document.getElementById("toast").hidden = true;
-  const f = el("form"), user = el("input"), i = el("input"), b = el("button", "primary press", { add: "Add", remove: "Remove", platform: "Save" }[action] || "Undo");
+  const f = el("form"), user = el("input"), i = el("input"), b = el("button", "primary press", { add: "Add", remove: "Remove", platform: "Save", time: "Save" }[action] || "Undo");
   user.hidden = true; user.autocomplete = "username"; user.value = "Alert Watch";  // for the phone's password manager
   i.type = "password"; i.required = true; i.autocomplete = "current-password"; i.placeholder = "Passcode"; i.setAttribute("aria-label", "Passcode");
   f.append(user, i, b);
@@ -641,7 +668,12 @@ let DATED = null;   // schedule.json as it came
 function show(data) { DATED = data; use(); }
 function use() {  // the schedule, with this phone's last few minutes of adding and removing on top
   const data = DATED, gone = new Set(CHANGES.filter(c => !c.added && c.where === undefined).map(c => c.id)), put = new Map(CHANGES.filter(c => c.where !== undefined).map(c => [c.id, c.where])), known = new Set([...data.shows, ...(data.ended || [])].map(s => s.id));
-  const ready = s => ({ ...s, ...(put.has(s.id) ? { where: put.get(s.id) } : {}), eps: together(s.episodes.map(e => ({ ...e, at: e.at * 1000 }))) });
+  const moved = new Map(CHANGES.filter(c => c.moved).map(c => [c.id, c.moved]));
+  const shift = s => {  // a time just edited, until the schedule has it: its episode is then no longer at the old time
+    const m = moved.get(s.id);
+    return m && s.episodes.some(e => e.ep === m.ep && e.at * 1000 === m.from) ? s.episodes.map(e => e.at * 1000 >= m.from ? { ...e, at: e.at + m.by / 1000 } : e) : s.episodes;
+  };
+  const ready = s => ({ ...s, ...(put.has(s.id) ? { where: put.get(s.id) } : {}), eps: together(shift(s).map(e => ({ ...e, at: e.at * 1000, ...(e.jp ? { jp: e.jp * 1000 } : {}) }))) });
   const added = CHANGES.filter(c => c.added && !known.has(c.id)).map(c => ({ ...c.added, fresh: true }));
   shows = [...data.shows.filter(s => !gone.has(s.id)), ...added.filter(s => !s.over)].map(ready);
   ended = [...(data.ended || []).filter(s => !gone.has(s.id)), ...added.filter(s => s.over)].map(s => ({ ...ready(s), over: true }));

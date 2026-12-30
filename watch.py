@@ -1170,6 +1170,38 @@ def learn_release_times(shows, jp, videos, cards):
     return {aid: slot for aid, (_, slot) in best.items()}
 
 
+def moved_slots(shows, thai, jp, videos, seen, now):
+    """{AniList id: "day | HH:MM[ | days early]"} for shows with a time set in thai_times.txt whose channel has moved: its newest two
+    episodes in a row came out at the same new time (within 10 minutes), over 10 minutes off the one set. One late upload
+    changes nothing. `seen` ({id: newest upload looked at}) makes each upload count once, so a time you set after it stays."""
+    out = {}
+    for i, s in shows.items():
+        entry = thai.get(i)
+        if not s["yt"] or not entry or not entry[1] or entry[0] not in YT_CHANNELS.values():
+            continue
+        mine = [v for v in videos if v[3] == entry[0] and v[2] <= now]
+        ups = {}
+        for ep, t in jp.get(i, {}).items():
+            due = release_time(t, entry)
+            link = youtube_episode(mine, s["yt"], {ep, ep + s["offset"], ep + max(s["first"][0], 1) - 1}, due) if due <= now + 7 * 86400 else None
+            at = next((int(v[2]) // 60 * 60 for v in mine if v[1] == link), None)
+            if at:
+                ups[ep] = (at, at - due)
+        if not ups:
+            continue
+        ep = max(ups)
+        at, off = ups[ep]
+        before = seen.get(str(i))
+        seen[str(i)] = max(at, before or 0)
+        if before is None or at <= before or ep - 1 not in ups or abs(off) <= 600 or abs(off - ups[ep - 1][1]) > 600:
+            continue
+        if at - jp[i][ep] >= 7 * 86400 - 3600:  # not a slot thai_slot() can place
+            continue
+        early, t = max(0, -int((at - jp[i][ep]) // 86400)), datetime.fromtimestamp(at, THAI)
+        out[i] = f"{WEEKDAYS[t.weekday()]} | {t:%H:%M}" + (f" | {early}" if early else "")
+    return out
+
+
 def release_time(broadcast, entry):
     """When an episode comes out with Thai subs, given its Japanese broadcast and the show's thai_times entry."""
     where, day, hhmm, early = entry
@@ -1888,6 +1920,7 @@ def schedule(state=None):
         rows = []
         for ep, t in sorted(eps.items()):
             rec = state.get("first_source", {}).get(f"{i}:{ep}", {})  # the animegojo episode page, if that's where it was found first
+            japan = t
             t = release_time(t, thai[i]) if i in thai else t
             if i in thai and thai[i][0] in YT_CHANNELS.values():  # the channel's own time, once it's known, over the usual slot
                 t = rec["published"] // 60 * 60 if rec.get("published") and rec.get("first") in YT_CHANNELS.values() else youtube_time(videos, s, ep, t)
@@ -1900,7 +1933,8 @@ def schedule(state=None):
                     watch = have.get(ep + s["offset"] + shift)
                 if watch:
                     links[f"{i}:{ep}"] = watch
-                rows.append({"ep": ep + s["offset"], "at": t, **({"watch": watch} if watch and f"{i}:{ep}" in carded else {})})  # the platform is the show's own
+                rows.append({"ep": ep + s["offset"], "at": t, **({"jp": japan} if japan != t else {}),  # jp: for the site's time editor
+                             **({"watch": watch} if watch and f"{i}:{ep}" in carded else {})})  # the platform is the show's own
         for r in rows:  # a whole season out at once (Netflix) is one "EP 01-10" row on the site: its Watch opens the series
             if r.get("watch") and sum(x["at"] == r["at"] for x in rows) > 1:
                 r["watch"] = series_page(r["watch"])
@@ -1945,6 +1979,13 @@ def schedule(state=None):
     if merged != known:
         write(auto, json.dumps(merged, ensure_ascii=False, indent=1))
         print("learned Thai release times:", "; ".join(f"{shows[int(k)]['name']}: {' '.join(x for x in v if x)}" for k, v in merged.items() if known.get(k) != v))
+    path = HERE / "thai_times.txt"
+    text = path.read_text(encoding="utf-8") if tv_ok and path.exists() else ""
+    by_hand = {i: s for i, s in shows.items() if re.search(rf"(?m)^\s*{i}\s*\|", text)}
+    for i, slot in moved_slots(by_hand, thai, jp, videos, state.setdefault("slots_seen", {}), now).items():
+        text = re.sub(rf"(?m)^\s*{i}\s*\|.*$", f"{i} | {thai[i][0]} | {slot}", text)
+        write(path, text)
+        print(f"{shows[i]['name']} moved on {thai[i][0]}: now {slot}")
     path = HERE / "schedule.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     changed = (old.get("shows"), old.get("ended")) != (out, ended)
@@ -2889,6 +2930,15 @@ if __name__ == "__main__":
                                                               ("abc ตอนที่ 1 [ซับไทย]", "l", T - 2 * 86400, "Muse Thailand")],  # an early premiere: ignored
                                   [("xyz", T, "บทที่14 อัปเดตแล้ว"), ("abc", T + 3600, "บทที่1")])
         assert got == {1: ["Ani-One Thailand", "Sun", "22:00"], 2: ["Bilibili", None, None]}, got  # the earlier of two releases wins
+        W, slot = 7 * 86400, {1: ("Muse Thailand", "Sun", "22:00", 0)}  # due 30 minutes after Japan
+        up = lambda n, off: (f"abc ตอนที่ {n} [ซับไทย]", f"l{n}", T + (n - 1) * W + off, "Muse Thailand")
+        moved = lambda ups, seen, now=T + 3 * W: moved_slots({1: {"yt": "abc", "first": [1], "offset": 0}}, slot, {1: {n: T + (n - 1) * W for n in range(1, 5)}}, ups, seen, now)
+        seen = {"1": T}
+        assert moved([up(2, 5400), up(1, 5400)], seen) == {1: "Sun | 23:00"} and moved([up(2, 5400), up(1, 5400)], seen) == {}  # moved; each upload counts once
+        assert moved([up(2, 5400), up(1, 5400)], {}) == {}  # a show just added: only from its next upload on
+        assert moved([up(2, 5400), up(1, 1800)], {"1": T}) == {} and moved([up(2, 1800), up(1, 1800)], {"1": T}) == {}  # one late upload; on time
+        assert moved([up(2, -7200), up(1, -7200)], {"1": T - 86400}) == {1: "Sun | 19:30 | 1"}  # before Japan
+        assert moved([up(2, 5400), up(1, 5400)], {"1": T}, T + W) == {}  # a premiere still to come
         assert season_label({"season": "FALL", "seasonYear": 2026, "format": "TV_SHORT"}) == "Fall 2026, TV SHORT" and season_label({}) == ""
         x = ('<ProgItem><TID>8</TID><Count>15</Count><StTime>2026-10-02 00:26:00</StTime><Deleted>0</Deleted></ProgItem>'
              '<ProgItem><TID>8</TID><Count>15</Count><StTime>2026-10-02 02:00:00</StTime><Deleted>0</Deleted></ProgItem>'

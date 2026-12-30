@@ -59,8 +59,8 @@ function locked(work) {  // two quick changes must not overwrite each other's ed
   try { return work(); } finally { lock.releaseLock(); }
 }
 
-// The website's Shows tab: {site: 1, pass, action: "check", "add", "remove", "undo" or "platform", id: AniList id, or several to
-// remove, platform: one of PLATFORMS, or "" for none} -> {ok, name} or {ok: false, error}.
+// The website's Shows tab: {site: 1, pass, action: "check", "add", "remove", "undo", "platform" or "time", id: AniList id, or several to
+// remove, platform: one of PLATFORMS, or "" for none, and for "time" also day: "Mon", time: "22:30", early: days before Japan} -> {ok, name} or {ok: false, error}.
 // After 10 wrong passcodes it takes none for an hour (LINE still works), so it can't be guessed.
 function fromSite(body, props) {
   const pass = props.getProperty("SITE_PASSCODE") || "", cache = CacheService.getScriptCache();
@@ -80,6 +80,7 @@ function fromSite(body, props) {
       if (!/^\d{1,9}$/.test(id)) throw new Error("no show given");
       if (body.action === "add") return { ok: true, name: addById(id).name };
       if (body.action === "platform") return { ok: true, name: setPlatform(id, String(body.platform || "")) };
+      if (body.action === "time") return { ok: true, name: setTime(id, body) };
       if (body.action === "remove") return { ok: true, name: label(removeLine(id)) };
       throw new Error("unknown action");
     });
@@ -101,6 +102,17 @@ function setPlatform(id, platform) {
   if (platform) lines.push(`${id} | ${platform} | - | -`);
   writeFile("thai_times.txt", lines.join("\n") + "\n", f.sha, "Set platform from the website");
   return platform;
+}
+
+// The weekly day and Thai time a show comes out on its platform, in thai_times.txt
+function setTime(id, b) {
+  const early = Number(b.early || 0);
+  if (PLATFORMS.indexOf(b.platform) < 0) throw new Error("choose the platform first");
+  if (!/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/.test(b.day) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(b.time) || !(early % 1 === 0 && early >= 0 && early <= 60)) throw new Error("not a day and time");
+  const f = readFile("thai_times.txt"), line = `${id} | ${b.platform} | ${b.day} | ${b.time}${early ? " | " + early : ""}`;
+  const lines = f.text.replace(/\n+$/, "").split("\n").filter(l => l.startsWith("#") || l.split("|")[0].trim() !== id);
+  writeFile("thai_times.txt", lines.concat(line).join("\n") + "\n", f.sha, "Set release time from the website");
+  return line;
 }
 
 function handle(text) {
