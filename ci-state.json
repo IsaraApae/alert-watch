@@ -7528,7 +7528,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798640413,
+ "anime_checked": 1798640709,
  "mal_totals": {
   "63139": [
    null,
@@ -8154,6 +8154,20 @@
    [
     "https://speed-manga.net/manga/killer-peter/",
     "https://comicgo.to/comic/killer-peter"
+   ]
+  ],
+  "https://manga-lc.net/manga/the-boy-of-death/": [
+   1798640716.4954782,
+   [
+    "https://speed-manga.net/manga/the-boy-of-death/",
+    "https://comicgo.to/comic/the-boy-of-death"
+   ]
+  ],
+  "https://manga-lc.net/manga/bad-guy/": [
+   1798640719.5038981,
+   [
+    "https://speed-manga.net/manga/bad-guy/",
+    "https://comicgo.to/comic/bad-guy"
    ]
   ]
  },
