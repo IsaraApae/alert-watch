@@ -261,6 +261,7 @@ let shows = [], ended = [], episodes = [];
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const pad = n => String(n).padStart(2, "0");
+const epCount = s => s.total || s.guess;  // how many episodes to show: 12 (guess) while no count is known; whether a show is over goes by total only
 const epText = (ep, total, end) => typeof ep === "string" ? `Special · EP ${ep}`  // specials: "0", "13.5"
   : `EP ${pad(ep)}` + (end ? `-${pad(end)}` : "") + (total ? `/${pad(total)}` : "");  // end: a batch released together, "EP 01-10/10"
 // episodes of a show released at the same moment (a whole Netflix season) are one row: "EP 01-10"
@@ -328,7 +329,7 @@ function fillPanel(show, line, ...rest) {
 }
 function openPanel(show) {
   const old = show.old || {}, nums = Object.keys(old).map(Number), grid = el("div", "eps");
-  const last = Math.max(show.total || 0, ...nums, ...show.eps.map(e => e.epEnd || (typeof e.ep === "number" ? e.ep : 0)));
+  const last = Math.max(epCount(show) || 0, ...nums, ...show.eps.map(e => e.epEnd || (typeof e.ep === "number" ? e.ep : 0)));
   for (let n = show.from || 1; n <= last; n++) {  // an episode with no link (not out yet, or not found) is a plain grey number
     const e = el(old[n] ? "a" : "span", old[n] ? "press" : null, n);
     if (old[n]) { e.href = old[n]; e.target = "_blank"; e.rel = "noopener"; e.setAttribute("aria-label", `Watch episode ${n}`); }
@@ -413,7 +414,7 @@ async function change(action, show) {  // show: one, or several to remove (one U
     return toast(show.platform ? `${name}: ${show.platform}` : `${name}: no platform set`);
   }
   CHANGES = CHANGES.filter(c => !ids.includes(c.id));
-  if (action !== "undo") CHANGES.push(...all.map(s => ({ id: s.id, at: Date.now(), added: action === "add" && { id: s.id, name: s.name, cover: s.cover, total: s.total, over: s.over, added: s.over, episodes: [], old: {} } })));
+  if (action !== "undo") CHANGES.push(...all.map(s => ({ id: s.id, at: Date.now(), added: action === "add" && { id: s.id, name: s.name, cover: s.cover, total: s.total, guess: s.over ? null : 12, over: s.over, added: s.over, episodes: [], old: {} } })));
   store("changes", CHANGES);
   use();
   toast(action === "undo" ? `Undone: ${name}` : `${action === "add" ? "Added" : "Removed"}: ${name}`, action === "undo" ? null : () => change("undo", show));
@@ -442,7 +443,7 @@ function renderNext() {
   info.append(nameButton(next.show), ...(on(next.show, next) ? [el("div", "meta", on(next.show, next).slice(3))] : []));
   show.append(cover(next.show, "", true), info);
   const split = el("div", "split");
-  for (const [k, v] of [["Episode", epText(next.ep, next.show.total, next.epEnd)], [`Airs ${dateLong.format(next.at).replace(",", "")}`, hhmm.format(next.at)]]) {
+  for (const [k, v] of [["Episode", epText(next.ep, epCount(next.show), next.epEnd)], [`Airs ${dateLong.format(next.at).replace(",", "")}`, hhmm.format(next.at)]]) {
     const d = el("div"); d.append(el("span", null, k), el("b", null, v)); split.append(d);
   }
   box.append(head, show, split);
@@ -465,7 +466,7 @@ const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 function episodeRow(e, keepOlder) {
   const row = el("div", "row");
   const info = el("div", "info");
-  info.append(nameButton(e.show), el("div", "meta", epText(e.ep, e.show.total, e.epEnd) + on(e.show, e)));
+  info.append(nameButton(e.show), el("div", "meta", epText(e.ep, epCount(e.show), e.epEnd) + on(e.show, e)));
   const side = el("div", "side");
   const u = el("div", "until" + (e.at <= Date.now() ? " aired" : ""), until(e.at)); u.dataset.at = e.at;
   side.append(el("div", "time", hhmm.format(e.at)), u);
@@ -517,7 +518,7 @@ function renderTimetable() {  // timetable view: each show under the weekday it 
     const rows = slots[day].sort((a, b) => hhmm.format(a.next.at).localeCompare(hhmm.format(b.next.at))).map(({ s, next }) => {
       const row = el("div", "row");
       const info = el("div", "info");
-      info.append(nameButton(s), el("div", "meta", `Next ${epText(next.ep, s.total, next.epEnd)} · ${dayDate.format(next.at)}${on(s, next)}`));
+      info.append(nameButton(s), el("div", "meta", `Next ${epText(next.ep, epCount(s), next.epEnd)} · ${dayDate.format(next.at)}${on(s, next)}`));
       const side = el("div", "side");
       const u = el("div", "until", until(next.at)); u.dataset.at = next.at;
       side.append(el("div", "time", hhmm.format(next.at)), u);
@@ -576,8 +577,8 @@ function renderShows() {  // shows view: what the search found, then every show 
     group(box, "Add", false, rows, found.text);
     box.querySelector(".label span")?.replaceChildren("from AniList");
   }
-  const by = (a, b) => a.name.localeCompare(b.name), newest = s => Math.max(0, ...Object.keys(s.old || {}).map(Number), ...s.eps.filter(e => e.at <= Date.now()).map(e => e.epEnd || e.ep).filter(n => typeof n === "number" && n <= s.total));  // out once its time comes; its link can follow later
-  const line = s => (newest(s) ? epText(newest(s), s.total) : s.over && !s.fresh ? (s.total > 1 ? `${s.total} episodes` : "Finished") : s.fresh ? "Added, its episodes show up within 10 minutes" : "No episodes yet") + on(s);
+  const by = (a, b) => a.name.localeCompare(b.name), newest = s => Math.max(0, ...Object.keys(s.old || {}).map(Number), ...s.eps.filter(e => e.at <= Date.now()).map(e => e.epEnd || e.ep).filter(n => typeof n === "number" && n <= epCount(s)));  // out once its time comes; its link can follow later
+  const line = s => (newest(s) ? epText(newest(s), epCount(s)) : s.over && !s.fresh ? (s.total > 1 ? `${s.total} episodes` : "Finished") : s.fresh ? "Added, its episodes show up within 10 minutes" : "No episodes yet") + on(s);
   const rows = list => [...list].sort(by).map(s => picked ? pickRow(s, line(s)) : plainRow(s, line(s), CHEVRON));
   const link = (text, act) => { const b = el("button", "chip press", text); b.type = "button"; b.onclick = () => { act(); renderShows(); }; return b; };
   const side = n => { const l = box.querySelectorAll(".label")[n]; return l.querySelector("span") || l; };

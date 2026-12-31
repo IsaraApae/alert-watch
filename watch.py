@@ -1880,6 +1880,17 @@ def episode_total(m, state):
     return n
 
 
+def shown_total(total, i, s, ep, m, state):
+    """The episode count to show, on the show's own numbering: the real one, else 12 (the usual season) for a series still to
+    end, until an episode past 12 is out or scheduled; then none. Only ever shown: a show is never over because of the 12."""
+    saved = state.get("anilist_media", {}).get(str(i)) or m
+    eps = [ep, *(int(k.split(":")[1]) for k in state.get("tv_times", {}) if k.startswith(f"{i}:")),
+           *(n["episode"] for n in (saved.get("airingSchedule") or {}).get("nodes", []))]
+    if not total and max(eps) <= 12 and saved.get("status") != "FINISHED" and saved.get("format") in (None, "TV", "TV_SHORT", "ONA"):
+        total = 12
+    return total and total + s["offset"]
+
+
 def season_label(m):
     """AniList media -> "Fall 2026, TV"."""
     parts = [f"{m['season'].title()} {m['seasonYear']}" if m.get("season") and m.get("seasonYear") else "", (m.get("format") or "").replace("_", " ")]
@@ -2083,7 +2094,7 @@ def schedule(state=None):
             old = {**have, **old}
         waiting = not added and total and old and str(total + s["offset"]) not in old
         (ended if m.get("status") == "FINISHED" and not rows and not waiting else out).append({"id": i, "name": s["name"], "label": season_label(m), "cover": (m.get("coverImage") or {}).get("large"),
-                    "total": total and total + s["offset"], "where": thai[i][0] if i in thai else None,
+                    "total": total and total + s["offset"], **({"guess": guess} if not total and (guess := shown_total(total, i, s, max(jp[i], default=0), m, state)) else {}), "where": thai[i][0] if i in thai else None,
                     "episodes": rows, "old": dict(sorted(old.items(), key=lambda x: int(x[0]))), **({"from": s["offset"] + 1} if s["offset"] and "1" not in old else {}), **({"added": True} if added else {})})
     for k in list(links)[:-600]:
         del links[k]
@@ -2313,7 +2324,7 @@ def anime(state, meanwhile=lambda: None):
                     later[f"{i}:{ep}"] = (v[2], v[3])
                     continue  # a premiere that hasn't started (Ani-One, 3 Nov 2026: 22:40, not 22:30): the card comes when it's scheduled to play
                 # the time it came out: the video's start when that's later than the slot (a later premiere or upload)
-                line = episode_line(ep + s["offset"], total and total + s["offset"], max(t, v[2]) if v else t, thai[i][0] if i in thai else None)
+                line = episode_line(ep + s["offset"], shown_total(total, i, s, ep, m, state), max(t, v[2]) if v else t, thai[i][0] if i in thai else None)
                 if not notify(f"New episode: {s['name']}{label}", line, line + (f"\n{yt}" if yt else ""), (m.get("coverImage") or {}).get("large"), yt and in_brave(yt)):
                     continue  # LINE didn't take it: left unrecorded, so the next check sends it
                 if not yt and s["yt"]:  # the video may still come later: send a "Watch now" card then
@@ -2480,7 +2491,7 @@ def anime(state, meanwhile=lambda: None):
         if not batch:
             continue
         total = episode_total(m, state)
-        tot = f"{total + s['offset']:02d}" if total else "?"
+        tot = f"{shown:02d}" if (shown := shown_total(total, i, s, batch[-1], m, state)) else "?"
         a, b = batch[0] + s["offset"], batch[-1] + s["offset"]
         link = on_site[batch[0]][0] if len(batch) == 1 else series_page(on_site[batch[0]][0])  # several at once: the series
         # when it aired on its platform (Japanese TV if none is set), not when the site posted it
@@ -3203,6 +3214,9 @@ if __name__ == "__main__":
         assert episode_total({"episodes": None, "idMal": 1}, {"mal_totals": {"1": [12, time.time()]}}) == 12  # AniList has none: MAL's
         assert episode_total({"episodes": 13, "idMal": 1}, {"mal_totals": {"1": [12, time.time()]}}) == 13  # AniList's wins
         assert episode_total({"episodes": None, "idMal": 1}, {"mal_totals": {"1": [None, time.time()]}}) is None  # neither: blank
+        guess = lambda ep, m={}, tv={}, total=None, off=0: shown_total(total, 1, {"offset": off}, ep, {"format": "TV", **m}, {"tv_times": tv})
+        assert guess(1) == 12 and guess(1, off=12) == 24 and guess(1, total=24) == 24 and guess(12, tv={"1:12": 0, "11:13": 0}) == 12  # no count: 12
+        assert guess(13) is None and guess(8, tv={"1:13": 0}) is None and guess(1, {"format": "MOVIE"}) is None and guess(1, {"status": "FINISHED"}) is None  # not when it can't be
         assert [webtoon_ep(t) for t in ("S2 Ep.12", "[Season 2] Ep.163", "Season 2 Ep.130 สไลด์เดอร์ (3)", "SS2 Ep.10 มังกร", "Ep.215", "Ep.90 ตัวตน (จบซีซัน 1)", "ประกาศ")] == [(2, 12), (2, 163), (2, 130), (2, 10), (1, 215), (1, 90), None]
         assert [chapter_number(c) for c in ("ซีซั่น-1/ตอนที่-226", "ซีซั่น-1/ตอนที่-9_1", "112 (จบซีซั่น 1)", "EP.45")] == [226, 9.1, 112, 45]
         assert "/2025/alpine/jacdoo01/" in f1_photo({"full_name": "Jack DOOHAN", "team_name": "Alpine", "year": 2024}, 96)  # no 2024 photo
