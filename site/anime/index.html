@@ -335,7 +335,7 @@ function openPanel(show) {
     grid.append(e);
   }
   const rest = last ? [grid] : [];
-  if (ADMIN && show.id) {   // the platform: the phone's own list of choices, on a button
+  if (ADMIN && show.id && VIEW === "shows") {   // only on Shows: the platform (the phone's own list of choices, on a button) and the time
     const p = el("select", "quiet press"), add = (text, value) => { const o = el("option", null, text); o.value = value; p.append(o); };
     p.setAttribute("aria-label", "Platform");
     add(show.where ? "No platform (find it automatically)" : "＋ Add platform", "");
