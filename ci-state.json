@@ -1406,6 +1406,13 @@
   "ch-135",
   "ch-136",
   "ch-137",
+  "ch-138",
+  "ch-139",
+  "ch-140",
+  "ch-141",
+  "ch-142",
+  "ch-143",
+  "ch-144",
   "ch-34",
   "ch-35",
   "ch-36",
@@ -7533,7 +7540,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798727109,
+ "anime_checked": 1798727416,
  "mal_totals": {
   "63139": [
    null,
@@ -8132,14 +8139,14 @@
    []
   ],
   "https://manga-lc.net/manga/what-a-bountiful-harvest-demon-lord-วิถีชาวนาของราชาปี/": [
-   1798640420.3847055,
+   1798727422.6331975,
    [
     "https://speed-manga.net/manga/what-a-bountiful-harvest-demon-lord/",
     "https://comicgo.to/comic/what-a-bountiful-harvest-demon-lord"
    ]
   ],
   "https://manga-lc.net/manga/killer-peter-นักฆ่าย้อนวัย/": [
-   1798640423.0762935,
+   1798727424.9557238,
    [
     "https://speed-manga.net/manga/killer-peter/",
     "https://comicgo.to/comic/killer-peter"
@@ -8235,7 +8242,7 @@
  },
  "ahead": {},
  "others_read": 1798726824.1946948,
- "posts_read": 1798723834,
+ "posts_read": 1798727425,
  "slots_announced": {
   "169579": "Wed 20:30",
   "189323": "Sun 15:30",
