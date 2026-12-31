@@ -1208,6 +1208,122 @@ def moved_slots(shows, thai, jp, videos, seen, now):
     return out
 
 
+FULL_MONTHS = "มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม".split()
+THAI_DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์", "เสาร์", "อาทิตย์"]
+
+
+def post_slots(text, now):
+    """[(show's name, weekday, "HH:MM", premiere "YYYY-MM-DD" or None)] announced in a Muse or Ani-One community post, never a dub's:
+    "อนิเมะ【วิวาห์แต้มพิษ ซีซั่น 2】 / อัปโหลดวันอังคารที่ 5 มกราคม 2027 เวลา 21:30" (Muse; a season's list has many), or
+    "HISTORIE / เริ่มตอนแรก 3 มกราคม 2027 ตอนใหม่ออกอากาศทุกวันอาทิตย์ เวลา 20:00 น." (Ani-One)."""
+    out, name, bracketed, dub, date = [], [], False, False, None
+    for line in (x.strip() for x in text.split("\n")):
+        if not line or line.startswith("#") or "://" in line:
+            continue
+        if (title := re.findall(r"【([^】]*)】", line)) and "ประกาศ" not in title[-1]:
+            name, bracketed, dub, date = [title[-1].strip()], True, False, None
+        if "พากย์ไทย" in line:
+            dub = "ซับไทย" not in line
+        elif "ซับไทย" in line:
+            dub = False
+        if re.search("เริ่ม|อัปโหลด|ออกอากาศวันที่", line) and (d := re.search(rf"(\d{{1,2}})\s*({'|'.join(FULL_MONTHS)})(?:\s*(\d{{4}}))?", line)):
+            month, today = FULL_MONTHS.index(d[2]) + 1, datetime.fromtimestamp(now, THAI)
+            year = int(d[3]) if d[3] else today.year + (month < today.month - 6) - (month > today.month + 6)
+            try:
+                date = datetime(year - 543 if year > 2400 else year, month, int(d[1]), tzinfo=THAI)
+            except ValueError:
+                date = None
+        # the last one on the line: "เริ่มตอนแรก 6 มกราคม 2027 เวลา 21:00 ตอนใหม่ออกอากาศทุกวันพุธ เวลา 21:30 น." is Wed 21:30
+        slots = re.findall(rf"วัน({'|'.join(THAI_DAYS)})(?:(?!วัน(?:{'|'.join(THAI_DAYS)})).)*?เวลา\s*(\d{{1,2}})[:.]([0-5]\d)", line)
+        if slots and int(slots[-1][1]) <= 24:
+            day, h, m = slots[-1]
+            late = int(h) == 24  # "ทุกวันพฤหัสบดี เวลา 24:00 น." is Friday 00:00
+            if name and not dub:
+                when = date and date + timedelta(days=late)
+                out.append((" ".join(name)[:300], WEEKDAYS[(THAI_DAYS.index(day) + late) % 7], f"{int(h) % 24:02d}:{m}", when and f"{when:%Y-%m-%d}"))
+        elif not bracketed and len(line) <= 160:
+            name.append(line)
+    return out
+
+
+def read_posts(now):
+    """Every slot Muse and Ani-One announced lately, newest first, from thai_posts.json with the channels' newest posts added
+    (about 10 each). A premiere's is kept 90 days, for shows added after its post; a weekly reminder's 3 days."""
+    path = HERE / "thai_posts.json"
+    known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    out = known
+    for cid, where in YT_CHANNELS.items():
+        try:
+            page = re.search(r"ytInitialData = (\{.*?\});</script>", get(f"https://www.youtube.com/channel/{cid}/posts"), re.S)
+            posts = community_posts(json.loads(page[1])) if page else []
+            if not posts:
+                raise ValueError("no posts on the page")
+        except Exception as e:
+            print(f"FAIL {where} posts: {e}", file=sys.stderr)
+            continue
+        out = add_posts(out, where, posts, now)
+    out = [r for r in out if now - r["seen"] < (90 if r["date"] else 3) * 86400]
+    if out != known:
+        write(path, json.dumps(out, ensure_ascii=False, indent=1))
+    return out
+
+
+def community_posts(o):
+    """[(id, text)] of the community posts in a YouTube page's data, newest first."""
+    if isinstance(o, list):
+        return [p for x in o for p in community_posts(x)]
+    if not isinstance(o, dict):
+        return []
+    if p := o.get("backstagePostRenderer"):
+        return [(p["postId"], "".join(r.get("text", "") for r in p.get("contentText", {}).get("runs", [])))]
+    return [p for x in o.values() for p in community_posts(x)]
+
+
+def add_posts(known, where, posts, now):
+    """`known` with the slots of posts not in it yet; one that says the same as an earlier post takes its place."""
+    out, have = list(known), {r["post"] for r in known}
+    for n, (pid, text) in enumerate(posts):
+        for name, day, hhmm, date in post_slots(text, now) if pid not in have else ():
+            row = {"post": pid, "where": where, "name": name, "day": day, "time": hhmm, "date": date, "seen": now - n}
+            same = [r for r in out if all(r[k] == row[k] for k in ("where", "name", "day", "time", "date"))]
+            if any(r["seen"] > row["seen"] for r in same):
+                continue
+            out = [r for r in out if r not in same] + [row]
+    return sorted(out, key=lambda r: -r["seen"])
+
+
+def announced_slots(shows, thai, jp, posts, done, now):
+    """{AniList id: "platform | day | HH:MM[ | days early]"} for shows whose newest announcement isn't in thai_times yet. A time
+    already set stays until the channel announces another: `done` ({id: "day HH:MM"}) holds the announcement last dealt with.
+    A premiere's date must fit this season's; a post without one counts only once the show is on (it could be an older season's)."""
+    out = {}
+    for i, s in shows.items():
+        entry, eps = thai.get(i), jp.get(i) or {}
+        first = eps.get(1)
+        for p in posts if s["yt"] and eps else ():
+            if entry and entry[0] != p["where"] or not re.search(s["yt"], p["name"].lower()):
+                continue
+            day, hhmm, early = p["day"], p["time"], entry[3] if entry else 0
+            if p["date"]:
+                at = datetime.fromisoformat(f"{p['date']}T{hhmm}:00+07:00").timestamp()
+                if not first or not -21 * 86400 <= at - first < 7 * 86400 - 3600:
+                    continue
+                early = max(0, -int((at - first) // 86400))
+                if abs(release_time(first, (p["where"], day, hhmm, early)) - at) > 60:  # episode 1 out on another day than the rest
+                    continue
+            else:
+                aired = max((t for t in eps.values() if t <= now), default=None)
+                if not aired or not (entry and entry[1]) and thai_slot(aired, day, hhmm) - aired > 5 * 86400:  # likely before Japan: learned from the uploads
+                    continue
+            key = f"{day} {hhmm}"
+            if entry and entry[1:] == (day, hhmm, early) or entry and entry[1] and str(i) not in done:
+                done[str(i)] = key
+            elif done.get(str(i)) != key or entry and entry[1:3] == (day, hhmm):
+                out[i] = f"{p['where']} | {day} | {hhmm}" + (f" | {early}" if early else "")
+            break
+    return out
+
+
 def release_time(broadcast, entry):
     """When an episode comes out with Thai subs, given its Japanese broadcast and the show's thai_times entry."""
     where, day, hhmm, early = entry
@@ -1992,6 +2108,13 @@ def schedule(state=None):
         text = re.sub(rf"(?m)^\s*{i}\s*\|.*$", f"{i} | {thai[i][0]} | {slot}", text)
         write(path, text)
         print(f"{shows[i]['name']} moved on {thai[i][0]}: now {slot}")
+    if tv_ok and path.exists() and now - state.get("posts_read", 0) >= 3600 - 60:  # about once an hour: each page is over 1 MB
+        state["posts_read"] = now
+        text = path.read_text(encoding="utf-8")
+        for i, line in announced_slots(shows, thai_times(), jp, read_posts(now), state.setdefault("slots_announced", {}), now).items():
+            text = re.sub(rf"(?m)^\s*{i}\s*\|.*\n?", "", text).rstrip("\n") + f"\n{i} | {line}\n"
+            write(path, text)
+            print(f"{shows[i]['name']}: announced on {line}")
     path = HERE / "schedule.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     changed = (old.get("shows"), old.get("ended")) != (out, ended)
@@ -3052,6 +3175,27 @@ if __name__ == "__main__":
         assert moved([up(2, 5400), up(1, 1800)], {"1": T}) == {} and moved([up(2, 1800), up(1, 1800)], {"1": T}) == {}  # one late upload; on time
         assert moved([up(2, -7200), up(1, -7200)], {"1": T - 86400}) == {1: "Sun | 19:30 | 1"}  # before Japan
         assert moved([up(2, 5400), up(1, 5400)], {"1": T}, T + W) == {}  # a premiere still to come
+        # the channels' announcement posts: Muse's list, a dub's time, Ani-One's premiere, 24:00, a first episode at another time
+        D31 = datetime(2026, 12, 31, 12, tzinfo=THAI).timestamp()
+        assert post_slots("อนิเมะ【วิวาห์ ซีซั่น 2】\n🕒 เรื่องนี้จะอัปโหลดวันอังคารที่ 5 มกราคม 2027 เวลา 21:30\n.\nอนิเมะ【สุดเห่ย】\n🕒 เรื่องนี้จะอัปโหลดวันพฤหัสที่ 7 มกราคม เวลา 23:00", D31) == [
+            ("วิวาห์ ซีซั่น 2", "Tue", "21:30", "2027-01-05"), ("สุดเห่ย", "Thu", "23:00", "2027-01-07")]
+        assert post_slots("อนิเมะ【 เกราะหนัก 】\n- ซับไทย -\n🕒 ทุกวันพฤหัส  เวลา 22:00\n- พากย์ไทย -\n🕒 ทุกวันศุกร์  เวลา 20:00", D31) == [("เกราะหนัก", "Thu", "22:00", None)]
+        assert post_slots("🎉พากย์ไทย\nMage\n📅 พากย์ไทยตอนใหม่ ออกอากาศทุกวันศุกร์ เวลา 19:00 น.", D31) == []
+        assert post_slots("Iceblade\n📅 ตอนใหม่ออกอากาศทุกวันพฤหัสบดี เวลา 24:00 น.", D31) == [("Iceblade", "Fri", "00:00", None)]
+        assert post_slots("Mind\n📅 เริ่มตอนแรก 6 มกราคม 2027 เวลา 21:00 ตอนใหม่ออกอากาศทุกวันพุธ เวลา 21:30 น.", D31) == [("Mind", "Wed", "21:30", "2027-01-06")]
+        fool = add_posts([], "Ani-One Thailand", [("p", "Fool\n📅 เริ่มตอนแรก 3 มกราคม 2027 ตอนใหม่ออกอากาศทุกวันอาทิตย์ เวลา 20:00 น.")], D31)
+        assert add_posts(fool, "Ani-One Thailand", [("p", "Fool\n📅 ทุกวันพุธ เวลา 20:00 น.")], D31 + 9) == fool  # a post counts once
+        J = datetime(2027, 1, 9, 20, 0, tzinfo=THAI).timestamp()
+        told = lambda entry, done, first=J, posts=fool: announced_slots({1: {"yt": "fool"}}, {1: entry} if entry else {}, {1: {1: first, 2: first + W}}, posts, done, D31)
+        want = {1: "Ani-One Thailand | Sun | 20:00 | 6"}
+        assert told(None, {}) == want and told(("Ani-One Thailand", None, None, 0), {}) == want  # nothing set, or the platform only
+        done = {}
+        assert told(("Ani-One Thailand", "Sun", "20:00", 6), done) == {} and done == {"1": "Sun 20:00"}  # in place
+        assert told(("Ani-One Thailand", "Mon", "21:00", 0), done) == {} and told(("Ani-One Thailand", "Mon", "21:00", 0), {}) == {}  # a time set by hand stays
+        assert told(("Ani-One Thailand", "Mon", "21:00", 0), {"1": "Mon 21:00"}) == want  # until another one is announced
+        assert told(("Netflix", None, None, 0), {}) == {} and told(None, {}, J + 90 * 86400) == {}  # another platform; another season
+        weekly = [{**fool[0], "date": None}]
+        assert told(None, {}, posts=weekly) == {} and told(None, {}, D31 - 4 * 86400, weekly) == {1: "Ani-One Thailand | Sun | 20:00"}  # no date: only once it's on
         assert season_label({"season": "FALL", "seasonYear": 2026, "format": "TV_SHORT"}) == "Fall 2026, TV SHORT" and season_label({}) == ""
         x = ('<ProgItem><TID>8</TID><Count>15</Count><StTime>2026-10-02 00:26:00</StTime><Deleted>0</Deleted></ProgItem>'
              '<ProgItem><TID>8</TID><Count>15</Count><StTime>2026-10-02 02:00:00</StTime><Deleted>0</Deleted></ProgItem>'

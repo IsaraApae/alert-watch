@@ -4,7 +4,7 @@ name: ci
 # only is skipped anyway.
 on:
   push:
-    paths-ignore: [ci-state.json, schedule.json, library.json, thai_times_auto.json, vpn_last.ovpn]
+    paths-ignore: [ci-state.json, schedule.json, library.json, thai_times_auto.json, thai_posts.json, vpn_last.ovpn]
   pull_request:
   workflow_dispatch:
 permissions:
