@@ -7545,7 +7545,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798737911,
+ "anime_checked": 1798738224,
  "mal_totals": {
   "63139": [
    null,
@@ -8056,7 +8056,10 @@
   "210482": 1798042516,
   "211778": 1798042516
  },
- "unread": {},
+ "unread": {
+  "https://manga-lc.net/manga/reincarnated-as-a-new-employee/": 1798738225.595228,
+  "https://speed-manga.net/manga/investors-who-see-the-future/": 1798738226.2338347
+ },
  "moved": {
   "https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
   "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
@@ -8074,7 +8077,7 @@
   "https://manga-lc.net/manga/solo-leveling-ragnarok/": "https://comicgo.to/comic/solo-leveling-ragnarok",
   "https://manga-lc.net/manga/reality-quest/": "https://comicgo.to/comic/reality-quest"
  },
- "moved_checked": 1798651512.5754743,
+ "moved_checked": 1798738222.9528167,
  "added_over": [],
  "finished_links": {},
  "slots_seen": {
@@ -8248,7 +8251,7 @@
  },
  "ahead": {},
  "others_read": 1798737624.7685895,
- "posts_read": 1798734636,
+ "posts_read": 1798738226,
  "slots_announced": {
   "169579": "Wed 20:30",
   "189323": "Sun 15:30",
