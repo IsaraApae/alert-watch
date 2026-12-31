@@ -1881,8 +1881,8 @@ def episode_total(m, state):
 
 
 def shown_total(total, i, s, ep, m, state):
-    """The episode count to show, on the show's own numbering: the real one, else 12 (the usual season) for a series still to
-    end, until an episode past 12 is out or scheduled; then none. Only ever shown: a show is never over because of the 12."""
+    """How many episode numbers a show's panel on the site has, on the show's own numbering: the real one, else 12 (the usual season) for a series still to
+    end, until an episode past 12 is out or scheduled; then none. Only for the panel: never written as "/12", and a show is never over because of it."""
     saved = state.get("anilist_media", {}).get(str(i)) or m
     eps = [ep, *(int(k.split(":")[1]) for k in state.get("tv_times", {}) if k.startswith(f"{i}:")),
            *(n["episode"] for n in (saved.get("airingSchedule") or {}).get("nodes", []))]
@@ -2324,7 +2324,7 @@ def anime(state, meanwhile=lambda: None):
                     later[f"{i}:{ep}"] = (v[2], v[3])
                     continue  # a premiere that hasn't started (Ani-One, 3 Nov 2026: 22:40, not 22:30): the card comes when it's scheduled to play
                 # the time it came out: the video's start when that's later than the slot (a later premiere or upload)
-                line = episode_line(ep + s["offset"], shown_total(total, i, s, ep, m, state), max(t, v[2]) if v else t, thai[i][0] if i in thai else None)
+                line = episode_line(ep + s["offset"], total and total + s["offset"], max(t, v[2]) if v else t, thai[i][0] if i in thai else None)
                 if not notify(f"New episode: {s['name']}{label}", line, line + (f"\n{yt}" if yt else ""), (m.get("coverImage") or {}).get("large"), yt and in_brave(yt)):
                     continue  # LINE didn't take it: left unrecorded, so the next check sends it
                 if not yt and s["yt"]:  # the video may still come later: send a "Watch now" card then
@@ -2491,7 +2491,7 @@ def anime(state, meanwhile=lambda: None):
         if not batch:
             continue
         total = episode_total(m, state)
-        tot = f"{shown:02d}" if (shown := shown_total(total, i, s, batch[-1], m, state)) else "?"
+        tot = f"{total + s['offset']:02d}" if total else "?"
         a, b = batch[0] + s["offset"], batch[-1] + s["offset"]
         link = on_site[batch[0]][0] if len(batch) == 1 else series_page(on_site[batch[0]][0])  # several at once: the series
         # when it aired on its platform (Japanese TV if none is set), not when the site posted it
