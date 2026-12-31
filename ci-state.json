@@ -7548,7 +7548,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798744512,
+ "anime_checked": 1798744815,
  "mal_totals": {
   "63139": [
    null,
@@ -7622,7 +7622,8 @@
   "6843": {},
   "6553": {},
   "6865": {},
-  "6957": {}
+  "6957": {},
+  "11131": {}
  },
  "webtoon_newest": {
   "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861": 219,
@@ -7666,7 +7667,8 @@
   "https://www.webtoons.com/th/action/kenka-revenge/list?title_no=6843": "Chapter 73",
   "https://www.webtoons.com/th/romance/the-mafia-nanny/list?title_no=6553": "Chapter 63",
   "https://www.webtoons.com/th/action/dead-mansion/list?title_no=6865": "Chapter 51",
-  "https://www.webtoons.com/th/fantasy/my-virtual-god-is-a-teenage-girl/list?title_no=6957": "Chapter 59"
+  "https://www.webtoons.com/th/fantasy/my-virtual-god-is-a-teenage-girl/list?title_no=6957": "Chapter 59",
+  "https://m.webtoons.com/th/romance/serims-ironclad-rule/list?title_no=11131": "Chapter 18"
  },
  "https://manga-lc.net/manga/the-money-keeps-piling-up-even-if-i-spend-it-ยิ่งใช้เงินทำไมมั/": [
   "ch-1",
@@ -8250,10 +8252,14 @@
   "https://www.webtoons.com/th/fantasy/my-virtual-god-is-a-teenage-girl/list?title_no=6957": [
    1798729829.2324438,
    []
+  ],
+  "https://m.webtoons.com/th/romance/serims-ironclad-rule/list?title_no=11131": [
+   1798744820.0147948,
+   []
   ]
  },
  "ahead": {},
- "others_read": 1798743913.2498734,
+ "others_read": 1798744820.0148034,
  "posts_read": 1798741820,
  "slots_announced": {
   "169579": "Wed 20:30",
@@ -8264,5 +8270,25 @@
   "207251": "Mon 23:30",
   "183960": "Thu 23:00",
   "207328": "Sun 20:00"
- }
+ },
+ "https://m.webtoons.com/th/romance/serims-ironclad-rule/list?title_no=11131": [
+  "EP.1",
+  "EP.10",
+  "EP.11",
+  "EP.12",
+  "EP.13",
+  "EP.14",
+  "EP.15",
+  "EP.16",
+  "EP.17",
+  "EP.18",
+  "EP.2",
+  "EP.3",
+  "EP.4",
+  "EP.5",
+  "EP.6",
+  "EP.7",
+  "EP.8",
+  "EP.9"
+ ]
 }
