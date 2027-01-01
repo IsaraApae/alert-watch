@@ -136,7 +136,7 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
 /* choosing several shows to remove: a tick on each cover, and X and Remove in the menu's place */
 .seasons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .seasons[hidden] { display: none; }
-.seasons .chip { margin: 0; padding: 0 4px; min-height: 40px; min-width: 0; text-align: center; text-align-last: center; appearance: none; -webkit-appearance: none; }
+.seasons .chip { margin: 0; padding: 0 4px; min-height: 40px; min-width: 0; text-align: center; }
 .seasons .chip[aria-pressed="true"] { background: var(--accent); color: var(--card); }
 .label:has(.chip) { margin-bottom: 3px; }
 .chip { border: 0; cursor: pointer; min-height: 32px; margin: -9px 0 -9px 10px; padding: 0 13px; border-radius: 999px; background: var(--tint); color: var(--accent); font: 600 14px var(--font); }
@@ -178,10 +178,31 @@ dialog h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
 .eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
 .eps > * { min-height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--fill); color: var(--text-2); text-decoration: none; font-variant-numeric: tabular-nums; }
 .eps a { background: var(--tint); color: var(--accent); font-weight: 600; }
-select.quiet { appearance: none; -webkit-appearance: none; width: 100%; padding: 0 20px; text-align: center; text-align-last: center; }
 .quiet { border: 0; cursor: pointer; min-height: 44px; border-radius: 999px; background: var(--fill); color: var(--accent); font: 600 16px var(--font); }
 dialog form { display: grid; gap: 10px; }
 dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--fill); padding: 0 14px; }
+/* the sheet over it: a list of choices, or a day and a time (as in ป้าคีน), in place of the phone's own pickers */
+.choices { display: grid; gap: 6px; max-height: 58dvh; overflow-y: auto; overscroll-behavior: contain; }
+.choices.grid { grid-template-columns: repeat(4, 1fr); }
+.choices button { border: 0; cursor: pointer; flex: none; min-height: 46px; padding: 0 16px; border-radius: 14px; background: var(--fill); color: var(--text); font: 16px var(--font); font-variant-numeric: tabular-nums; }
+.choices button:focus-visible { outline-offset: -2px; }
+.choices button[aria-pressed="true"] { background: var(--tint); color: var(--accent); font-weight: 600; }
+.month { display: flex; align-items: center; justify-content: space-between; }
+.month .round { background: var(--fill); box-shadow: none; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; text-align: center; }
+.cal span { font-size: 12px; color: var(--text-2); padding: 2px 0 4px; }
+.cal button { border: 0; cursor: pointer; width: 42px; height: 42px; margin: auto; padding: 0; border-radius: 50%; background: none; color: var(--text); font: 16px var(--font); font-variant-numeric: tabular-nums; }
+.cal button.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cal button[aria-pressed="true"] { background: #C24A44; color: #fff; font-weight: 600; }
+.wheel { position: relative; display: flex; justify-content: center; align-items: center; gap: 4px; height: 132px; }
+.wheel::before { content: ""; position: absolute; inset: 44px 0; border-radius: 14px; background: var(--fill); }
+.wheel .col { position: relative; width: 88px; height: 100%; padding: 44px 0; overflow-y: scroll; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; border-radius: 14px; }
+.wheel .col::-webkit-scrollbar { display: none; }
+.wheel .col div { height: 44px; line-height: 44px; text-align: center; scroll-snap-align: center; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--text-2); cursor: pointer; }
+.wheel .col div.on { color: var(--text); font-weight: 600; }
+.wheel b { position: relative; font-size: 22px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wrong { margin: 0; font-size: 14px; color: var(--accent); }
 .toast { position: fixed; z-index: 4; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); width: max-content; max-width: calc(100% - 32px);
   display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; min-height: 48px; border-radius: 24px; background: var(--menu); border: .5px solid var(--menu-edge); box-shadow: var(--menu-shadow); font-size: 15px; }
 .toast:not(:has(button)) { padding-right: 18px; }
@@ -229,7 +250,7 @@ dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radiu
 
   <label class="search" id="find" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input type="search" id="q" placeholder="Search anime to add" aria-label="Search anime to add" autocomplete="off" enterkeyhint="search"></label>
-  <div class="seasons" id="seasons" role="group" aria-label="Anime of a season" hidden><select id="year" class="chip" aria-label="Year"></select></div>
+  <div class="seasons" id="seasons" role="group" aria-label="Anime of a season" hidden><button type="button" id="year" class="chip press" aria-haspopup="dialog"></button></div>
 
   <section id="week" aria-label="Schedule"></section>
 </main>
@@ -243,6 +264,7 @@ dialog input { min-height: 48px; border: 1px solid var(--hairline); border-radiu
   <a href="?v=shows" class="press" data-view="shows"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Shows</span></a>
 </nav></div>
 <dialog id="panel" aria-labelledby="panel-name"></dialog>
+<dialog id="sheet"></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -336,13 +358,14 @@ function openPanel(show) {
     grid.append(e);
   }
   const rest = last ? [grid] : [];
-  if (ADMIN && show.id && VIEW === "shows") {   // only on Shows: the platform (the phone's own list of choices, on a button) and the time
-    const p = el("select", "quiet press"), add = (text, value) => { const o = el("option", null, text); o.value = value; p.append(o); };
-    p.setAttribute("aria-label", "Platform");
-    add(show.where ? "No platform (find it automatically)" : "＋ Add platform", "");
-    [...new Set([...PLATFORMS, ...(show.where ? [show.where] : [])])].forEach(x => add(x, x));
-    p.value = show.where || "";
-    p.onchange = () => change("platform", { ...show, platform: p.value });
+  if (ADMIN && show.id && VIEW === "shows") {   // only on Shows: the platform and the time
+    const p = el("button", "quiet press", show.where || "＋ Add platform"); p.type = "button";
+    p.setAttribute("aria-haspopup", "dialog"); if (show.where) p.setAttribute("aria-label", `Platform: ${show.where}`);
+    p.onclick = async () => {
+      const all = [...new Set([...PLATFORMS, ...(show.where ? [show.where] : [])])].map(x => [x, x]);
+      const got = await choose("Platform", show.where ? [["", "No platform (find it automatically)"], ...all] : all, show.where || "");
+      if (got !== null && got !== (show.where || "")) change("platform", { ...show, platform: got });
+    };
     rest.push(p);
     const next = show.eps.find(e => e.at > Date.now() && e.ep % 1 === 0 && e.ep > 0);
     if (next && PLATFORMS.includes(show.where)) rest.push(timeForm(show, next));
@@ -352,23 +375,87 @@ function openPanel(show) {
 }
 
 // the next episode's time: the ones after it follow, every week
-const thaiClock = ms => new Date(ms + 7 * 3600000).toISOString().slice(0, 16);   // "2027-01-11T22:30", as the input wants it
+const thaiClock = ms => new Date(ms + 7 * 3600000).toISOString().slice(0, 16);   // "2027-01-11T22:30", as pickWhen() takes and gives it
 function slotOf(value, jp) {  // -> its weekday and time, and how many days before Japan's broadcast (jp) to count from; null: a week or more after it (less the hour thai_slot() in watch.py allows a slot before it)
   const at = Date.parse(value + "+07:00"), early = Math.max(0, Math.ceil((jp - at) / 86400000));
   return at - jp >= 7 * 86400000 - 3600000 ? null : { at, day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(value + "Z").getUTCDay()], time: value.slice(11, 16), early };
 }
+const whenText = value => `${dateLong.format(Date.parse(value + "+07:00"))}, ${value.slice(11)}`;
 function timeForm(show, next) {
-  const f = el("form"), l = el("label", "meta", `Episode ${next.ep} comes out (Thai time). Later episodes follow weekly.`), i = el("input"), b = el("button", "quiet press", "Save time");
-  i.type = "datetime-local"; i.required = true; i.value = thaiClock(next.at); i.id = "when"; l.htmlFor = "when";
-  f.append(l, i, b);
+  const f = el("form"), i = el("button", "quiet press"), b = el("button", "quiet press", "Save time"), wrong = el("p", "wrong");
+  let value = thaiClock(next.at);
+  const put = v => { value = v; i.textContent = whenText(v); i.setAttribute("aria-label", `Episode ${next.ep} comes out ${whenText(v)}. Change it.`); wrong.hidden = true; };
+  i.type = "button"; i.setAttribute("aria-haspopup", "dialog"); wrong.setAttribute("role", "alert"); put(value);
+  i.onclick = async () => { const v = await pickWhen(`Episode ${next.ep} (Thai time)`, value); if (v) put(v); };
+  f.append(el("div", "meta", `Episode ${next.ep} comes out (Thai time). Later episodes follow weekly.`), i, wrong, b);
   f.onsubmit = ev => {
     ev.preventDefault();
-    const slot = slotOf(i.value, next.jp || next.at);
-    i.setCustomValidity(slot ? "" : "That's a week or more after Japan's broadcast");
-    if (slot) change("time", { ...show, platform: show.where, slot, moved: { ep: next.ep, from: next.at, by: slot.at - next.at } }); else i.reportValidity();
+    const slot = slotOf(value, next.jp || next.at);
+    wrong.textContent = slot ? "" : "That's a week or more after Japan's broadcast. Pick an earlier time."; wrong.hidden = !!slot;
+    if (slot) change("time", { ...show, platform: show.where, slot, moved: { ep: next.ep, from: next.at, by: slot.at - next.at } });
   };
-  i.oninput = () => i.setCustomValidity("");
   return f;
+}
+
+// ---------- the page's own pickers, in place of the phone's ----------
+const sheet = document.getElementById("sheet");
+function openSheet(title, ...rest) {  // resolves to what sheet.done() is given; null when it's closed without a choice
+  const grab = el("button", "grab"), h = el("h2", null, title);
+  grab.type = "button"; grab.setAttribute("aria-label", "Close"); grab.onclick = () => sheet.close();
+  h.tabIndex = -1; h.autofocus = true; h.style.outline = "0"; sheet.setAttribute("aria-label", title);
+  sheet.replaceChildren(grab, h, ...rest);
+  return new Promise(res => {
+    let got = null;
+    sheet.done = v => { got = v; sheet.close(); };
+    sheet.onclose = () => res(got);
+    sheet.onclick = e => { if (e.target === sheet && e.clientY < sheet.getBoundingClientRect().top) sheet.close(); };
+    sheet.showModal();
+  });
+}
+function choose(title, options, value) {  // options: [[value, label], ...]; short ones (years) in a grid
+  const list = el("div", "choices" + (options.every(o => o[1].length < 5) ? " grid" : ""));
+  for (const [v, label] of options) {
+    const b = el("button", null, label); b.type = "button"; b.setAttribute("aria-pressed", v === value); b.onclick = () => sheet.done(v); list.append(b);
+  }
+  const done = openSheet(title, list), on = list.querySelector('[aria-pressed="true"]');
+  if (on) list.scrollTop = on.offsetTop - list.offsetTop - list.clientHeight / 2 + 23;
+  return done;
+}
+function pickWhen(title, value) {  // a day and a time, "2027-01-11T22:30" in and out
+  let day = value.slice(0, 10), month = day.slice(0, 7);
+  const time = [value.slice(11, 13), value.slice(14, 16)], today = thaiClock(Date.now()).slice(0, 10);
+  const head = el("div", "month"), name = el("b"), cal = el("div", "cal"), wheel = el("div", "wheel"), two = el("div", "two");
+  name.setAttribute("aria-live", "polite");
+  const step = n => { const d = new Date(month + "-01T00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); month = d.toISOString().slice(0, 7); draw(); };
+  const arrow = (label, d, n) => { const b = el("button", "round press"); b.type = "button"; b.setAttribute("aria-label", label); b.innerHTML = `<svg class="ico" viewBox="0 0 24 24"><path d="${d}"/></svg>`; b.onclick = () => step(n); return b; };
+  head.append(arrow("Previous month", "m15 5-7 7 7 7", -1), name, arrow("Next month", "m9 5 7 7-7 7", 1));
+  function draw() {
+    const first = new Date(month + "-01T00:00Z"), days = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    name.textContent = first.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+    cal.replaceChildren(...["S", "M", "T", "W", "T", "F", "S"].map(w => { const e = el("span", null, w); e.ariaHidden = "true"; return e; }), ...Array.from({ length: first.getUTCDay() }, () => el("i")));
+    for (let n = 1; n <= days; n++) {
+      const d = `${month}-${pad(n)}`, b = el("button", d === today ? "today" : null, n);
+      b.type = "button"; b.setAttribute("aria-pressed", d === day); b.setAttribute("aria-label", dateLong.format(Date.parse(d + "T12:00+07:00")));
+      b.onclick = () => { day = d; cal.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); };
+      cal.append(b);
+    }
+  }
+  const cols = [[24, "Hour"], [60, "Minute"]].map(([n, label], k) => {
+    const c = el("div", "col"); c.tabIndex = 0; c.setAttribute("role", "spinbutton"); c.setAttribute("aria-label", label); c.ariaValueMin = 0; c.ariaValueMax = n - 1;
+    const mark = i => { time[k] = pad(i); c.ariaValueNow = i; [...c.children].forEach((e, j) => e.classList.toggle("on", j === i)); };
+    for (let i = 0; i < n; i++) { const e = el("div", null, pad(i)); e.onclick = () => c.scrollTo({ top: i * 44, behavior: "smooth" }); c.append(e); }
+    c.onscroll = () => mark(Math.max(0, Math.min(n - 1, Math.round(c.scrollTop / 44))));
+    c.onkeydown = e => { const by = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (by) { e.preventDefault(); c.scrollTop = (Number(time[k]) + by) * 44; } };
+    mark(Number(time[k]));
+    return c;
+  });
+  wheel.append(cols[0], el("b", null, ":"), cols[1]);
+  const cancel = el("button", "quiet press", "Cancel"), ok = el("button", "primary press", "Done");
+  cancel.type = ok.type = "button"; cancel.onclick = () => sheet.close(); ok.onclick = () => sheet.done(`${day}T${time.join(":")}`);
+  two.append(cancel, ok); draw();
+  const start = time.map(Number), done = openSheet(title, head, cal, wheel, two);
+  cols.forEach((c, k) => { c.scrollTop = start[k] * 44; });   // it can only scroll once the sheet is open
+  return done;
 }
 
 function toast(text, undo) {
@@ -608,15 +695,18 @@ const anilist = async (query, variables) => {
 // the season buttons: a year and Winter to Fall; the one that's on lists that season's anime, a second tap or typing a name turns it off
 let pick = "";
 const year = document.getElementById("year"), soon = new Date(Date.now() + 31 * 86400000).getFullYear();   // from December, next year's
-for (let y = soon + 1; y >= 1980; y--) year.append(el("option", null, y));
-year.value = soon;
-const press = name => { pick = name; document.querySelectorAll("#seasons button").forEach(b => b.setAttribute("aria-pressed", b.textContent === name)); };
+const setYear = y => { year.value = year.textContent = y; year.setAttribute("aria-label", `Year: ${y}`); };
+setYear(soon);
+year.onclick = async () => {
+  const y = await choose("Year", Array.from({ length: soon + 2 - 1980 }, (_, i) => String(soon + 1 - i)).map(y => [y, y]), year.value);
+  if (y && y !== year.value) { setYear(y); if (pick) lookup(); }
+};
+const press = name => { pick = name; document.querySelectorAll("#seasons [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", b.textContent === name)); };
 for (const name of ["Winter", "Spring", "Summer", "Fall"]) {
   const b = el("button", "chip press", name); b.type = "button"; b.setAttribute("aria-pressed", false);
   b.onclick = () => { press(pick === name ? "" : name); q.value = ""; lookup(); };
   document.getElementById("seasons").append(b);
 }
-year.onchange = () => { if (pick) lookup(); };
 q.oninput = () => { press(""); lookup(); };
 const wanted = () => pick ? `${pick} ${year.value}` : q.value.trim();
 function lookup() {
@@ -746,7 +836,7 @@ async function back() {
   load();
   try {
     const out = (await fetch(location.pathname, { method: "HEAD", cache: "no-store" })).headers.get("last-modified");
-    if (out && new Date(out) > new Date(document.lastModified) && !picked && !panel.open && !q.value) location.reload();
+    if (out && new Date(out) > new Date(document.lastModified) && !picked && !panel.open && !sheet.open && !q.value) location.reload();
   } catch (e) {}   // offline: keep what's here
 }
 document.addEventListener("visibilitychange", back);

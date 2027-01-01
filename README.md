@@ -12,10 +12,11 @@ Sends a LINE message (official account **Alert Watch**) when a tracked manga cha
 </p>
 <p>
   <img src="docs/aired.webp" width="400" alt="Website: episodes aired over the past week, with Watch buttons, light and dark">
-  <img src="docs/shows.webp" width="400" alt="Website: a show's panel with a button for every episode, over the list of shows, light and dark">
+  <img src="docs/shows.webp" width="400" alt="Website: a show's panel with a button for every episode, its platform and the time of its next episode, over the list of shows, light and dark">
 </p>
 <p>
   <img src="docs/select.webp" width="400" alt="Website: choosing several shows to remove, light and dark">
+  <img src="docs/time.webp" width="400" alt="Website: the day and time of a show's next episode on the site's own calendar and time wheel, light and dark">
 </p>
 
 <img src="richmenu.png" width="600" alt="LINE menu: Anime and F1 Live">
@@ -82,7 +83,7 @@ Times on the cards are Thai time, and the winner's race time is written as "2:20
 
 ## Editing the lists
 
-On the anime website, open **Shows**: search for an anime and tap **Add** (the season buttons list the anime of a year's Winter, Spring, Summer or Fall; a finished anime can be added too: it stays in **My list**, with no alerts, and its episode links come from the ซับไทย playlists of Muse, Ani-One and Tropics Anime Asia on YouTube, else its page on animegojo or suba-anime), or tap a show and **Remove from my list**. Opened from **Shows** (not from the other tabs), a show's panel also has a **platform** button (Netflix, Disney+, Bilibili, Muse Thailand, Ani-One Thailand), saved in [thai_times.txt](thai_times.txt) without a time. Once it has a platform, the panel also shows when its next episode comes out: change the day or time and tap **Save time**, and the later episodes follow weekly. To remove several at once, tap **Select**, tick them (or **Select all**), then **Remove**; one **Undo** brings them all back. A show moves to **Finished** once its last episode is out with Thai subs. It asks for the passcode once per phone, shows the change at once, and offers **Undo**.
+On the anime website, open **Shows**: search for an anime and tap **Add** (the season buttons list the anime of a year's Winter, Spring, Summer or Fall, and the first one changes the year; a finished anime can be added too: it stays in **My list**, with no alerts, and its episode links come from the ซับไทย playlists of Muse, Ani-One and Tropics Anime Asia on YouTube, else its page on animegojo or suba-anime), or tap a show and **Remove from my list**. Opened from **Shows** (not from the other tabs), a show's panel also has a **platform** button (Netflix, Disney+, Bilibili, Muse Thailand, Ani-One Thailand), saved in [thai_times.txt](thai_times.txt) without a time. Once it has a platform, the panel also shows when its next episode comes out: tap it to change the day or time on the site's own calendar and time wheel, then tap **Save time**, and the later episodes follow weekly. The years, platforms and times all open in the site's own sheets, never the phone's pickers. To remove several at once, tap **Select**, tick them (or **Select all**), then **Remove**; one **Undo** brings them all back. A show moves to **Finished** once its last episode is out with Thai subs. It asks for the passcode once per phone, shows the change at once, and offers **Undo**.
 
 On LINE, message Alert Watch:
 
