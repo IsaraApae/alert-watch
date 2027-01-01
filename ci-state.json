@@ -7550,7 +7550,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798815619,
+ "anime_checked": 1798815913,
  "mal_totals": {
   "63139": [
    null,
@@ -8088,7 +8088,10 @@
   "210482": 1798042516,
   "211778": 1798042516
  },
- "unread": {},
+ "unread": {
+  "https://manga-lc.net/manga/reincarnated-as-a-new-employee/": 1798815917.200607,
+  "https://speed-manga.net/manga/investors-who-see-the-future/": 1798815917.203881
+ },
  "moved": {
   "https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
   "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
@@ -8252,11 +8255,11 @@
    ]
   ],
   "https://m.webtoons.com/th/fantasy/zodiac-girls/list?title_no=9274": [
-   1798729226.1375878,
+   1798815917.9951537,
    []
   ],
   "https://www.webtoons.com/th/action/high-school-conquest/list?title_no=7989": [
-   1798729228.5303197,
+   1798815918.7478173,
    [
     "https://speed-manga.net/manga/high-school-conquest/"
    ]
@@ -8283,7 +8286,7 @@
   ]
  },
  "ahead": {},
- "others_read": 1798815019.9750183,
+ "others_read": 1798815918.7478228,
  "posts_read": 1798813822,
  "slots_announced": {
   "169579": "Wed 20:30",
