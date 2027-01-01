@@ -1,5 +1,5 @@
 {
- "updated": 1798734636,
+ "updated": 1798805119,
  "shows": [
   {
    "id": 204363,
@@ -517,6 +517,58 @@
      "ep": 8,
      "at": 1803571200.0,
      "jp": 1803569400.0
+    }
+   ],
+   "old": {}
+  },
+  {
+   "id": 207328,
+   "name": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
+   "label": "Winter 2027, TV",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207328-IukfCTafnp3u.jpg",
+   "total": null,
+   "guess": 12,
+   "where": "Ani-One Thailand",
+   "episodes": [
+    {
+     "ep": 1,
+     "at": 1798981200.0,
+     "jp": 1799499600.0
+    },
+    {
+     "ep": 2,
+     "at": 1799586000.0,
+     "jp": 1800104400.0
+    },
+    {
+     "ep": 3,
+     "at": 1800190800.0,
+     "jp": 1800709200.0
+    },
+    {
+     "ep": 4,
+     "at": 1800795600.0,
+     "jp": 1801314000.0
+    },
+    {
+     "ep": 5,
+     "at": 1801400400.0,
+     "jp": 1801918800.0
+    },
+    {
+     "ep": 6,
+     "at": 1802005200.0,
+     "jp": 1802523600.0
+    },
+    {
+     "ep": 7,
+     "at": 1802610000.0,
+     "jp": 1803128400.0
+    },
+    {
+     "ep": 8,
+     "at": 1803214800.0,
+     "jp": 1803733200.0
     }
    ],
    "old": {}
