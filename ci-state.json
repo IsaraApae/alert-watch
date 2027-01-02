@@ -7555,7 +7555,7 @@
   "11432",
   "11436"
  ],
- "anime_checked": 1798901713,
+ "anime_checked": 1798902020,
  "mal_totals": {
   "63139": [
    null,
@@ -7638,7 +7638,7 @@
  },
  "webtoon_newest": {
   "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861": 219,
-  "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 143.0,
+  "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 144.0,
   "https://www.webtoons.com/th/fantasy/ultimate-shut-in/list?title_no=7562": 100.0,
   "https://www.webtoons.com/th/action/99-reinforced-wooden-stick/list?title_no=4395": 228.0,
   "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 109.0,
@@ -7650,12 +7650,12 @@
   "https://www.webtoons.com/th/action/killer-peter/list?title_no=5899": 155.0,
   "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 321.0,
   "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 321,
-  "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 226.0,
+  "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 227.0,
   "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265": 90.0
  },
  "webtoon_app": {
   "https://www.webtoons.com/th/drama/reborn-rich/list?title_no=4861": 219,
-  "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 143.0,
+  "https://www.webtoons.com/th/fantasy/the-reborn-young-lord-is-an-assassin/list?title_no=6392": 144.0,
   "https://www.webtoons.com/th/fantasy/ultimate-shut-in/list?title_no=7562": 100.0,
   "https://www.webtoons.com/th/action/99-reinforced-wooden-stick/list?title_no=4395": 228.0,
   "https://www.webtoons.com/th/fantasy/the-misunderstood-hunter/list?title_no=7294": 109.0,
@@ -7667,7 +7667,7 @@
   "https://www.webtoons.com/th/action/killer-peter/list?title_no=5899": 155.0,
   "https://www.webtoons.com/th/fantasy/ticket-hero/list?title_no=2433": 321.0,
   "https://www.webtoons.com/th/comedy/badguy/list?title_no=2342": 321,
-  "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 226.0,
+  "https://www.webtoons.com/th/fantasy/reality-quest/list?title_no=4271": 227.0,
   "https://www.webtoons.com/th/drama/life-changing-voice-phishing/list?title_no=7265": 90.0
  },
  "chapter_labels": {
@@ -8094,10 +8094,7 @@
   "210482": 1798042516,
   "211778": 1798042516
  },
- "unread": {
-  "https://manga-lc.net/manga/reincarnated-as-a-new-employee/": 1798815917.200607,
-  "https://speed-manga.net/manga/investors-who-see-the-future/": 1798815917.203881
- },
+ "unread": {},
  "moved": {
   "https://manga-lc.net/manga/reborn-rich/": "https://comicgo.to/comic/reborn-rich",
   "https://manga-lc.net/manga/the-regressed-son-of-a-duke-is-an-assassin-ลูกชายคนเล็กของดย/": "https://comicgo.to/comic/the-regressed-son-of-a-duke-is-an-assassin",
@@ -8240,14 +8237,14 @@
    ]
   ],
   "https://manga-lc.net/manga/reality-quest/": [
-   1798815315.142577,
+   1798902024.1238525,
    [
     "https://speed-manga.net/manga/reality-quest/",
     "https://comicgo.to/comic/reality-quest"
    ]
   ],
   "https://manga-lc.net/manga/life-changer-voice-phishing-คอลเซ็นเตอร์เปลี่ยน/": [
-   1798815315.7936034,
+   1798902024.926261,
    []
   ],
   "https://m.webtoons.com/th/romance/ivy/list?title_no=4436": [
