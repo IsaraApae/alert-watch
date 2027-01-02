@@ -12,7 +12,7 @@ are unaffected throughout. Ordinary requests only (watch.py's usual user agent):
 from, not what it looks like. It never fails the job: when no Thai server works, watch.py reads the feed directly and
 reports the failure as before.
 """
-import base64, binascii, csv, io, re, shlex, shutil, signal, socket, subprocess, sys, tempfile, threading, time, urllib.request
+import base64, binascii, csv, io, queue, re, shlex, shutil, signal, socket, subprocess, sys, tempfile, threading, time, urllib.request
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,7 +32,8 @@ START = time.time()
 # --route-nopull: the server's routes (its "send everything through me") are ignored, so only curl uses the tunnel.
 OPENVPN_OPTS = ["--data-ciphers", "AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-128-CBC",
                 "--data-ciphers-fallback", "AES-128-CBC", "--tls-cipher", "DEFAULT:@SECLEVEL=0", "--route-nopull",
-                "--connect-retry-max", "1", "--connect-timeout", "10", "--verb", "3", "--script-security", "1"]
+                "--connect-retry-max", "1", "--connect-timeout", "8",  # (189 good ones, Jan 2027: connected and read within 7.6)
+                 "--verb", "3", "--script-security", "1"]
 # The only OpenVPN settings taken from a server's config: every VPN Gate config uses the first twelve and the ca, cert
 # and key blocks (checked on all 99 of its servers, Nov 2026), the rest are harmless ones a server might add. Anything
 # else is dropped: scripts (up, plugin, script-security), routes, includes. The configs come from volunteers' servers,
@@ -91,10 +92,37 @@ def safe_config(text):
     return "\n".join(out) + "\n"
 
 
+def server_list(again=4):
+    """VPN Gate's list as it sends it. It usually comes within seconds but sometimes takes 15: when it hasn't in `again`
+    seconds, or failed, it's asked for once more alongside, and the first answer counts."""
+    got, asked, failed, error = queue.Queue(), 0, 0, None
+
+    def ask():
+        try:
+            req = urllib.request.Request(SERVER_LIST, headers={"User-Agent": UA})
+            got.put(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace"))
+        except Exception as e:
+            got.put(e)
+
+    while failed < 2:
+        if asked < 2:
+            threading.Thread(target=ask, daemon=True).start()
+            asked += 1
+        try:
+            answer = got.get(timeout=again if asked < 2 else 20)
+        except queue.Empty:
+            if asked < 2:
+                continue
+            break
+        if isinstance(answer, str):
+            return answer
+        failed, error = failed + 1, answer
+    raise error or TimeoutError("no answer in time")
+
+
 def thai_servers():
     """VPN Gate's Thai servers, best score first: [(ip, score, config text)]. A row it can't read is skipped."""
-    req = urllib.request.Request(SERVER_LIST, headers={"User-Agent": UA})
-    text = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+    text = server_list()
     lines = [l for l in text.splitlines() if l and not l.startswith("*")]  # "*vpn_servers" and "*" frame the CSV
     lines[0] = lines[0].lstrip("#")  # the header row starts "#HostName,IP,Score,..."
     rows = [r for r in csv.DictReader(io.StringIO("\n".join(lines)))
@@ -209,17 +237,24 @@ def read_through(tunnel):
     return ""
 
 
-def usable_servers():
-    """VPN Gate's Thai servers that answer, best first: [(ip, score, config text)]."""
+def find_servers(found):
+    """Put each of VPN Gate's Thai servers that answers in the queue `found`, (ip, score, config text), as soon as it
+    does: one that never answers takes PROBE_WAIT seconds to give up on, and must not hold the good ones up."""
     servers = thai_servers()
     if not servers:
         print("VPN: no Thai servers in VPN Gate's list right now")
-        return []
+        return
+
+    def check(server):
+        ok = answers(server[2])
+        if ok:
+            found.put(server)
+        return ok
+
     with ThreadPoolExecutor(len(servers)) as pool:
-        up = list(pool.map(answers, (config for _, _, config in servers)))
+        up = list(pool.map(check, servers))
     if not all(up):
         print(f"VPN: {up.count(False)} of {len(servers)} Thai servers don't answer, skipped")
-    return [s for s, ok in zip(servers, up) if ok]
 
 
 def last_server():
@@ -232,9 +267,9 @@ def last_server():
     return (ip[2:].strip(), None, config) if ip.startswith("# ") and config.strip() else None
 
 
-def connect_and_read(first, listed):
-    """Connect to the last server that worked straight away, and to the others as soon as VPN Gate's list comes
-    (listed, a Future), all at once. Read the feed through each as soon as it's up, in the background so a slow one
+def connect_and_read(first, found, listed):
+    """Connect to the last server that worked straight away, and to the others as they turn up in the queue
+    `found` (listed, a Future, is done once all of them have), all at once. Read the feed through each as soon as it's up, in the background so a slow one
     holds up no other. The first copy of the feed wins, and its server is kept for next time."""
     with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(TRIES) as pool:
         try:
@@ -250,11 +285,11 @@ def connect_and_read(first, listed):
             start([first] if first else [])
             have_list = False
             while (live or reading or not have_list) and time.time() < START + DEADLINE:
-                if not have_list and listed.done():
-                    have_list = True
-                    try:
-                        start(listed.result())
-                    except Exception as e:
+                if not have_list:
+                    have_list = listed.done()  # asked first: nothing is added to the queue after that
+                    while not found.empty():
+                        start([found.get()])
+                    if have_list and (e := listed.exception()):
                         print(f"VPN: couldn't read VPN Gate's list: {type(e).__name__}: {e}")
                 for t in list(live):
                     state = t.state()
@@ -293,11 +328,11 @@ def main():
     install = subprocess.Popen(["bash", "-c", INSTALL], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # VPN Gate's list is read in the background meanwhile: the last server that worked needn't wait for it. A thread of
     # its own (daemon) so that a slow list never keeps this from finishing once the feed is in.
-    listed = Future()
+    found, listed = queue.Queue(), Future()
 
     def read_list():
         try:
-            listed.set_result(usable_servers())
+            listed.set_result(find_servers(found))
         except Exception as e:
             listed.set_exception(e)
 
@@ -310,11 +345,85 @@ def main():
         print("VPN: couldn't install OpenVPN; watch.py reads the feed directly")
         return
     print(f"VPN: ready after {time.time() - START:.0f}s")
-    if not connect_and_read(last_server(), listed):
+    if not connect_and_read(last_server(), found, listed):
         print("VPN: no Thai server worked; watch.py reads the feed directly")
 
 
+def test():
+    """Offline: no VPN, no requests, nothing sent. Run: python3 vpn_feeds.py test"""
+    global OUT, DONE, LAST
+    from unittest import mock
+    made, real_answers = [], answers
+
+    class FakeTunnel:  # "good" connects at once, any other server never does
+        def __init__(self, n, ip, config, tmp):
+            self.ip, self.config = ip, config
+            made.append((ip, time.time()))
+
+        def state(self):
+            return "up" if self.ip == "good" else "AUTH_FAILED"
+
+        def stop(self):
+            pass
+
+    def slow_probe(config):
+        time.sleep(1 if config == "dead" else 0)
+        return config != "dead"
+
+    def go(first, servers):
+        made.clear()
+        STOP.clear()
+        found, listed = queue.Queue(), Future()
+
+        def find():
+            try:
+                listed.set_result(find_servers(found))
+            except Exception as e:
+                listed.set_exception(e)
+
+        began = time.time()
+        with mock.patch.multiple(__name__, thai_servers=servers, answers=slow_probe, Tunnel=FakeTunnel,
+                                 read_through=lambda t: "<rss>"), mock.patch("subprocess.run"), mock.patch("builtins.print"):
+            threading.Thread(target=find, daemon=True).start()
+            return connect_and_read(first, found, listed), time.time() - began
+
+    with tempfile.TemporaryDirectory() as d:
+        OUT = Path(d)
+        DONE, LAST = OUT / "done", OUT / "last"
+        # a server that doesn't answer holds up no other; the one that worked is kept for next time
+        ok, took = go(("old", None, "x"), lambda: [("dead", "9", "dead"), ("good", "5", "x")])
+        assert ok and took < 0.9 and [ip for ip, _ in made] == ["old", "good"], (ok, took, made)
+        assert DONE.exists() and (OUT / f"{SITE}.xml").read_text() == "<rss>" and last_server()[0] == "good"
+        # none works, the list is empty or can't be read: it gives up, once every server has been looked at
+        assert not go(None, lambda: [("bad", "9", "x"), ("dead", "5", "dead")])[0] and [ip for ip, _ in made] == ["bad"]
+        assert not go(None, lambda: [])[0] and not go(None, lambda: 1 / 0)[0]
+    # the list: a slow answer is asked for again, a failed one too, and two failures are reported
+    reply = lambda text, wait=0: lambda *a, **k: (time.sleep(wait), io.BytesIO(text))[1]
+    for replies, want in (([reply(b"slow", 1), reply(b"fast")], "fast"), ([OSError("x"), reply(b"2nd")], "2nd"), ([reply(b"1st")], "1st")):
+        calls = iter(replies)
+
+        def urlopen(*a, **k):
+            r = next(calls)
+            if isinstance(r, Exception):
+                raise r
+            return r()
+        with mock.patch("urllib.request.urlopen", urlopen):
+            assert server_list(again=0.2) == want
+    with mock.patch("urllib.request.urlopen", side_effect=OSError("down")):
+        try:
+            server_list(again=0.2)
+            raise AssertionError("two failures must be reported")
+        except OSError:
+            pass
+    assert real_answers("proto udp\nremote 1.2.3.4 99") and not real_answers("remote 1.2.3.4 x")
+    assert safe_config("up /bin/sh\nproto tcp\n<ca>\nA\n</ca>\n") == "proto tcp\n<ca>\nA\n</ca>\n"
+    print("ok")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["test"]:
+        test()
+        sys.exit(0)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))  # stopped from outside: still close the tunnels and write DONE
     try:
         main()
