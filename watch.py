@@ -2369,6 +2369,8 @@ def anime(state, meanwhile=lambda: None):
         return new, later
 
     new, later = youtube_check(youtube_videos() if not seed else [])  # the run's one reading, shared with the schedule
+    if not seed:  # the other sites' home pages, read in the background meanwhile: a slow one (20 seconds, 2 Jan 2027) holds up less
+        prefetch([GOJO + "/"] + [SM + "/"] * any(gojo_only(i) and f"{i}:{e}" not in seen and now >= t - 86400 for (i, e), t in due.items()))
     meanwhile()  # before the other sites: they wait for the Thai VPN feed
     try:
         found = gojo_latest(get(GOJO + "/"), shows) if not seed else []
@@ -3262,7 +3264,7 @@ if __name__ == "__main__":
                     mock.patch(__name__ + ".get", mock.Mock(side_effect=OSError)), mock.patch(__name__ + ".read_feed", mock.Mock(side_effect=OSError)), \
                     mock.patch(__name__ + ".read_youtube", lambda channels=None: listed(clock[0])), \
                     mock.patch(__name__ + ".notify", lambda title, msg, links, *a: cards.append((clock[0] - T, links)) or line_up[0]), \
-                    mock.patch.dict(os.environ, {"LINE_TOKEN": "x", "YOUTUBE_KEY": "y"}), mock.patch("builtins.print"), \
+                    mock.patch.dict(os.environ, {"LINE_TOKEN": "x", "YOUTUBE_KEY": "y"}), mock.patch("builtins.print"), mock.patch(__name__ + ".prefetch"), \
                     mock.patch("time.time", lambda: clock[0]), mock.patch("time.sleep", sleep):
                 Path(tmp, "anime.txt").write_text("Kurumi | 1 | 0 | 1 | 0 | kurumi-chan\n", encoding="utf-8")
                 Path(tmp, "thai_times.txt").write_text("1 | Ani-One Thailand | - | -\n", encoding="utf-8")
