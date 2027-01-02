@@ -2654,7 +2654,7 @@ def tracked():
 
 # manga-lc series whose page is gone (404 since 29 Dec 2026) and that comicgo.to doesn't have yet: read here meanwhile, for the
 # chapters past the last one recorded. urls.txt keeps the manga-lc address, so find_moved() goes on looking for them on
-# comicgo.to every day, and once it finds one, that page takes over by itself.
+# comicgo.to every 6 hours, and once it finds one, that page takes over by itself.
 STAND_INS = {"https://manga-lc.net/manga/reincarnated-as-a-new-employee/": "https://speed-manga.net/manga/reincarnated-as-a-new-employee/",
              "https://manga-lc.net/manga/from-the-grave-and-back/": "https://www.slowmanga.net/manga/from-the-grave-and-back/",
              **{u: t for u, t in WEBTOON_TWINS.items() if "/life-changer-voice-phishing-" in u or "/genius-grandson-of-the-loan-shark-king-" in u}}
@@ -2667,14 +2667,16 @@ def page_of(state, url):
 
 def find_moved(state, urls):
     """manga-lc.net is moving, series by series, to comicgo.to (since Dec 2026). It sends visitors in Thailand on to the new page but
-    shows GitHub's servers the old one, which gets no new chapters, so once a day each series still there is looked for on
+    shows GitHub's servers the old one, which gets no new chapters, so every 6 hours each series still there (or listed from
+    speed-manga.net, down since 2 Jan 2027) is looked for on
     comicgo.to: by its names in the site's catalogue for programs, else at the same address name. It's read there from then
-    on (state["moved"]: {address in urls.txt: comicgo.to page}), if its chapters go on from the ones recorded."""
+    on (state["moved"]: {address in urls.txt: comicgo.to page}), if its chapters go on from the ones recorded. The WEBTOON series
+    are looked for by name too, for find_others() (state["named"]: the same kind of list): comicgo.to renames series."""
     moved = state.setdefault("moved", {})
     for url in [u for u in moved if u not in urls]:
         del moved[url]
-    left = [u for u in urls if "manga-lc.net/" in u and u not in moved]
-    if not left or time.time() - state.get("moved_checked", 0) < 86400:
+    left = [u for u in urls if u not in moved]
+    if not left or ("named" in state and time.time() - state.get("moved_checked", 0) < 6 * 3600):
         return
     plain = lambda n: re.sub(r"[^a-z0-9\u0e00-\u0e7f]", "", n.lower())
     pages = {}  # {name: its pages}
@@ -2683,11 +2685,17 @@ def find_moved(state, urls):
         for n in [entry.split("\n")[0], page[2], *(others[1].split(" / ") if others else [])] if page else []:
             pages.setdefault(plain(n), set()).add(page[1])
     state["moved_checked"] = time.time()
+    named = state.setdefault("named", {})
     path = HERE / "library.json"
     titles = {m["url"]: m["title"] for m in json.loads(path.read_text(encoding="utf-8"))["manga"]} if path.exists() else {}
     for url in left:
         latin, thai = re.match(r"([\x00-\x7f]*?)-?([^\x00-\x7f].*)?$", series_slug(url)).groups()
         found = set().union(*(pages.get(plain(n), ()) for n in (latin, thai, titles.get(url)) if n and len(plain(n)) > 3))
+        if "webtoons.com/" in url:
+            if len(found) == 1 and named.get(url) not in found:
+                named[url], = found
+                state.get("others", {}).pop(url, None)  # looked at in the next checks, not in a day
+            continue
         if not found and latin:
             found = {"https://comicgo.to/comic/" + latin}
         try:
@@ -2722,7 +2730,8 @@ def find_others(state, urls, some=2):
     for url in sorted((u for u in urls if newest_known(state, u) and time.time() - others.get(u, [0])[0] > 86400), key=lambda u: others.get(u, [0])[0])[:some]:
         known, top = others.get(url, [0, []])[1], newest_known(state, url)
         names = {re.match(r"[\x00-\x7f]*", series_slug(p))[0].strip("-") for p in (url, page_of(state, url), WEBTOON_TWINS.get(url)) if p}
-        pages, look = [], [site % n for n in sorted(names) if n for site in OTHER_SITES]
+        look = [site % n for n in sorted(names) if n for site in OTHER_SITES]
+        pages, look = [], list(dict.fromkeys(look + [p for p in [state.get("named", {}).get(url)] if p]))
         prefetch(look)
         for page in look:
             try:
@@ -3314,16 +3323,29 @@ if __name__ == "__main__":
                 manga(st, ["https://x.net/manga/a/"])
                 pages.pop(0)
         assert sent == ["Chapter 93-94, 94.5", "Chapter 95"], sent
-        # a manga-lc series is found on comicgo.to by another name or by its address, once a day, if its chapters go on from the recorded ones
+        # a manga-lc series is found on comicgo.to by another name or by its address, every 6 hours, if its chapters go on from the recorded ones
         lc, go = "https://manga-lc.net/manga/", "https://comicgo.to/comic/"
-        site = {"https://comicgo.to/llms-full.txt": f"# x\n\n## Jail\n\n- URL: {go}jail\n- ชื่ออื่น: Prison Life / คุก\n\n## Other\n\n- URL: {go}other\n- ชื่ออื่น: Same\n",
-                go + "jail": moved + row(95), go + "toy": moved + row(12), go + "other": moved + row(300)}
-        st, asked = {lc + "prison-life/": ["ซีซั่น-1/ตอนที่-94"], lc + "toy-ของเล่น/": ["ตอนที่-12"], lc + "same/": ["ตอนที่-5"], lc + "gone/": ["ตอนที่-5"]}, []
+        site = {"https://comicgo.to/llms-full.txt": f"# x\n\n## Jail\n\n- URL: {go}jail\n- ชื่ออื่น: Prison Life / คุก\n\n## Seer\n\n- URL: {go}seer\n- ชื่ออื่น: Who Sees\n\n## Other\n\n- URL: {go}other\n- ชื่ออื่น: Same\n",
+                go + "jail": moved + row(95), go + "toy": moved + row(12), go + "other": moved + row(300), go + "seer": moved + row(119)}
+        down = "https://speed-manga.net/manga/who-sees/"  # a series listed from speed-manga (down since 2 Jan 2027) too
+        st, asked = {down: ["119"], lc + "prison-life/": ["ซีซั่น-1/ตอนที่-94"], lc + "toy-ของเล่น/": ["ตอนที่-12"], lc + "same/": ["ตอนที่-5"], lc + "gone/": ["ตอนที่-5"]}, []
         with mock.patch(__name__ + ".fetch", lambda u: asked.append(u) or site[u]), mock.patch(__name__ + ".get", lambda u: site[u]), mock.patch("builtins.print"):
             urls = list(st)
             find_moved(st, urls)
             find_moved(st, urls)
-        assert st["moved"] == {lc + "prison-life/": go + "jail", lc + "toy-ของเล่น/": go + "toy"} and len(asked) == 1, (st, asked)
+        assert st["moved"] == {down: go + "seer", lc + "prison-life/": go + "jail", lc + "toy-ของเล่น/": go + "toy"} and len(asked) == 1, (st, asked)
+        # a WEBTOON series comicgo.to has under another name: still read on WEBTOON, but a chapter comicgo.to has first sends its card, once
+        wt = "https://www.webtoons.com/th/x/strict-rule/list?title_no=1"
+        st, sent = {wt: ["EP.18"], "chapter_labels": {wt: "Chapter 18"}}, []
+        reads = {"https://comicgo.to/llms-full.txt": f"# x\n\n## Golden\n\n- URL: {go}golden\n- ชื่ออื่น: Strict Rule\n", go + "golden": moved + row(18) + row(19)}
+        with mock.patch(__name__ + ".fetch", lambda u: reads[u]), mock.patch(__name__ + ".get", lambda u: reads[u]), mock.patch(__name__ + ".prefetch"), \
+                mock.patch(__name__ + ".notify", lambda *a: sent.append(a[1]) or True), mock.patch("builtins.print"):
+            for _ in range(2):
+                find_moved(st, [wt])
+                find_others(st, [wt])
+                st["others_read"] = 0
+                read_ahead(st, [wt])
+        assert sent == ["Chapter 19"] and st["ahead"][wt] == [19, go + "golden"] and not st["moved"], (sent, st)
         # a stand-in page: only chapters past the last one recorded, though it has older ones under other ids; comicgo.to takes over once it's found there
         gone, there = lc + "from-the-grave-and-back/", "https://www.slowmanga.net/manga/from-the-grave-and-back/"
         nums = lambda *r: "".join(f'<li data-num="{n}"><a href="https://s.net/{n}">x</a></li>' for n in r)
